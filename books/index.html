@@ -24,6 +24,8 @@
     .libro-info { padding: 1rem; flex: 1; display: flex; flex-direction: column; }
     .libro-titulo { font-family: 'Playfair Display', serif; font-size: 0.92rem; font-weight: 700; margin-bottom: 0.3rem; line-height: 1.3; }
     .libro-autor { font-size: 0.78rem; color: var(--texto-apagado); font-style: italic; margin-bottom: 0.5rem; }
+    .libro-desc { font-size: 0.85rem; line-height: 1.45; color: var(--texto-apagado); margin-bottom: 0.7rem; }
+    @media (max-width: 600px) { .kindle-pagina { padding: 1.4rem 1.3rem; } .kindle-footer { flex-wrap: wrap; } .kindle-abrir { flex: 1 1 100%; } }
     .libro-categoria { margin-top: auto; font-size: 0.78rem; color: var(--acento2); padding-top: 0.6rem; border-top: 1px solid var(--borde); }
     .grid-recursos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
     .card-recurso { display: block; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--borde); border-radius: 6px; padding: 1.5rem; transition: border-color 0.2s; }
@@ -48,7 +50,7 @@
     .kindle-pagina { flex: 1; overflow-y: auto; padding: 2rem 2.5rem; font-family: 'Crimson Pro', serif; font-size: 1.05rem; line-height: 1.9; color: #c8b88a; background: #1a1612; }
     .kindle-pagina h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #e8d5a3; margin-bottom: 1.2rem; margin-top: 0; }
     .kindle-pagina h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: #d4a855; margin-top: 1.5rem; margin-bottom: 0.6rem; }
-    .kindle-pagina p { margin-bottom: 1.2rem; text-align: justify; }
+    .kindle-pagina p { margin-bottom: 1.2rem; }
     .kindle-pagina .drop-cap::first-letter { font-size: 3.5rem; font-family: 'Playfair Display', serif; font-weight: 900; float: left; line-height: 0.8; margin-right: 0.1rem; margin-top: 0.2rem; color: #d4a855; }
     .kindle-pagina .nota { font-size: 0.82rem; color: #6a5a3a; font-style: italic; border-top: 1px solid #3a3020; padding-top: 1rem; margin-top: 2rem; }
     .kindle-footer { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1.5rem; border-top: 1px solid #3a3020; background: #141210; gap: 1rem; }
@@ -58,7 +60,7 @@
     .kindle-btn { background: #2a2018; border: 1px solid #3a3020; color: #8a7a5a; padding: 0.4rem 0.9rem; border-radius: 4px; cursor: pointer; font-family: 'Crimson Pro', serif; font-size: 0.88rem; transition: all 0.2s; }
     .kindle-btn:hover { border-color: #d4a855; color: #d4a855; }
     .kindle-btn:disabled { opacity: 0.3; cursor: default; }
-    .kindle-pagina-num { font-size: 0.75rem; color: #6a5a3a; align-self: center; }
+    .kindle-pagina-num { font-size: 0.8rem; color: #a08e68; align-self: center; }
     .kindle-abrir { background: #d4a855; border: none; color: #1a1208; padding: 0.5rem 1.2rem; border-radius: 4px; cursor: pointer; font-family: 'Crimson Pro', serif; font-size: 0.88rem; font-weight: 700; transition: opacity 0.2s; white-space: nowrap; }
     .kindle-abrir:hover { opacity: 0.85; }
   </style>
@@ -108,13 +110,13 @@
 
   <footer id="footer"></footer>
 
-  <script src="../data.js"></script>
+  <script src="../data.js"></script><script src="../fr.js"></script>
 <script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
   <script>
     
     const RECURSOS = [
       { icono: "🎥", titulo: "PBS Eons", url: "youtube.com/@eons", desc: "Canal de divulgación paleontológica con episodios sobre todos los períodos.", tipo: "YouTube" },
-      { icono: "🏛️", titulo: "Smithsonian NMNH", url: "naturalhistory.si.edu", desc: "Colecciones digitales del museo de historia natural más importante del mundo.", tipo: "Museo digital" },
+      { icono: "🏛️", titulo: "Smithsonian NMNH", url: "naturalhistory.si.edu", desc: "Colecciones digitales de uno de los mayores museos de historia natural del mundo.", tipo: "Museo digital" },
       { icono: "🔬", titulo: "Palaeontologia Electronica", url: "palaeo-electronica.org", desc: "Revista científica de paleontología de acceso completamente libre.", tipo: "Revista" },
       { icono: "📖", titulo: "Biodiversity Heritage Library", url: "biodiversitylibrary.org", desc: "Millones de páginas de publicaciones científicas históricas.", tipo: "Archivo" },
       { icono: "🦕", titulo: "Dinosaur Database", url: "dinosaurpictures.org", desc: "Base de datos visual de dinosaurios con reconstrucciones científicas.", tipo: "Base de datos" },
@@ -123,6 +125,20 @@
       { icono: "🌍", titulo: "Ancient Earth Globe", url: "dinosaurpictures.org/ancient-earth", desc: "Globo interactivo para ver dónde estaba tu ciudad hace millones de años.", tipo: "Web" },
       { icono: "🦴", titulo: "PhyloPic", url: "www.phylopic.org", desc: "Siluetas libres de animales y plantas. Son las que usa el comparador de esta web.", tipo: "Archivo" }
     ];
+
+    // Descripción y tipo en francés, en el mismo orden
+    const RECURSOS_FR = [
+      ["Chaîne de vulgarisation avec des épisodes sur toutes les périodes.", "YouTube"],
+      ["Collections numériques de l'un des plus grands musées d'histoire naturelle du monde.", "Musée numérique"],
+      ["Revue scientifique de paléontologie en accès totalement libre.", "Revue"],
+      ["Des millions de pages de publications scientifiques historiques.", "Archives"],
+      ["Base de données visuelle de dinosaures avec des reconstructions scientifiques.", "Base de données"],
+      ["Plateforme de science participative pour identifier la faune et la flore actuelles.", "Site"],
+      ["La base de données des paléontologues : où et quand chaque fossile a été trouvé.", "Base de données"],
+      ["Globe interactif pour voir où se trouvait ta ville il y a des millions d'années.", "Site"],
+      ["Silhouettes libres d'animaux et de plantes. Ce sont celles du comparateur de ce site.", "Archives"]
+    ];
+    const recursos = () => RECURSOS.map((r, i) => getLang() === "fr" ? { ...r, desc: RECURSOS_FR[i][0], tipo: RECURSOS_FR[i][1] } : r);
 
     let tabActual = "recomendados";
     let libroActual = null;
@@ -140,9 +156,9 @@
         <button class="tab-btn ${tabActual==="digitales"?"activo":""}" onclick="cambiarTab('digitales',this)">${t("tab_digitales")}</button>
         <button class="tab-btn ${tabActual==="recursos"?"activo":""}" onclick="cambiarTab('recursos',this)">${t("tab_recursos")}</button>
       `;
-      document.getElementById("gridRecomendados").innerHTML = LIBROS_DATA.filter(l => l.tipo === "recomendado").map(l => cardLibro(l)).join("");
-      document.getElementById("gridDigitales").innerHTML    = LIBROS_DATA.filter(l => l.tipo === "digital").map(l => cardLibro(l)).join("");
-      document.getElementById("gridRecursos").innerHTML     = RECURSOS.map(r => `
+      document.getElementById("gridRecomendados").innerHTML = LIBROS_DATA.filter(l => l.tipo === "recomendado").map(l => cardLibro(trLibro(l))).join("");
+      document.getElementById("gridDigitales").innerHTML    = LIBROS_DATA.filter(l => l.tipo === "digital").map(l => cardLibro(trLibro(l))).join("");
+      document.getElementById("gridRecursos").innerHTML     = recursos().map(r => `
         <a class="card-recurso" href="https://${r.url}" target="_blank" rel="noopener">
           <div class="recurso-icono">${emo(r.icono, 28)}</div>
           <div class="recurso-titulo">${r.titulo}</div>
@@ -151,6 +167,11 @@
           <span class="recurso-tipo">${r.tipo}</span>
         </a>
       `).join("");
+      document.getElementById("btnAnterior").innerHTML = ico("chevron-left", 16) + " " + dos("Anterior", "Précédent");
+      document.getElementById("btnSiguiente").innerHTML = dos("Siguiente", "Suivant") + " " + ico("chevron-right", 16);
+      document.querySelector(".kindle-abrir").innerHTML = dos("Buscar el libro", "Chercher le livre") + " " + ico("external-link", 14);
+      document.querySelector(".kindle-cerrar").setAttribute("aria-label", dos("Cerrar", "Fermer"));
+      if (libroActual) { libroActual = trLibro(LIBROS_DATA.find(l => l.id === libroActual.id)); renderPaginaKindle(); }
     }
 
     function cardLibro(l) {
@@ -166,6 +187,7 @@
           <div class="libro-info">
             <div class="libro-titulo">${l.titulo}</div>
             <div class="libro-autor">${l.autor}</div>
+            <p class="libro-desc">${l.descripcion}</p>
             <div class="libro-categoria">${l.categoria}</div>
           </div>
         </div>
@@ -181,8 +203,9 @@
     }
 
     function abrirLibro(id) {
-      libroActual = LIBROS_DATA.find(l => l.id === id);
-      if (!libroActual) return;
+      const original = LIBROS_DATA.find(l => l.id === id);
+      if (!original) return;
+      libroActual = trLibro(original);
       paginaActual = 0;
       googleBooksURL = libroActual.googleBooks;
       document.getElementById("kindleTitulo").textContent = libroActual.titulo;
@@ -233,6 +256,7 @@
     });
 
     renderPagina();
+    abrirLibro(+new URLSearchParams(location.search).get("id"));   // enlace del buscador general
   </script>
 </body>
 </html>

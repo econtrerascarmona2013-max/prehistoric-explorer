@@ -1,9 +1,19 @@
-Edu's Prehistoric Explorer v1.3 (completo)
+Edu's Prehistoric Explorer v1.4 (completo)
 
 Como usarlo: descomprime ENCIMA de la carpeta de tu proyecto y acepta sobrescribir todo.
 
-Archivos nuevos:  icons.js (iconos Lucide), images.js (imagenes de Wikipedia), common.js (menu, pie y modo claro/oscuro)
-Archivos cambiados: todas las paginas, style.css, data.js, supabase.js y admin.html
+Archivos comunes: data.js (contenido), fr.js (contenido en frances), icons.js (iconos Lucide), images.js (imagenes de Wikipedia),
+common.js (menu, pie, buscador general, favoritos y modo claro/oscuro), style.css y supabase.js (votos)
+
+Frances: fr.js tiene una linea por animal, noticia, yacimiento y libro, con los campos separados por ¦ y empezando por su id.
+Si anades algo a data.js y no lo traduces, en frances sale el texto en español. No hace falta tocar nada mas.
+
+Paginas nuevas de la v1.4: juegos/ (las preguntas las hace quiz.js con las fichas), glosario/ y arbol/.
+Si anades un animal a data.js, ponlo tambien en el arbol: arbol/index.html, dentro de su rama, solo con su id.
+
+Votos: se guardan en una base de datos de Supabase (proyecto "prehistoric-explorer"). La clave de supabase.js es publica: solo deja
+leer las medias y anadir votos. En el plan gratis, si nadie usa la web durante un tiempo, el proyecto se pausa: entonces la web avisa
+de que no hay valoraciones y hay que reactivarlo desde supabase.com.
 
 Imagenes: cada animal, yacimiento, noticia e ilustracion tiene un campo "wiki" con el titulo del articulo
 de Wikipedia (en ingles). Si una imagen no sale o no es la que quieres, cambia ese titulo en data.js.
@@ -12,6 +22,7 @@ En galeria, el campo "wiki" esta dentro de cada ilustracion en gallery/index.htm
 Animales (data.js): ademas de los campos de siempre, cada animal puede llevar "significado" (que quiere decir su nombre),
 "datos" (lista de curiosidades) y "medidas: { largo, alto }" en metros, que usa el comparador. Son opcionales.
 Cada ficha tiene su direccion: explorer/index.html?id=9 abre el Spinosaurus.
+Tambien: explorer/index.html?periodo=Jurásico, comparator/index.html?a=1&b=9, fossilmap/index.html?id=7 y timeline/index.html#jurasico
 
 Timeline: timeline/mapas/ contiene un mapa de la Tierra por periodo (datos PALEOMAP de C. R. Scotese, licencia CC BY 4.0,
 procesados por J. S. Arias). Antes del Cambrico son ilustraciones artisticas. El hielo es aproximado.

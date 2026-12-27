@@ -32,8 +32,12 @@
       display: flex;
       gap: 0.4rem;
       flex-wrap: wrap;
-      max-width: 600px;
+      max-width: 640px;
+      align-items: center;
     }
+    #filtros { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    #buscar { width: 240px; padding: 0.35rem 0.8rem; font-size: 0.9rem; }
+    #p-animales { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 
     .filtro-btn {
       background: rgba(10,12,15,0.88);
@@ -124,7 +128,7 @@
 
     .panel-era-badge {
       display: inline-block;
-      font-size: 0.6rem;
+      font-size: 0.8rem;
       padding: 0.15rem 0.6rem;
       border-radius: 2px;
       border: 1px solid;
@@ -151,7 +155,7 @@
       margin: 1rem 0;
     }
     .panel-seccion {
-      font-size: 0.6rem;
+      font-size: 0.8rem;
       color: var(--acento);
       margin-bottom: 0.6rem;
     }
@@ -221,7 +225,7 @@
       backdrop-filter: blur(8px);
       font-size: 0.75rem;
     }
-    .ley-titulo { color: var(--texto-apagado); font-size: 0.6rem; margin-bottom: 0.5rem; }
+    .ley-titulo { color: var(--texto-apagado); font-size: 0.8rem; margin-bottom: 0.5rem; }
     .ley-item { display: flex; align-items: center; gap: 0.5rem; color: var(--texto-apagado); margin-bottom: 0.3rem; }
     .ley-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 
@@ -253,13 +257,10 @@
 <div id="mapa"></div>
 
 <div id="controles">
-  <button class="filtro-btn activo" onclick="filtrar('todos',this)">Todos</button>
-  <button class="filtro-btn" onclick="filtrar('Triásico',this)">Triásico</button>
-  <button class="filtro-btn" onclick="filtrar('Jurásico',this)">Jurásico</button>
-  <button class="filtro-btn" onclick="filtrar('Cretácico',this)">Cretácico</button>
-  <button class="filtro-btn" onclick="filtrar('Paleozoico',this)">Paleozoico</button>
-  <button class="filtro-btn" onclick="filtrar('Cenozoico',this)">Cenozoico</button>
-  <div id="contador">Mostrando <span id="cnt">0</span> yacimientos</div>
+  <input class="campo-texto" id="buscar" type="search" list="sitios" oninput="renderMarcadores()" onchange="irASitio(this.value)">
+  <datalist id="sitios"></datalist>
+  <div id="filtros"></div>
+  <div id="contador" aria-live="polite"></div>
 </div>
 
 <div id="panel">
@@ -270,25 +271,19 @@
     <div id="p-nombre" class="panel-nombre"></div>
     <div id="p-pais"   class="panel-pais"></div>
     <div class="panel-divisor"></div>
-    <div class="panel-seccion">Descripción</div>
+    <div class="panel-seccion" id="t-desc"></div>
     <div id="p-desc"   class="panel-desc"></div>
-    <div class="panel-seccion">Hallazgos principales</div>
+    <div class="panel-seccion" id="t-hall"></div>
     <div id="p-hallazgos"></div>
+    <div id="p-animales"></div>
     <div id="p-link"></div>
   </div>
 </div>
 
-<div id="leyenda">
-  <div class="ley-titulo">Era geológica</div>
-  <div class="ley-item"><div class="ley-dot" style="background:#c85030"></div> Triásico</div>
-  <div class="ley-item"><div class="ley-dot" style="background:#2a9a40"></div> Jurásico</div>
-  <div class="ley-item"><div class="ley-dot" style="background:#3aaa30"></div> Cretácico</div>
-  <div class="ley-item"><div class="ley-dot" style="background:#c8a030"></div> Paleozoico</div>
-  <div class="ley-item"><div class="ley-dot" style="background:#5a8aaa"></div> Cenozoico</div>
-</div>
+<div id="leyenda"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="../data.js"></script>
+<script src="../data.js"></script><script src="../fr.js"></script>
 <script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
 <script>
 
@@ -341,20 +336,22 @@ function renderMarcadores() {
   marcadores.forEach(m => mapa.removeLayer(m));
   marcadores = [];
 
-  const visibles = filtroActivo === 'todos'
-    ? YACIMIENTOS
-    : YACIMIENTOS.filter(y => y.era === filtroActivo);
+  const q = document.getElementById('buscar').value;
+  const visibles = YACIMIENTOS.filter(y => filtroActivo === 'todos' || y.era === filtroActivo).filter(o => {
+    const y = trYacimiento(o);   // se busca por nombre, país y hallazgos
+    return coincide(q, [o.nombre, y.nombre, y.pais, y.hallazgos.map(h => h.t).join(' ')].join(' · '));
+  }).map(trYacimiento);
 
-  document.getElementById('cnt').textContent = visibles.length;
+  document.getElementById('contador').innerHTML = `<span>${visibles.length}</span> ` + (visibles.length === 1 ? dos('yacimiento', 'site') : dos('yacimientos', 'sites'));
 
   visibles.forEach(y => {
-    const m = L.marker([y.lat, y.lng], { icon: crearIcono(y.color) })
+    const m = L.marker([y.lat, y.lng], { icon: crearIcono(y.color), title: y.nombre, alt: y.nombre })
       .addTo(mapa)
       .bindPopup(`
         <div class="popup-nombre">${emo(y.emoji, 16)} ${y.nombre}</div>
         <div class="popup-pais">${y.pais}</div>
         <div style="font-size:0.72rem;color:${y.color};letter-spacing:0.1em;text-transform:uppercase">${y.era}</div>
-        <div class="popup-btn" onclick="abrirPanel(${y.id})">Ver detalles ${ico('chevron-right', 14)}</div>
+        <div class="popup-btn" role="button" tabindex="0" onclick="abrirPanel(${y.id})">${dos('Ver detalles', 'Voir les détails')} ${ico('chevron-right', 14)}</div>
       `, { maxWidth: 220 });
 
     m.on('click', () => m.openPopup());
@@ -362,20 +359,34 @@ function renderMarcadores() {
   });
 }
 
-function filtrar(era, btn) {
+function filtrar(era) {
   filtroActivo = era;
-  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
-  btn.classList.add('activo');
   cerrarPanel();
+  pintarFiltros();
   renderMarcadores();
+}
+const ERAS = ['Paleozoico', 'Triásico', 'Jurásico', 'Cretácico', 'Cenozoico'];
+function pintarFiltros() {
+  document.getElementById('filtros').innerHTML = ['todos', ...ERAS].map(e =>
+    `<button class="filtro-btn ${e === filtroActivo ? 'activo' : ''}" aria-pressed="${e === filtroActivo}" onclick="filtrar('${e}')">${e === 'todos' ? dos('Todos', 'Tous') : trCorto(e)}</button>`).join('');
+}
+// Al elegir un yacimiento de la lista del buscador, el mapa vuela hasta él
+function irASitio(nombre) {
+  const y = YACIMIENTOS.find(o => normalizar(trYacimiento(o).nombre) === normalizar(nombre));
+  if (y) { filtroActivo = 'todos'; pintarFiltros(); abrirPanel(y.id); }
 }
 
 // ════════════════════════════════════════════
 //  PANEL LATERAL
 // ════════════════════════════════════════════
-function abrirPanel(id) {
-  const y = YACIMIENTOS.find(x => x.id === id);
-  if (!y) return;
+let abierto = null;
+function abrirPanel(id, quieto) {
+  const original = YACIMIENTOS.find(x => x.id === id);
+  if (!original) return;
+  const y = trYacimiento(original);
+  abierto = id;
+  history.replaceState(null, '', '?id=' + id);   // cada yacimiento tiene su dirección
+  mapa.closePopup();
 
   // Foto o fallback
   const fotoWrap = document.getElementById('panel-foto-wrap');
@@ -400,13 +411,21 @@ function abrirPanel(id) {
   `).join('');
 
   document.getElementById('p-link').innerHTML = y.link
-    ? `<a class="panel-link" href="${y.link}" target="_blank">${y.linkText} ${ico('external-link', 14)}</a>` : '';
+    ? `<a class="panel-link" href="${y.link}" target="_blank" rel="noopener">${y.linkText} ${ico('external-link', 14)}</a>` : '';
+
+  // Animales de esta web que aparecen entre los hallazgos
+  const texto = original.hallazgos.map(h => h.t).join(' ');
+  const animales = ANIMALES.filter(a => texto.includes(a.cientifico.split(' ')[0]) || texto.includes(a.nombre));
+  document.getElementById('p-animales').innerHTML = animales.map(a =>
+    `<a class="panel-link" href="../explorer/index.html?id=${a.id}">${ico(iconoAnimal(a), 14)} ${trAnimal(a).nombre}</a>`).join('');
 
   document.getElementById('panel').classList.add('visible');
-  mapa.flyTo([y.lat, y.lng], 5, { duration: 1.2 });
+  if (!quieto) mapa.flyTo([y.lat, y.lng], 5, { duration: 1.2 });
 }
 
 function cerrarPanel() {
+  if (abierto) history.replaceState(null, '', location.pathname);
+  abierto = null;
   document.getElementById('panel').classList.remove('visible');
 }
 
@@ -416,14 +435,28 @@ mapa.on('click', () => cerrarPanel());
 // ════════════════════════════════════════════
 //  NAV + IDIOMA + MODO
 // ════════════════════════════════════════════
-function renderNav() { chrome('fossilmap'); }
+function renderNav() {
+  chrome('fossilmap');
+  const g = id => document.getElementById(id);
+  g('buscar').placeholder = dos('Buscar lugar o animal...', 'Rechercher un lieu ou un animal...');
+  g('buscar').setAttribute('aria-label', g('buscar').placeholder);
+  g('sitios').innerHTML = YACIMIENTOS.map(o => { const y = trYacimiento(o); return `<option value="${y.nombre}">${y.pais}</option>`; }).join('');
+  g('t-desc').textContent = dos('Descripción', 'Description');
+  g('t-hall').textContent = dos('Hallazgos principales', 'Découvertes principales');
+  document.querySelector('.panel-cerrar').setAttribute('aria-label', dos('Cerrar', 'Fermer'));
+  g('leyenda').innerHTML = `<div class="ley-titulo">${dos('Época', 'Époque')}</div>` + ERAS.map(e => `<div class="ley-item"><div class="ley-dot" style="background:${ERA_COLORES[e]}"></div> ${trCorto(e)}</div>`).join('');
+  pintarFiltros();
+  renderMarcadores();
+  if (abierto) abrirPanel(abierto, true);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarPanel(); });
 window.renderPagina = renderNav;
 
 // ════════════════════════════════════════════
 //  INIT
 // ════════════════════════════════════════════
 renderNav();
-renderMarcadores();
+abrirPanel(+new URLSearchParams(location.search).get('id'));
 
 </script>
 </body>

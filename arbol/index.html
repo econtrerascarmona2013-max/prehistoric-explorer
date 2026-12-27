@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Árbol de la vida | Edu's Prehistoric Explorer</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><style>
+#arbol{font-size:1rem}
+#arbol details{margin-left:.6rem;border-left:2px solid var(--borde)}
+#arbol>details{margin-left:0;border-left:0}
+#arbol summary{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;padding:.4rem .6rem;border-radius:4px;cursor:pointer;list-style:none}
+#arbol summary::-webkit-details-marker{display:none}
+#arbol summary .ico{align-self:center;color:var(--acento);transition:transform .2s}
+#arbol details[open]>summary .ico{transform:rotate(90deg)}
+#arbol summary:hover{background:var(--surface)}
+#arbol summary b{font-size:1.1rem}
+#arbol summary small{font-size:.88rem;color:var(--texto-apagado)}
+.rama{padding:0 0 .4rem 1rem}
+.rama>p{color:var(--texto-apagado);max-width:65ch;margin:0 0 .5rem .6rem;font-size:.95rem}
+.hojas{display:flex;flex-wrap:wrap;gap:.6rem;margin:.3rem 0 .8rem .6rem}
+.hoja{display:flex;align-items:center;gap:.6rem;padding-right:.9rem;background:var(--surface);border:1px solid var(--borde);border-radius:4px;overflow:hidden;color:var(--texto);line-height:1.2}
+.hoja:hover,.hoja.marcada{border-color:var(--acento)}
+.hoja.marcada{box-shadow:0 0 0 1px var(--acento)}
+.hoja .media{width:56px;height:44px;aspect-ratio:auto;flex-shrink:0}
+.hoja .media-ico svg{width:20px;height:20px}
+.parentesco{background:var(--surface);border:1px solid var(--borde);border-radius:6px;padding:1.2rem 1.4rem;margin-bottom:2rem}
+.parentesco h2{font-size:1.25rem;margin-bottom:.8rem}
+.parentesco p{margin-top:.8rem;max-width:70ch}
+.parentesco select{max-width:100%}
+@media(max-width:600px){.rama{padding-left:.3rem}#arbol details{margin-left:.3rem}.hojas{margin-left:.3rem}}
+</style></head>
+<body data-page="arbol">
+<nav id="nav"></nav>
+<main class="contenedor">
+  <h1 class="seccion-titulo" id="titulo"></h1>
+  <p class="seccion-sub" id="sub"></p>
+  <section class="parentesco"><h2 id="p-titulo"></h2><div class="herramientas"><select class="campo-texto" id="animalA" onchange="parentesco()"></select><select class="campo-texto" id="animalB" onchange="parentesco()"></select></div><p id="p-res" aria-live="polite"></p></section>
+  <div class="herramientas"><input class="campo-texto" id="buscar" type="search" list="animales" onchange="irA(this.value)"><datalist id="animales"></datalist><button class="btn btn-secundario" id="abrir" onclick="todo(true)"></button><button class="btn btn-secundario" id="cerrar" onclick="todo(false)"></button></div>
+  <div id="arbol"></div>
+</main>
+<footer id="footer"></footer>
+<script src="../data.js"></script><script src="../fr.js"></script><script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
+<script>
+// Cada rama: nombre, nombre en francés, explicación, explicación en francés, animales de la web y ramas que salen de ella
+var ARBOL =
+["Animales", "Animaux", "Los primeros animales vivieron en el mar hace más de 575 millones de años.", "Les premiers animaux vivaient dans la mer il y a plus de 575 millions d'années.", [], [
+  ["Artrópodos y parientes", "Arthropodes et cousins", "Cuerpo por partes y, casi siempre, una cubierta dura. Hoy son la mayoría de los animales.", "Un corps en segments et, presque toujours, une enveloppe dure. Ce sont aujourd'hui la plupart des animaux.", [], [
+    ["Parientes antiguos", "Cousins anciens", "Animales del Cámbrico que se separaron antes que los artrópodos de verdad.", "Des animaux du Cambrien qui se sont séparés avant les vrais arthropodes.", [101,102,96], []],
+    ["Trilobites", "Trilobites", "Vivieron solo en el mar, durante unos 270 millones de años.", "Ils n'ont vécu que dans la mer, pendant environ 270 millions d'années.", [103], []],
+    ["Arañas, escorpiones y euriptéridos", "Araignées, scorpions et euryptérides", "Los euriptéridos, o escorpiones marinos, eran sus parientes acuáticos.", "Les euryptérides, ou scorpions de mer, étaient leurs cousins aquatiques.", [95], []],
+    ["Milpiés y ciempiés", "Mille-pattes", "De los primeros animales que vivieron en tierra firme.", "Parmi les premiers animaux à vivre sur la terre ferme.", [94], []],
+    ["Insectos y parientes", "Insectes et cousins", "Fueron los primeros animales en volar.", "Ce furent les premiers animaux à voler.", [93], []]
+  ]],
+  ["Moluscos", "Mollusques", "Caracoles, almejas, calamares y amonites.", "Escargots, palourdes, calmars et ammonites.", [116], []],
+  ["Vertebrados", "Vertébrés", "Animales con columna vertebral. Los primeros eran peces sin mandíbula.", "Les animaux à colonne vertébrale. Les premiers étaient des poissons sans mâchoire.", [], [
+    ["Peces acorazados", "Poissons cuirassés", "Placodermos: la cabeza cubierta de placas de hueso. Desaparecieron al final del Devónico.", "Les placodermes : la tête couverte de plaques d'os. Ils ont disparu à la fin du Dévonien.", [57], []],
+    ["Tiburones y parientes", "Requins et cousins", "Su esqueleto es de cartílago, y por eso casi solo fosilizan los dientes.", "Leur squelette est en cartilage : presque seules les dents se fossilisent.", [3,72,97], []],
+    ["Peces óseos y sus descendientes", "Poissons osseux et leurs descendants", "De un grupo de peces con aletas carnosas salieron todos los animales de cuatro patas.", "D'un groupe de poissons aux nageoires charnues viennent tous les animaux à quatre pattes.", [], [
+      ["Celacantos", "Cœlacanthes", "Se creían extintos hasta que en 1938 apareció uno vivo.", "On les croyait disparus jusqu'à ce qu'on en trouve un vivant en 1938.", [70], []],
+      ["Camino a tierra", "Vers la terre", "Peces con aletas parecidas a patas.", "Des poissons aux nageoires semblables à des pattes.", [58], []],
+      ["Anfibios antiguos", "Amphibiens anciens", "Dependían del agua, sobre todo para poner los huevos.", "Ils dépendaient de l'eau, surtout pour pondre.", [104,105], []],
+      ["Amniotas", "Amniotes", "Su embrión crece protegido por membranas, y así pudieron vivir lejos del agua.", "Leur embryon grandit protégé par des membranes : ils ont ainsi pu vivre loin de l'eau.", [], [
+        ["Sinápsidos", "Synapsides", "Los mamíferos y sus antepasados. Se separaron de los reptiles hace unos 320 millones de años.", "Les mammifères et leurs ancêtres. Ils se sont séparés des reptiles il y a environ 320 millions d'années.", [21,91,92,108], [
+          ["Mamíferos", "Mammifères", "Tienen pelo y dan leche a las crías. Aparecieron hace unos 225 millones de años.", "Ils ont des poils et allaitent leurs petits. Ils sont apparus il y a environ 225 millions d'années.", [], [
+            ["Marsupiales", "Marsupiaux", "Las crías nacen muy pequeñas y crecen en una bolsa.", "Les petits naissent minuscules et grandissent dans une poche.", [66,123,124], []],
+            ["Perezosos y armadillos", "Paresseux et tatous", "Un grupo que se originó en Sudamérica.", "Un groupe né en Amérique du Sud.", [61,62], []],
+            ["Elefantes y sirenios", "Éléphants et siréniens", "Aunque no lo parezca, los manatíes son parientes de los elefantes.", "Même si cela surprend, les lamantins sont des cousins des éléphants.", [2,23,122,68], []],
+            ["Carnívoros", "Carnivores", "Gatos, perros, osos y focas.", "Chats, chiens, ours et phoques.", [25,32], []],
+            ["Animales con pezuñas y ballenas", "Animaux à sabots et baleines", "Las ballenas vienen de animales terrestres emparentados con los hipopótamos. El lugar de Uintatherium no está claro.", "Les baleines viennent d'animaux terrestres cousins des hippopotames. La place d'Uintatherium n'est pas claire.", [24,63,64,65,121], [
+              ["Ballenas", "Baleines", "Pasaron de la tierra al mar en unos 10 millones de años.", "Elles sont passées de la terre à la mer en environ 10 millions d'années.", [120,59,60,71], []]
+            ]],
+            ["Primates", "Primates", "Monos, simios y humanos.", "Singes et humains.", [125,100,99], []]
+          ]]
+        ]],
+        ["Reptiles", "Reptiles", "Incluyen a los dinosaurios y, por tanto, a las aves.", "Ils comprennent les dinosaures et donc les oiseaux.", [], [
+          ["Mesosaurios", "Mésosaures", "Su lugar exacto en el árbol todavía se discute.", "Leur place exacte dans l'arbre est encore discutée.", [106], []],
+          ["Ictiosaurios", "Ichtyosaures", "Reptiles marinos con forma de delfín.", "Reptiles marins en forme de dauphin.", [30,87], []],
+          ["Plesiosaurios y pliosaurios", "Plésiosaures et pliosaures", "Reptiles marinos con cuatro aletas.", "Reptiles marins à quatre nageoires.", [20,54,55,56], []],
+          ["Lagartos y serpientes", "Lézards et serpents", "Los mosasaurios eran lagartos marinos gigantes.", "Les mosasaures étaient des lézards marins géants.", [18,90], []],
+          ["Tortugas", "Tortues", "El ADN indica que están más cerca de los cocodrilos que de los lagartos.", "L'ADN indique qu'elles sont plus proches des crocodiles que des lézards.", [88], []],
+          ["Arcosaurios y parientes", "Archosaures et cousins", "El grupo de los cocodrilos, los pterosaurios y los dinosaurios.", "Le groupe des crocodiles, des ptérosaures et des dinosaures.", [107], [
+            ["Cocodrilos y parientes", "Crocodiles et cousins", "Son los parientes vivos más cercanos de las aves.", "Ce sont les plus proches cousins vivants des oiseaux.", [89,115,26], []],
+            ["Pterosaurios", "Ptérosaures", "Los primeros vertebrados que volaron. No eran dinosaurios.", "Les premiers vertébrés à voler. Ce n'étaient pas des dinosaures.", [53,86,31,5,118], []],
+            ["Dinosaurios", "Dinosaures", "Aparecieron hace más de 230 millones de años. El sitio de los más antiguos se discute.", "Ils sont apparus il y a plus de 230 millions d'années. La place des plus anciens est discutée.", [41,40], [
+              ["Ornitisquios", "Ornithischiens", "Herbívoros con pico.", "Des herbivores à bec.", [], [
+                ["Acorazados y con placas", "Cuirassés et à plaques", "Estegosaurios y anquilosaurios.", "Stégosaures et ankylosaures.", [7,110,10,85], []],
+                ["Ornitópodos", "Ornithopodes", "Iguanodon y los dinosaurios de pico de pato.", "Iguanodon et les dinosaures à bec de canard.", [15,14,113,44,77], []],
+                ["Con cuernos", "À cornes", "Ceratopsios: de los pequeños y bípedos a los gigantes con gola.", "Les cératopsiens : des petits bipèdes aux géants à collerette.", [82,37,76,4], []],
+                ["De cabeza dura", "À tête dure", "Paquicefalosaurios, con el cráneo muy grueso.", "Les pachycéphalosaures, au crâne très épais.", [13], []]
+              ]],
+              ["De cuello largo", "À long cou", "Sauropodomorfos: entre ellos están los mayores animales terrestres.", "Les sauropodomorphes : parmi eux, les plus grands animaux terrestres.", [75,8,11,49,74,81,83,84,50,17,51], []],
+              ["Terópodos", "Théropodes", "Andaban a dos patas y casi todos comían carne.", "Ils marchaient sur deux pattes et presque tous mangeaient de la viande.", [39,48,109], [
+                ["Ceratosaurios", "Cératosaures", "Con cuernos en la cabeza y brazos cortos.", "À cornes sur la tête et à bras courts.", [73,28], []],
+                ["Espinosáuridos", "Spinosauridés", "Con hocico de cocodrilo, para pescar.", "À museau de crocodile, pour pêcher.", [38,111,9], []],
+                ["Alosaurios y parientes", "Allosaures et cousins", "Grandes cazadores antes de los tiranosaurios.", "De grands chasseurs avant les tyrannosaures.", [12,80,112,33,34], []],
+                ["Tiranosaurios", "Tyrannosaures", "Los primeros eran pequeños; los últimos, enormes.", "Les premiers étaient petits ; les derniers, énormes.", [78,45,46,1], []],
+                ["Pequeños con plumón", "Petits à duvet", "Parientes de Compsognathus. Hoy se discute si forman un grupo de verdad.", "Des cousins de Compsognathus. On discute encore s'ils forment un vrai groupe.", [16,79], []],
+                ["Con aspecto de avestruz", "À allure d'autruche", "Ornitomimosaurios.", "Les ornithomimosaures.", [114,47,52], []],
+                ["De grandes garras y con pico", "À grandes griffes et à bec", "Terizinosaurios y oviraptorosaurios.", "Thérizinosaures et oviraptorosaures.", [29,36], []],
+                ["Raptores", "Raptors", "Con plumas y una garra curva en cada pie.", "À plumes, avec une griffe courbe à chaque pied.", [43,35,19,6], []],
+                ["Aves", "Oiseaux", "Los únicos dinosaurios que sobrevivieron. Hoy hay más de 10.000 especies.", "Les seuls dinosaures survivants. Il y en a aujourd'hui plus de 10 000 espèces.", [42,117,119,98,69,22,67,27], []]
+              ]]
+            ]]
+          ]]
+        ]]
+      ]]
+    ]]
+  ]]
+]];
+var g = function (id) { return document.getElementById(id); };
+var camino = {};   // para cada animal, las ramas desde la raíz
+(function recorre(n, c) { c = c.concat([n]); n[4].forEach(function (id) { camino[id] = c; }); n[5].forEach(function (h) { recorre(h, c); }); })(ARBOL, []);
+var nombreRama = function (n) { return dos(n[0], n[1]); };
+var animal = function (id) { return ANIMALES.find(function (a) { return a.id === id; }); };
+function cuenta(n) { return n[5].reduce(function (s, h) { return s + cuenta(h); }, n[4].length); }
+function rama(n, nivel) {
+  var c = cuenta(n);
+  return '<details' + (nivel < 3 ? ' open' : '') + '><summary>' + ico('chevron-right', 16) + '<b>' + nombreRama(n) + '</b><small>' + c + (c === 1 ? dos(' animal', ' animal') : dos(' animales', ' animaux')) + '</small></summary><div class="rama"><p>' + dos(n[2], n[3]) + '</p>' +
+    (n[4].length ? '<div class="hojas">' + n[4].map(function (id) { var o = animal(id), a = trAnimal(o); return '<a class="hoja" id="a' + id + '" href="../explorer/index.html?id=' + id + '">' + media(a.wiki || a.cientifico, iconoAnimal(o), '') + '<span>' + a.nombre + '</span></a>'; }).join('') + '</div>' : '') +
+    n[5].map(function (h) { return rama(h, nivel + 1); }).join('') + '</div></details>';
+}
+function todo(v) { document.querySelectorAll('#arbol details').forEach(function (d, i) { d.open = v || !i; }); }
+function mostrar(id) {
+  var el = g('a' + id); if (!el) return;
+  for (var d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  document.querySelectorAll('.hoja.marcada').forEach(function (h) { h.classList.remove('marcada'); });
+  el.classList.add('marcada');
+  setTimeout(function () { el.scrollIntoView({ block: 'center' }); }, 60);
+}
+function irA(txt) { var a = txt && (ANIMALES.find(function (o) { return trAnimal(o).nombre === txt; }) || ANIMALES.find(function (o) { return coincideAnimal(o, txt); })); if (a) mostrar(a.id); }
+// La rama más pequeña que comparten los dos animales
+function parentesco() {
+  var a = +g('animalA').value, b = +g('animalB').value, ca = camino[a], cb = camino[b], i = 0;
+  while (ca[i + 1] && ca[i + 1] === cb[i + 1]) i++;
+  var na = trAnimal(animal(a)).nombre, nb = trAnimal(animal(b)).nombre, r = '<strong>' + nombreRama(ca[i]) + '</strong>';
+  g('p-res').innerHTML = a === b ? dos('Elige dos animales distintos.', 'Choisis deux animaux différents.')
+    : dos(na + ' y ' + nb + ' se juntan en la rama ' + r + '. ' + ca[i][2], na + ' et ' + nb + ' se rejoignent dans la branche ' + r + '. ' + ca[i][3]);
+}
+function renderPagina() {
+  chrome('arbol');
+  g('titulo').textContent = dos('Árbol de la vida', 'Arbre de la vie');
+  g('sub').textContent = dos('Los ' + ANIMALES.length + ' animales de la web, ordenados por parentesco. Pulsa una rama para abrirla. Es un árbol simplificado: muchos detalles todavía se investigan.', 'Les ' + ANIMALES.length + " animaux du site, classés par parenté. Appuie sur une branche pour l'ouvrir. C'est un arbre simplifié : beaucoup de détails sont encore étudiés.");
+  g('p-titulo').textContent = dos('¿Cómo de parientes son?', 'Quel est leur lien de parenté ?');
+  g('buscar').placeholder = dos('Buscar un animal...', 'Rechercher un animal...'); g('buscar').setAttribute('aria-label', g('buscar').placeholder);
+  g('abrir').textContent = dos('Abrir todo', 'Tout ouvrir'); g('cerrar').textContent = dos('Cerrar todo', 'Tout fermer');
+  var l = ANIMALES.filter(function (a) { return camino[a.id]; }).map(trAnimal).sort(function (a, b) { return a.nombre.localeCompare(b.nombre); });
+  g('animales').innerHTML = l.map(function (a) { return '<option value="' + a.nombre + '">'; }).join('');
+  [['animalA', 1], ['animalB', 27]].forEach(function (x) {
+    var s = g(x[0]), v = s.value || x[1];
+    s.innerHTML = l.map(function (a) { return '<option value="' + a.id + '">' + a.nombre + '</option>'; }).join(''); s.value = v;
+    s.setAttribute('aria-label', x[0] === 'animalA' ? dos('Primer animal', 'Premier animal') : dos('Segundo animal', 'Deuxième animal'));
+  });
+  g('arbol').innerHTML = rama(ARBOL, 0);
+  parentesco();
+}
+renderPagina();
+mostrar(+location.hash.replace('#a', ''));   // arbol/index.html#a9 va directo a un animal
+</script>
+</body></html>

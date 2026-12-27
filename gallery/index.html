@@ -23,11 +23,16 @@
     .item-galeria:hover { border-color: var(--acento); transform: scale(1.02); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
     .item-galeria img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
     .item-galeria:hover img { transform: scale(1.08); }
-    .item-tipo { position: absolute; top: 0.6rem; right: 0.6rem; font-size: 0.6rem; padding: 0.12rem 0.45rem; border-radius: 2px; background: rgba(10,12,15,0.75); color: var(--acento); border: 1px solid rgba(200,164,90,0.3); backdrop-filter: blur(4px); }
-    .item-overlay { position: absolute; inset: 0; background: rgba(10,12,15,0.84); display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; opacity: 0; transition: opacity 0.3s; }
-    .item-galeria:hover .item-overlay { opacity: 1; }
-    .overlay-titulo { font-family: 'Playfair Display', serif; font-size: 0.92rem; font-weight: 700; color: var(--texto); margin-bottom: 0.3rem; }
-    .overlay-desc { font-size: 0.75rem; color: rgba(255,255,255,0.7); font-style: italic; line-height: 1.4; }
+    .item-tipo { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 1; font-size: 0.75rem; padding: 0.12rem 0.45rem; border-radius: 2px; background: rgba(10,12,15,0.75); color: #d4a24c; border: 1px solid rgba(200,164,90,0.3); backdrop-filter: blur(4px); }
+    .item-overlay { position: absolute; left: 0; right: 0; bottom: 0; max-height: 100%; background: rgba(10,12,15,0.84); padding: 0.6rem 0.9rem; overflow: hidden; }
+    .overlay-desc { display: none; }
+    @media (hover: hover) { .item-galeria:hover .overlay-desc, .item-galeria:focus-visible .overlay-desc { display: block; } }
+    .modal-pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; border-top: 1px solid var(--borde); padding-top: 0.8rem; }
+    #modalNav { display: flex; gap: 0.5rem; }
+    #modalNav .btn { padding: 0.5rem 0.7rem; }
+    #modalFicha { margin-top: 1.2rem; }
+    .overlay-titulo { font-family: 'Playfair Display', serif; font-size: 0.92rem; font-weight: 700; color: #ece6d6; }
+    .overlay-desc { margin-top: 0.3rem; font-size: 0.82rem; color: rgba(255,255,255,0.7); font-style: italic; line-height: 1.4; }
     .img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; background: var(--surface2); }
     .img-placeholder .ph-emoji { font-size: 3rem; }
     .img-placeholder .ph-label { font-size: 0.75rem; color: var(--texto-apagado); }
@@ -45,10 +50,10 @@
     .modal-tipo { font-size: 0.78rem; color: var(--acento); margin-bottom: 0.8rem; }
     .modal-titulo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; margin-bottom: 0.8rem; line-height: 1.2; }
     .modal-desc { font-size: 0.9rem; color: var(--texto-apagado); line-height: 1.7; flex: 1; }
-    .modal-fuente { font-size: 0.78rem; color: var(--texto-dim); margin-top: 1.5rem; border-top: 1px solid var(--borde); padding-top: 0.8rem; }
+    .modal-fuente { font-size: 0.78rem; color: var(--texto-apagado); }
     .modal-cerrar { position: absolute; top: 1rem; right: 1rem; background: rgba(10,12,15,0.8); border: 1px solid var(--borde); color: var(--texto); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; backdrop-filter: blur(4px); }
     .modal-cerrar:hover { border-color: var(--acento); color: var(--acento); }
-    @media (max-width: 600px) { .modal { grid-template-columns: 1fr; } .modal-img, .modal-img-placeholder { min-height: 200px; } }
+    @media (max-width: 600px) { .modal { grid-template-columns: 1fr; overflow-y: auto; } .modal-img, .modal-img-placeholder { min-height: 200px; } }
   .item-galeria .media { position: absolute; inset: 0; aspect-ratio: auto; }
     #modalImgWrap { position: relative; min-height: 300px; }
     #modalImgWrap .media { position: absolute; inset: 0; aspect-ratio: auto; }
@@ -66,13 +71,13 @@
     <div class="controles">
       <div class="buscador-wrap">
         <span class="buscador-icon"><i data-i="search" data-s="18"></i></span>
-        <input class="buscador-input" id="buscadorInput" placeholder="Buscar ilustración..." oninput="aplicarFiltros()">
+        <input class="buscador-input" id="buscadorInput" oninput="aplicarFiltros()">
       </div>
       <div class="filtros" id="filtros"></div>
     </div>
     <div class="contador" id="contador"></div>
     <div class="grid-galeria" id="gridGaleria"></div>
-    <div class="sin-resultados" id="sinResultados">Sin resultados</div>
+    <div class="sin-resultados" id="sinResultados"></div>
   </div>
 
   <!-- Modal -->
@@ -83,7 +88,8 @@
         <div class="modal-tipo" id="modalTipo"></div>
         <div class="modal-titulo" id="modalTitulo"></div>
         <div class="modal-desc" id="modalDesc"></div>
-        <div class="modal-fuente" id="modalFuente"></div>
+        <div id="modalFicha"></div>
+        <div class="modal-pie"><div class="modal-fuente" id="modalFuente"></div><div id="modalNav"></div></div>
       </div>
     </div>
     <button class="modal-cerrar" onclick="cerrarModalBtn()"><i data-i="x" data-s="18"></i></button>
@@ -91,34 +97,34 @@
 
   <footer id="footer"></footer>
 
-  <script src="../data.js"></script>
+  <script src="../data.js"></script><script src="../fr.js"></script>
 <script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
   <script>
     const ILUSTRACIONES = [
-      { emoji:"🦖", label:"T. rex: reconstrucción", wiki:"Tyrannosaurus", tipo:"animal", desc:"Reconstrucción científica del Tyrannosaurus rex basada en fósiles del Cretácico tardío (~66 Ma). Norteamérica." },
-      { emoji:"🦣", label:"Mamut lanudo", wiki:"Woolly mammoth", tipo:"animal", desc:"Mammuthus primigenius, el mamut lanudo del Pleistoceno. Vivió en las estepas frías de Eurasia y Norteamérica hasta hace ~4.000 años." },
-      { emoji:"🦕", label:"Diplodocus: esqueleto", wiki:"Diplodocus", tipo:"animal", desc:"Esqueleto montado de Diplodocus carnegii en el Carnegie Museum of Natural History. Uno de los dinosaurios más largos conocidos (~27 m)." },
-      { emoji:"🐊", label:"Triceratops: cráneo fósil", wiki:"Triceratops", tipo:"animal", desc:"Cráneo de Triceratops horridus expuesto en el Museo Nacional de Historia Natural de Washington. Cretácico tardío, ~68–66 Ma." },
-      { emoji:"🦴", label:"Velociraptor: fósil Mongolia", wiki:"Velociraptor", tipo:"animal", desc:"Esqueleto articulado de Velociraptor mongoliensis del Cretácico tardío de Mongolia (~75 Ma). Mucho más pequeño que el de la película." },
-      { emoji:"🐟", label:"Dunkleosteus: mandíbula", wiki:"Dunkleosteus", tipo:"animal", desc:"Cráneo y mandíbula del pez acorazado Dunkleosteus terrelli del Devónico tardío (~380 Ma). Su mordida era una de las más potentes de la historia." },
-      { emoji:"🦟", label:"Insecto en ámbar", wiki:"Amber", tipo:"comparacion", desc:"Insecto preservado en ámbar del Cretácico (~100 Ma). El ámbar es una de las formas de preservación más espectaculares del registro fósil." },
-      { emoji:"🐦", label:"Archaeopteryx: fósil Berlín", wiki:"Archaeopteryx", tipo:"comparacion", desc:"Fósil de Archaeopteryx lithographica, el eslabón entre dinosaurios y aves. Jurásico tardío de Baviera (~150 Ma). Museo de Historia Natural de Berlín." },
-      { emoji:"🪨", label:"Fósil de amonita", wiki:"Ammonoidea", tipo:"comparacion", desc:"Amonita fosilizada del período Jurásico. Estos moluscos cefalópodos vivieron durante 300 millones de años y son excelentes fósiles guía." },
-      { emoji:"🐘", label:"Comparación: mamut vs elefante", wiki:"Woolly mammoth;African bush elephant", tipo:"comparacion", desc:"Comparación de tamaño entre el mamut lanudo (Mammuthus primigenius) y el elefante africano moderno. Ambos del mismo linaje evolutivo." },
-      { emoji:"🌿", label:"Bosque del Carbonífero", wiki:"Lepidodendron;Carboniferous", tipo:"ecosistema", desc:"Reconstrucción artística de los pantanos forestales del Carbonífero (~307 Ma). Licopodios gigantes de 30 m y un aire con más oxígeno que el actual." },
-      { emoji:"❄️", label:"Estepa del mamut: Pleistoceno", wiki:"Mammoth steppe", tipo:"ecosistema", desc:"Panorámica de la megafauna del Pleistoceno tardío en la estepa periglacial. Mamuts, rinocerontes lanudos y bisontes esteparios." },
-      { emoji:"🌊", label:"Mar del Cretácico", wiki:"Western Interior Seaway", tipo:"ecosistema", desc:"Reconstrucción del mar interior del Cretácico en Norteamérica. Mosasaurios, tortugas gigantes y amonitas dominaban estos mares cálidos." },
-      { emoji:"🌋", label:"Pangea: mapa supercontinente", wiki:"Pangaea", tipo:"ecosistema", desc:"Representación cartográfica de Pangea en el Pérmico tardío (~250 Ma), antes de que la deriva continental separara los continentes actuales." },
+      { emoji:"🦖", label:"Tyrannosaurus rex", wiki:"Tyrannosaurus", tipo:"animal", desc:"El gran depredador del final del Cretácico en Norteamérica (69–66 Ma). Medía unos 12 metros." },
+      { emoji:"🦣", label:"Mamut lanudo", wiki:"Woolly mammoth", tipo:"animal", desc:"Mammuthus primigenius vivió en las estepas frías de Eurasia y Norteamérica. Los últimos aguantaron en la isla de Wrangel hasta hace unos 4.000 años." },
+      { emoji:"🦕", label:"Diplodocus", wiki:"Diplodocus", tipo:"animal", desc:"Uno de los dinosaurios más largos que se conocen: unos 25 metros, casi todos de cuello y cola." },
+      { emoji:"🐊", label:"Triceratops", wiki:"Triceratops", tipo:"animal", desc:"Su cráneo, con tres cuernos y una gran gola, era uno de los mayores entre los animales terrestres. Cretácico tardío, 68–66 Ma." },
+      { emoji:"🦴", label:"Velociraptor", wiki:"Velociraptor", tipo:"animal", desc:"Vivió en Mongolia hace unos 75 Ma. Tenía plumas y el tamaño de un pavo, mucho menos que el de la película." },
+      { emoji:"🐟", label:"Dunkleosteus", wiki:"Dunkleosteus", tipo:"animal", desc:"Pez acorazado del Devónico tardío. En lugar de dientes tenía placas de hueso que cortaban como tijeras." },
+      { emoji:"🦟", label:"Ámbar", wiki:"Amber", tipo:"comparacion", desc:"Resina de árbol fosilizada. A veces guarda dentro insectos, plumas y hasta pequeños lagartos con todo detalle." },
+      { emoji:"🐦", label:"Archaeopteryx", wiki:"Archaeopteryx", tipo:"comparacion", desc:"Tenía plumas y alas como un ave, y dientes y cola larga como un dinosaurio. Jurásico tardío de Baviera, hace unos 150 Ma." },
+      { emoji:"🪨", label:"Amonites", wiki:"Ammonoidea", tipo:"comparacion", desc:"Parientes de los calamares con concha en espiral. Vivieron más de 300 millones de años y sirven para saber la edad de las rocas." },
+      { emoji:"🐘", label:"El mamut y sus parientes", wiki:"Woolly mammoth;African bush elephant", tipo:"comparacion", desc:"El mamut lanudo medía casi lo mismo que un elefante africano, pero su pariente vivo más cercano es el elefante asiático." },
+      { emoji:"🌿", label:"Bosque del Carbonífero", wiki:"Lepidodendron;Carboniferous", tipo:"ecosistema", desc:"Pantanos con licopodios gigantes de 30 m y un aire con más oxígeno que el actual. De ellos viene buena parte del carbón." },
+      { emoji:"❄️", label:"La estepa del mamut", wiki:"Mammoth steppe", tipo:"ecosistema", desc:"Una pradera fría que iba de España a Canadá, con mamuts, rinocerontes lanudos, caballos y bisontes." },
+      { emoji:"🌊", label:"El mar interior de Norteamérica", wiki:"Western Interior Seaway", tipo:"ecosistema", desc:"En el Cretácico, un mar cálido partía Norteamérica en dos. Allí vivían mosasaurios, tortugas gigantes y amonites." },
+      { emoji:"🌋", label:"Pangea", wiki:"Pangaea", tipo:"ecosistema", desc:"Hace entre 335 y 175 millones de años, casi toda la tierra firme formaba un solo supercontinente." },
       // Nuevas
-      { emoji:"🦷", label:"Mosasaurus: mandíbula", wiki:"Mosasaurus", tipo:"animal", desc:"Mandíbula del Mosasaurus hoffmannii, el reptil marino del Cretácico tardío. Los mayores rondaban los 12 metros. Su mordida era devastadora gracias a su doble fila de dientes." },
-      { emoji:"🐉", label:"Spinosaurus: reconstrucción", wiki:"Spinosaurus", tipo:"animal", desc:"Reconstrucción del Spinosaurus aegyptiacus, el depredador más largo conocido (~14 m). Pasaba mucho tiempo en el agua o cerca de ella, aunque se discute si buceaba para cazar." },
-      { emoji:"🦅", label:"Quetzalcoatlus: el pterosaurio más grande", wiki:"Quetzalcoatlus", tipo:"animal", desc:"Quetzalcoatlus northropi tenía una envergadura de ~11 metros, comparable a un avión ligero. Probablemente cazaba animales pequeños andando por el suelo, como las cigüeñas." },
-      { emoji:"🦦", label:"Megalodon: diente fósil", wiki:"Megalodon", tipo:"comparacion", desc:"Diente de Otodus megalodon comparado con el de un gran tiburón blanco moderno. El megalodon podía tener dientes de hasta 18 cm de altura." },
+      { emoji:"🦷", label:"Mosasaurus", wiki:"Mosasaurus", tipo:"animal", desc:"Reptil marino del final del Cretácico. Los mayores rondaban los 12 metros. En el paladar tenía una segunda fila de dientes para sujetar a sus presas." },
+      { emoji:"🐉", label:"Spinosaurus", wiki:"Spinosaurus", tipo:"animal", desc:"El depredador terrestre más largo que se conoce (~14 m). Pasaba mucho tiempo en el agua o cerca de ella, aunque se discute si buceaba para cazar." },
+      { emoji:"🦅", label:"Quetzalcoatlus: el pterosaurio gigante", wiki:"Quetzalcoatlus", tipo:"animal", desc:"Medía entre 10 y 12 metros de punta a punta de las alas, como una avioneta. Probablemente cazaba andando por el suelo, como las cigüeñas." },
+      { emoji:"🦦", label:"Megalodón", wiki:"Megalodon", tipo:"comparacion", desc:"El mayor tiburón conocido. Sus dientes llegaban a 18 cm; los de un tiburón blanco rara vez pasan de 6 o 7." },
       { emoji:"🌍", label:"Laurasia: cuando Pangea se partió", wiki:"Laurasia", tipo:"ecosistema", desc:"Laurasia, la mitad norte de Pangea, hace unos 200 millones de años, cuando el supercontinente empezaba a romperse. La deriva continental explica la distribución de fósiles similares en continentes hoy separados por océanos." },
-      { emoji:"🐢", label:"Archelon: tortuga gigante del Cretácico", wiki:"Archelon", tipo:"animal", desc:"Archelon ischyros era la tortuga más grande que ha existido (~4,6 m de longitud). Vivió en el mar interior del Cretácico en Norteamérica hace ~75 Ma." },
-      { emoji:"🦎", label:"Iguanodon: primer dinosaurio descrito", wiki:"Iguanodon", tipo:"animal", desc:"Iguanodon bernissartensis fue uno de los primeros dinosaurios científicamente descritos (1825). Los 38 esqueletos hallados en Bernissart (Bélgica) revolucionaron la paleontología." },
-      { emoji:"🌿", label:"Fósil de helecho: huella vegetal", wiki:"Neuropteris;Fern", tipo:"comparacion", desc:"Impresión fósil de Neuropteris, una planta con semillas y hojas de helecho del Carbonífero. Las plantas también fosilizan, dejando huellas precisas de su estructura en la roca." },
-      { emoji:"🌊", label:"Ichthyosaurus: reptil marino Jurásico", wiki:"Ichthyosaurus", tipo:"animal", desc:"Ichthyosaurus communis, el reptil marino que convergió evolutivamente con los delfines modernos. Jurásico inferior de Gran Bretaña. Daba a luz crías vivas en el mar." },
+      { emoji:"🐢", label:"Archelon: la tortuga gigante", wiki:"Archelon", tipo:"animal", desc:"La mayor tortuga conocida (~4,6 m). Vivió en el mar interior de Norteamérica hace unos 75 Ma." },
+      { emoji:"🦎", label:"Iguanodon: uno de los primeros", wiki:"Iguanodon", tipo:"animal", desc:"Fue el segundo dinosaurio en recibir nombre (1825), después de Megalosaurus. En una mina de Bernissart (Bélgica) aparecieron decenas de esqueletos." },
+      { emoji:"🌿", label:"Neuropteris: hojas en la roca", wiki:"Neuropteris;Fern", tipo:"comparacion", desc:"Planta con semillas y hojas de helecho del Carbonífero. Las plantas también fosilizan y dejan su forma marcada en la roca." },
+      { emoji:"🌊", label:"Ichthyosaurus", wiki:"Ichthyosaurus", tipo:"animal", desc:"Un reptil con forma de delfín: los dos llegaron a la misma solución por separado. Daba a luz crías vivas en el mar." },
       { emoji:"🦌", label:"Megaloceros: el ciervo gigante", wiki:"Megaloceros", tipo:"animal", desc:"Megaloceros giganteus, el ciervo con la mayor cornamenta conocida (~3,7 m de punta a punta). Pleistoceno de Eurasia. Se extinguió hace ~7.700 años." },
       { emoji:"🦖", label:"Giganotosaurus: gigante de la Patagonia", wiki:"Giganotosaurus", tipo:"animal", desc:"Giganotosaurus carolinii, uno de los mayores carnívoros terrestres conocidos (~12 m). Vivió en la Patagonia hace unos 111 millones de años, según una datación de 2026, y se descubrió en 1993." },
       { emoji:"🦖", label:"Utahraptor: el raptor gigante", wiki:"Utahraptor", tipo:"animal", desc:"Utahraptor ostrommaysi, un dromeosáurido de unos 6 m con una garra en hoz de ~24 cm. Cretácico temprano de Utah." },
@@ -146,6 +152,63 @@
       { emoji:"🌊", label:"Fauna de Ediacara", wiki:"Ediacaran biota", tipo:"ecosistema", desc:"Organismos de cuerpo blando que vivían en el fondo del mar hace entre 575 y 539 millones de años, antes de la explosión cámbrica." },
     ];
 
+    // Título y texto en francés, en el mismo orden que la lista de arriba
+    const ILUSTRACIONES_FR = [
+      ["Tyrannosaurus rex","Le grand prédateur de la fin du Crétacé en Amérique du Nord (69–66 Ma). Il mesurait environ 12 mètres."],
+      ["Mammouth laineux","Mammuthus primigenius vivait dans les steppes froides d'Eurasie et d'Amérique du Nord. Les derniers ont survécu sur l'île Wrangel jusqu'à il y a environ 4 000 ans."],
+      ["Diplodocus","L'un des plus longs dinosaures connus : environ 25 mètres, surtout de cou et de queue."],
+      ["Triceratops","Son crâne, avec trois cornes et une grande collerette, était l'un des plus grands chez les animaux terrestres. Crétacé supérieur, 68–66 Ma."],
+      ["Velociraptor","Il vivait en Mongolie il y a environ 75 Ma. Il avait des plumes et la taille d'une dinde, bien moins que dans le film."],
+      ["Dunkleosteus","Poisson cuirassé du Dévonien supérieur. À la place des dents, il avait des plaques d'os qui coupaient comme des ciseaux."],
+      ["Ambre","Résine d'arbre fossilisée. Elle garde parfois des insectes, des plumes et même de petits lézards dans tous leurs détails."],
+      ["Archaeopteryx","Il avait des plumes et des ailes comme un oiseau, des dents et une longue queue comme un dinosaure. Jurassique supérieur de Bavière, il y a environ 150 Ma."],
+      ["Ammonites","Cousines des calmars à coquille en spirale. Elles ont vécu plus de 300 millions d'années et servent à dater les roches."],
+      ["Le mammouth et ses cousins","Le mammouth laineux était presque aussi grand qu'un éléphant d'Afrique, mais son plus proche parent vivant est l'éléphant d'Asie."],
+      ["Forêt du Carbonifère","Des marais avec des lycopodes géants de 30 m et un air plus riche en oxygène qu'aujourd'hui. Une bonne partie du charbon en vient."],
+      ["La steppe à mammouths","Une prairie froide qui allait de l'Espagne au Canada, avec mammouths, rhinocéros laineux, chevaux et bisons."],
+      ["La mer intérieure d'Amérique du Nord","Au Crétacé, une mer chaude coupait l'Amérique du Nord en deux. Mosasaures, tortues géantes et ammonites y vivaient."],
+      ["Pangée","Il y a 335 à 175 millions d'années, presque toute la terre ferme formait un seul supercontinent."],
+      ["Mosasaurus","Reptile marin de la fin du Crétacé. Les plus grands approchaient 12 mètres. Une deuxième rangée de dents au palais lui servait à retenir ses proies."],
+      ["Spinosaurus","Le plus long prédateur terrestre connu (~14 m). Il passait beaucoup de temps dans l'eau ou près d'elle, mais on discute encore s'il plongeait pour chasser."],
+      ["Quetzalcoatlus : le ptérosaure géant","Il mesurait de 10 à 12 mètres d'envergure, comme un petit avion. Il chassait sans doute en marchant, comme les cigognes."],
+      ["Mégalodon","Le plus grand requin connu. Ses dents atteignaient 18 cm ; celles du grand requin blanc dépassent rarement 6 ou 7 cm."],
+      ["Laurasia : quand la Pangée s'est cassée","La moitié nord de la Pangée, il y a environ 200 millions d'années. La dérive des continents explique pourquoi on trouve des fossiles semblables sur des terres aujourd'hui séparées par des océans."],
+      ["Archelon : la tortue géante","La plus grande tortue connue (~4,6 m). Elle vivait dans la mer intérieure d'Amérique du Nord il y a environ 75 Ma."],
+      ["Iguanodon : l'un des premiers","Ce fut le deuxième dinosaure à recevoir un nom (1825), après Megalosaurus. Dans une mine de Bernissart (Belgique), on a trouvé des dizaines de squelettes."],
+      ["Neuropteris : des feuilles dans la roche","Plante à graines et à feuilles de fougère du Carbonifère. Les plantes aussi se fossilisent et laissent leur forme dans la roche."],
+      ["Ichthyosaurus","Un reptile en forme de dauphin : les deux sont arrivés à la même solution séparément. Il donnait naissance à des petits vivants en mer."],
+      ["Megaloceros : le cerf géant","Megaloceros giganteus portait les plus grands bois connus (~3,6 m d'une pointe à l'autre). Pléistocène d'Eurasie. Il a disparu il y a ~7 700 ans."],
+      ["Giganotosaurus : le géant de Patagonie","L'un des plus grands carnivores terrestres connus (~12 m). Il vivait en Patagonie il y a environ 111 millions d'années, selon une datation de 2026, et on l'a découvert en 1993."],
+      ["Utahraptor : le raptor géant","Un dromaeosauridé d'environ 6 m avec une griffe en faucille de ~24 cm. Crétacé inférieur de l'Utah."],
+      ["Patagotitan : le titan de 31 m","Titanosaure d'environ 31 m trouvé au Chubut (Argentine). Des copies de son squelette ont été exposées dans plusieurs musées."],
+      ["Liopleurodon : le pliosaure","Reptile marin prédateur du Jurassique moyen et supérieur. Il mesurait 6 ou 7 m, bien moins que les 25 m de certaines séries télévisées."],
+      ["Elasmosaurus : le long cou","Plésiosaure d'environ 10 m avec environ 72 vertèbres dans le cou. Crétacé supérieur du Kansas."],
+      ["Basilosaurus : la baleine à pattes","Baleine primitive de l'Éocène, longue de 20 m au maximum, avec de minuscules pattes arrière. Ses fossiles abondent au Wadi Al-Hitan, en Égypte."],
+      ["Livyatan : le cachalot prédateur","Cachalot prédateur du Miocène aux dents de ~36 cm au maximum. On l'a trouvé dans le désert d'Ica (Pérou)."],
+      ["Megatherium : le paresseux géant","Paresseux terrestre du Pléistocène d'Amérique du Sud. Il mesurait environ 6 m et pesait environ 4 000 kg."],
+      ["Tiktaalik : le poisson à pattes","Poisson du Dévonien supérieur (~375 Ma) avec des traits d'animal à quatre pattes. Trouvé sur l'île d'Ellesmere (Canada) en 2004."],
+      ["Paraceratherium : le géant sans cornes","Rhinocéros de l'Oligocène d'Asie et l'un des plus grands mammifères terrestres, d'environ 7,5 m."],
+      ["Microraptor : le dinosaure à quatre ailes","Dinosaure à plumes du Crétacé inférieur de Chine, avec de longues plumes aux bras et aux pattes."],
+      ["Dilophosaurus : celui aux crêtes","Théropode du Jurassique inférieur de l'Arizona avec deux fines crêtes sur le crâne. Rien ne prouve qu'il crachait du venin."],
+      ["Concavenator : le chasseur de Cuenca","Théropode d'environ 6 m avec une bosse près de la hanche. Il vivait il y a environ 125 millions d'années et a été trouvé à Las Hoyas (Cuenca)."],
+      ["Borealopelta : le dinosaure endormi","Il conserve son armure en place, sa peau et son dernier repas. Le conducteur d'une pelleteuse l'a trouvé dans une mine de l'Alberta en 2011."],
+      ["Yutyrannus : le tyran à plumes","Avec environ 9 m et 1 400 kg, c'est le plus grand dinosaure avec des preuves directes de plumes. Crétacé inférieur du Liaoning (Chine)."],
+      ["Amargasaurus : le cou à épines","Il avait deux rangées d'épines le long du cou. Crétacé inférieur de Neuquén (Argentine)."],
+      ["Sarcosuchus : le crocodile géant","Il mesurait plus de 9 m, le double d'un crocodile du Nil. Il vivait dans les rivières de l'actuel Sahara."],
+      ["Helicoprion : des dents en spirale","Spirale de dents d'un poisson du Permien. Pendant un siècle, personne n'a su où elle se plaçait : elle était dans la mâchoire inférieure."],
+      ["Anomalocaris : le chasseur du Cambrien","Long d'environ 35 cm, ce fut l'un des premiers grands prédateurs. Mers du Cambrien, il y a environ 508 millions d'années."],
+      ["Trilobites : les rois du Paléozoïque","Les trilobites ont vécu dans les mers pendant environ 270 millions d'années. Ils ont disparu lors de la grande extinction de la fin du Permien."],
+      ["Stromatolites : la vie la plus ancienne","Des couches de roche formées par des microbes. Les plus anciens acceptés ont environ 3 500 millions d'années, et certains grandissent encore à Shark Bay (Australie)."],
+      ["La forêt pétrifiée d'Arizona","Des troncs du Trias transformés en quartz. Les minéraux ont rempli le bois cellule par cellule et lui ont donné ses couleurs."],
+      ["Les empreintes de Laetoli","Des pas d'Australopithecus afarensis dans la cendre volcanique, vieux de 3,6 millions d'années. Ils prouvent que l'on marchait déjà debout."],
+      ["La faune d'Ediacara","Des organismes au corps mou qui vivaient au fond de la mer il y a 575 à 539 millions d'années, avant l'explosion cambrienne."]
+    ];
+    ILUSTRACIONES.forEach((x, i) => { x.fr = ILUSTRACIONES_FR[i]; });
+    const titulo = x => getLang() === 'fr' && x.fr ? x.fr[0] : x.label;
+    const texto  = x => getLang() === 'fr' && x.fr ? x.fr[1] : x.desc;
+    // Ficha del explorador que corresponde a cada imagen, si la hay
+    const ficha = x => x.tipo !== 'ecosistema' && ANIMALES.find(a => a.cientifico.split(' ')[0] === x.label.split(/[ :]/)[0] || a.nombre === x.label);
+
     const TIPOS = {
       es: { animal: 'Animal', ecosistema: 'Ecosistema', comparacion: 'Fósil / Comparación' },
       fr: { animal: 'Animal', ecosistema: 'Écosystème', comparacion: 'Fossile / Comparaison' }
@@ -158,7 +221,7 @@
       let lista = filtroActual === 'todos' ? ILUSTRACIONES : ILUSTRACIONES.filter(i => i.tipo === filtroActual);
       if (busqueda.trim()) {
         const q = normalizar(busqueda).trim();
-        lista = lista.filter(i => coincide(q, i.label) || normalizar(i.desc).includes(q));
+        lista = lista.filter(i => coincide(q, titulo(i)) || coincide(q, i.label) || normalizar(texto(i)).includes(q));
       }
       return lista;
     }
@@ -175,6 +238,11 @@
       document.getElementById('seccion-titulo').textContent = t('gallery_titulo');
       document.getElementById('seccion-sub').textContent    = t('gallery_sub');
 
+      const buscador = document.getElementById('buscadorInput');
+      buscador.placeholder = dos('Buscar ilustración...', 'Rechercher une image...');
+      buscador.setAttribute('aria-label', buscador.placeholder);
+      document.getElementById('sinResultados').textContent = dos('Sin resultados', 'Aucun résultat');
+
       document.getElementById('filtros').innerHTML = `
         <button class="btn-filtro ${filtroActual==='todos'?'activo':''}"      onclick="filtrarGaleria('todos',this)">${t('gallery_todos')}</button>
         <button class="btn-filtro ${filtroActual==='animal'?'activo':''}"     onclick="filtrarGaleria('animal',this)">${t('gallery_animales')}</button>
@@ -183,6 +251,7 @@
       `;
 
       renderizarGaleria(getLista());
+      if (abierta >= 0) abrirModal(abierta);
     }
 
     function renderizarGaleria(lista) {
@@ -200,12 +269,12 @@
       sin.style.display = 'none';
 
       document.getElementById('gridGaleria').innerHTML = lista.map((item) => `
-        <div class="item-galeria" role="button" tabindex="0" aria-label="${item.label}" onclick="abrirModal(${ILUSTRACIONES.indexOf(item)})">
+        <div class="item-galeria" role="button" tabindex="0" aria-label="${titulo(item)}" onclick="abrirModal(${ILUSTRACIONES.indexOf(item)})">
           <div class="item-tipo">${tipos[item.tipo]}</div>
-          ${media(item.wiki, icoDe(item.emoji, 'image'), item.label)}
+          ${media(item.wiki, icoDe(item.emoji, 'images'), titulo(item))}
           <div class="item-overlay">
-            <div class="overlay-titulo">${item.label}</div>
-            <div class="overlay-desc">${item.desc}</div>
+            <div class="overlay-titulo">${titulo(item)}</div>
+            <div class="overlay-desc">${texto(item)}</div>
           </div>
         </div>
       `).join('');
@@ -218,23 +287,48 @@
       renderizarGaleria(getLista());
     }
 
+    let abierta = -1;
+    // Pasa a la imagen anterior o siguiente de las que se están viendo
+    function pasar(dir) {
+      const l = getLista(), i = l.indexOf(ILUSTRACIONES[abierta]);
+      if (l.length) abrirModal(ILUSTRACIONES.indexOf(l[(i + dir + l.length) % l.length]));
+    }
+
     function abrirModal(idx) {
+      abierta = idx;
       const item = ILUSTRACIONES[idx];
       const lang = getLang();
       const tipos = TIPOS[lang] || TIPOS.es;
       document.getElementById('modalTipo').textContent   = tipos[item.tipo];
-      document.getElementById('modalTitulo').textContent = item.label;
-      document.getElementById('modalDesc').textContent   = item.desc;
-      document.getElementById('modalFuente').innerHTML = ico('camera', 14) + ' Imagen de <a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(item.wiki.split(';')[0]) + '" target="_blank" rel="noopener">Wikipedia</a>';
+      document.getElementById('modalTitulo').textContent = titulo(item);
+      document.getElementById('modalDesc').textContent   = texto(item);
+      const f = ficha(item);
+      document.getElementById('modalFicha').innerHTML = f ? `<a class="btn btn-secundario" href="../explorer/index.html?id=${f.id}">${dos('Ver su ficha', 'Voir la fiche')} ${ico('chevron-right', 16)}</a>` : '';
+      document.getElementById('modalNav').innerHTML = [[-1, 'chevron-left', dos('Anterior', 'Précédente')], [1, 'chevron-right', dos('Siguiente', 'Suivante')]]
+        .map(b => `<button class="btn btn-secundario" aria-label="${b[2]}" onclick="pasar(${b[0]})">${ico(b[1], 18)}</button>`).join('');
+      document.querySelector('.modal-cerrar').setAttribute('aria-label', dos('Cerrar', 'Fermer'));
+      document.getElementById('modalFuente').innerHTML = ico('camera', 14) + dos(' Imagen de', ' Image de') + ' <a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(item.wiki.split(';')[0]) + '" target="_blank" rel="noopener">Wikipedia</a>';
       const wrap = document.getElementById('modalImgWrap');
-      wrap.innerHTML = media(item.wiki, icoDe(item.emoji, 'image'), item.label);
+      wrap.innerHTML = media(item.wiki, icoDe(item.emoji, 'images'), titulo(item));
+      if (!document.getElementById('modalOverlay').classList.contains('visible')) setTimeout(() => document.querySelector('.modal-cerrar').focus(), 50);
       document.getElementById('modalOverlay').classList.add('visible');
       document.body.style.overflow = 'hidden';
     }
 
     function cerrarModal(e) { if (e.target === document.getElementById('modalOverlay')) cerrarModalBtn(); }
-    function cerrarModalBtn() { document.getElementById('modalOverlay').classList.remove('visible'); document.body.style.overflow = ''; }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModalBtn(); });
+    function cerrarModalBtn() {
+      if (abierta < 0) return;
+      const tarjeta = document.querySelector(`.item-galeria[onclick="abrirModal(${abierta})"]`);
+      abierta = -1;
+      if (tarjeta) tarjeta.focus({ preventScroll: true });
+      document.getElementById('modalOverlay').classList.remove('visible'); document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => {
+      if (abierta < 0) return;
+      if (e.key === 'Escape') cerrarModalBtn();
+      if (e.key === 'ArrowLeft') pasar(-1);
+      if (e.key === 'ArrowRight') pasar(1);
+    });
 
     renderPagina();
   </script>

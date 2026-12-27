@@ -5,6 +5,8 @@
 .animal-dia .media{aspect-ratio:4/3;border-radius:4px}
 .animal-dia h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.4rem}
 .animal-dia p{color:var(--texto-apagado);margin-bottom:.9rem;max-width:60ch}
+.titulo-bloque{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:3rem 0 1.2rem}
+.titulo-bloque h2{font-size:1.6rem}
 @media(max-width:600px){.animal-dia{grid-template-columns:1fr}}
 </style></head>
 <body data-page="home">
@@ -21,11 +23,13 @@
   </section>
   <section id="animalDia"></section>
   <div class="grid" id="seccionesGrid"></div>
+  <section id="quizBloque"></section>
+  <section id="ultimas"></section>
 </main>
 <footer id="footer"></footer>
-<script src="data.js"></script><script src="icons.js"></script><script src="images.js"></script><script src="common.js"></script>
+<script src="data.js"></script><script src="fr.js"></script><script src="icons.js"></script><script src="images.js"></script><script src="common.js"></script><script src="quiz.js"></script>
 <script>
-var SECCIONES = [['explorer','bone'],['landscapes','mountain'],['fossil','microscope'],['gallery','images'],['news','newspaper'],['books','book-open'],['comparator','ruler'],['timeline','hourglass'],['fossilmap','map-pin']];
+var SECCIONES = [['explorer','bone'],['landscapes','mountain'],['fossil','microscope'],['gallery','images'],['news','newspaper'],['books','book-open'],['comparator','ruler'],['timeline','hourglass'],['fossilmap','map-pin'],['arbol','tree-deciduous'],['juegos','lightbulb'],['glosario','library']];
 function renderPagina() {
   chrome('home');
   document.getElementById('home-badge').textContent = t('home_badge');
@@ -37,10 +41,31 @@ function renderPagina() {
     return '<a class="seccion-card" href="' + s[0] + '/index.html"><span class="seccion-icono">' + ico(s[1], 26) + '</span><div><div class="seccion-card-titulo">' + t('home_card_' + s[0] + '_titulo') + '</div><div class="seccion-card-desc">' + t('home_card_' + s[0] + '_desc') + '</div></div></a>';
   }).join('');
   // Animal del día: cambia cada día y es el mismo para todos
-  var a = ANIMALES[Math.floor(Date.now() / 864e5) * 37 % ANIMALES.length], fr = getLang() === 'fr';
-  document.getElementById('animalDia').innerHTML = '<a class="animal-dia" href="explorer/index.html?id=' + a.id + '">' + media(a.wiki || a.cientifico, iconoAnimal(a), a.nombre) +
+  var o = ANIMALES[Math.floor(Date.now() / 864e5) * 37 % ANIMALES.length], a = trAnimal(o), fr = getLang() === 'fr';
+  document.getElementById('animalDia').innerHTML = '<a class="animal-dia" href="explorer/index.html?id=' + a.id + '">' + media(a.wiki || a.cientifico, iconoAnimal(o), a.nombre) +
     '<div><p class="seccion-label">' + (fr ? 'Animal du jour' : 'Animal del día') + '</p><h2>' + a.nombre + '</h2><p>' + a.datos[Math.floor(Date.now() / 864e5) % 3] + '</p><span class="btn btn-secundario">' + (fr ? 'Voir la fiche' : 'Ver su ficha') + ' ' + ico('chevron-right', 16) + '</span></div></a>';
+  document.getElementById('ultimas').innerHTML = '<div class="titulo-bloque"><h2>' + dos('Últimas noticias', 'Dernières actualités') + '</h2><a href="news/index.html">' + dos('Ver todas', 'Tout voir') + ' ' + ico('chevron-right', 16) + '</a></div><div class="grid">' +
+    NOTICIAS.slice(0, 3).map(trNoticia).map(function (n) {
+      return '<a class="card" href="' + n.url + '" target="_blank" rel="noopener">' + media(n.wiki || 'Dinosaur', 'newspaper', n.titulo) + '<div class="card-cuerpo"><div class="card-meta"><span class="chip chip-' + n.categoria + '">' + t('cat_' + n.categoria) + '</span><span>' + n.fecha + '</span></div><h3 class="card-titulo">' + n.titulo + '</h3><span class="card-fuente">' + ico('external-link', 14) + n.fuente + '</span></div></a>';
+    }).join('') + '</div>';
+  pintarQuiz();
   WikiImg.fill(document.getElementById('heroImg')); WikiImg.fill(document.getElementById('animalDia'));
+}
+/* Juego de preguntas (las preguntas las hace quiz.js) */
+var TIPOS_PORTADA = ['nombre', 'grande', 'antiguo', 'descripcion'];
+var pregunta = null, respuesta = null, racha = 0;
+function siguiente() { pregunta = crearPregunta(TIPOS_PORTADA, pregunta ? [pregunta.id] : []); respuesta = null; pintarQuiz(); document.querySelector('.quiz-op').focus({ preventScroll: true }); }
+function responder(id) {
+  if (respuesta !== null) return;
+  respuesta = id;
+  if (id === pregunta.id) { racha++; localStorage.setItem('quiz-record', Math.max(racha, +localStorage.getItem('quiz-record') || 0)); } else racha = 0;
+  pintarQuiz();
+  document.getElementById('quizSig').focus({ preventScroll: true });
+}
+function pintarQuiz() {
+  if (!pregunta) pregunta = crearPregunta(TIPOS_PORTADA);
+  document.getElementById('quizBloque').innerHTML = '<div class="titulo-bloque"><h2>' + dos('¿Cuánto sabes?', 'Que sais-tu ?') + '</h2><span>' + dos('Racha: ', 'Série : ') + racha + ' · ' + dos('Récord: ', 'Record : ') + (+localStorage.getItem('quiz-record') || 0) + ' · <a href="juegos/index.html">' + dos('Más juegos', 'Plus de jeux') + ' ' + ico('chevron-right', 16) + '</a></span></div>' +
+    htmlPregunta(pregunta, respuesta, 'responder', respuesta !== null ? '<button class="btn btn-primario" id="quizSig" onclick="siguiente()">' + dos('Siguiente', 'Suivante') + '</button>' : '<span></span>', '');
 }
 renderPagina();
 </script>

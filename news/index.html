@@ -1,19 +1,24 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Science News | Edu's Prehistoric Explorer</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Science News | Edu's Prehistoric Explorer</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><style>.filtros{margin-bottom:1rem}.contador{font-size:.9rem;color:var(--texto-apagado);margin-bottom:1.2rem}</style></head>
 <body data-page="news">
 <nav id="nav"></nav>
 <main class="contenedor">
   <p class="seccion-label" id="seccion-label"></p>
   <h1 class="seccion-titulo" id="seccion-titulo"></h1>
   <p class="seccion-sub" id="seccion-sub"></p>
+  <div class="herramientas">
+    <input class="campo-texto" id="buscar" type="search" oninput="pintar()">
+    <select class="campo-texto" id="anio" onchange="anio=this.value;pintar()"></select>
+  </div>
   <div class="filtros" id="filtros"></div>
+  <p class="contador" id="contador" aria-live="polite"></p>
   <div class="grid" id="gridNoticias"></div>
   <div class="sin-resultados" id="sinResultados"></div>
 </main>
 <footer id="footer"></footer>
-<script src="../data.js"></script><script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
+<script src="../data.js"></script><script src="../fr.js"></script><script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
 <script>
-var filtro = 'todos';
+var filtro = 'todos', anio = 'todos';
 function esUrl(s) { return /^https?:\/\//.test(s || ''); }
 function enlace(n) { return n.url || (esUrl(n.fuente) ? n.fuente : null); }
 function nombreFuente(n) {
@@ -29,8 +34,19 @@ function renderPagina() {
   g('filtros').innerHTML = ['todos', 'descubrimiento', 'ciencia', 'curiosidad'].map(function (c) {
     return '<button class="btn-filtro ' + (c === filtro ? 'activo' : '') + '" onclick="filtro=\'' + c + '\';renderPagina()">' + t(c === 'todos' ? 'news_todas' : 'news_' + c) + '</button>';
   }).join('');
-  var lista = NOTICIAS.filter(function (n) { return filtro === 'todos' || n.categoria === filtro; });
-  g('sinResultados').textContent = lista.length ? '' : t('news_sin_result');
+  g('buscar').placeholder = dos('Buscar en las noticias...', 'Rechercher dans les actualités...');
+  g('buscar').setAttribute('aria-label', g('buscar').placeholder);
+  var anios = Array.from(new Set(NOTICIAS.map(function (n) { return n.fecha.slice(-4); }))).sort().reverse();
+  g('anio').setAttribute('aria-label', dos('Año', 'Année'));
+  g('anio').innerHTML = '<option value="todos">' + dos('Todos los años', 'Toutes les années') + '</option>' + anios.map(function (a) { return '<option' + (a === anio ? ' selected' : '') + '>' + a + '</option>'; }).join('');
+  pintar();
+}
+function pintar() {
+  var g = function (id) { return document.getElementById(id); }, q = g('buscar').value;
+  var lista = NOTICIAS.filter(function (n) { return (filtro === 'todos' || n.categoria === filtro) && (anio === 'todos' || n.fecha.slice(-4) === anio); }).map(trNoticia)
+    .filter(function (n) { return coincide(q, n.titulo + ' ' + n.resumen + ' ' + n.fuente); });
+  g('contador').textContent = lista.length + ' ' + (lista.length === 1 ? dos('noticia', 'actualité') : dos('noticias', 'actualités'));
+  g('sinResultados').textContent = lista.length ? '' : dos('No hay noticias con esa búsqueda.', 'Aucune actualité pour cette recherche.');
   g('gridNoticias').innerHTML = lista.map(function (n) {
     var href = enlace(n), tag = href ? 'a' : 'div';
     return '<' + tag + ' class="card"' + (href ? ' href="' + href + '" target="_blank" rel="noopener"' : '') + '>' + media(n.wiki || 'Dinosaur', 'newspaper', n.titulo) +
@@ -40,6 +56,7 @@ function renderPagina() {
   }).join('');
   WikiImg.fill(g('gridNoticias'));
 }
+document.getElementById('buscar').value = new URLSearchParams(location.search).get('q') || '';   // enlace del buscador general
 renderPagina();
 </script>
 </body></html>

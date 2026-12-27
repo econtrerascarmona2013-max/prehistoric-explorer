@@ -1,58 +1,65 @@
 // ============================================
-// SUPABASE CONFIG
+// VALORACIONES (base de datos en Supabase)
+// La clave es pública a propósito: solo permite leer votos y añadir uno nuevo.
+// No se guarda ningún dato de la persona que vota.
 // ============================================
-const SUPABASE_URL = 'https://wdnemhqunkmdlafewpdl.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndkbmVtaHF1bmttZGxhZmV3cGRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MjM1MDksImV4cCI6MjA4OTA5OTUwOX0.qST2b7PwmMYA-Mr3npFCsqx2lS5yi0YcfnLRplQBg3Y';
+const SUPABASE_URL = 'https://czgfarcrlxigvxlriycp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_TJFJr_9cRAGWVPX_jr2h-A_V5DSn6J9';
 
-// ── FUNCIONES DE VALORACIÓN ──
-
-// Obtener media y total de valoraciones para un item
-async function obtenerValoracion(tipo, itemId) {
-  const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/valoraciones?tipo=eq.${tipo}&item_id=eq.${itemId}&select=estrellas`,
-    { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }, signal: AbortSignal.timeout(10000) }
-  );
-  if (!res.ok) throw new Error('Supabase respondió ' + res.status);
-  const data = await res.json();
-  if (!data.length) return { media: 0, total: 0 };
-  const media = data.reduce((a, b) => a + b.estrellas, 0) / data.length;
-  return { media: Math.round(media * 10) / 10, total: data.length };
-}
-
-// Enviar valoración
-async function enviarValoracion(tipo, itemId, estrellas) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/valoraciones`, {
-    method: 'POST',
-    headers: {
-      'apikey': SUPABASE_KEY,
-      'Authorization': `Bearer ${SUPABASE_KEY}`,
-      'Content-Type': 'application/json',
-      'Prefer': 'return=minimal'
-    },
-    body: JSON.stringify({ tipo, item_id: itemId, estrellas }),
+async function pedirSupabase(ruta, opciones) {
+  const o = opciones || {};
+  const res = await fetch(SUPABASE_URL + '/rest/v1/' + ruta, {
+    ...o,
+    headers: { apikey: SUPABASE_KEY, ...(o.headers || {}) },
     signal: AbortSignal.timeout(10000)
   });
-  return res.ok;
+  if (!res.ok) throw new Error('Supabase respondió ' + res.status);
+  return res;
 }
 
-// Generar HTML del widget de estrellas
+// Media y total de un elemento
+async function obtenerValoracion(tipo, itemId) {
+  const res = await pedirSupabase(`valoraciones_resumen?tipo=eq.${tipo}&item_id=eq.${itemId}&select=media,total`);
+  return (await res.json())[0] || { media: 0, total: 0 };
+}
+
+// Todas las medias de un tipo: { id: { media, total } }
+async function obtenerRanking(tipo) {
+  const res = await pedirSupabase(`valoraciones_resumen?tipo=eq.${tipo}&select=item_id,media,total`);
+  const mapa = {};
+  (await res.json()).forEach(f => { mapa[f.item_id] = f; });
+  return mapa;
+}
+
+async function enviarValoracion(tipo, itemId, estrellas) {
+  await pedirSupabase('valoraciones', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ tipo, item_id: itemId, estrellas })
+  });
+}
+
+const claveVoto = (tipo, itemId) => `voto2-${tipo}-${itemId}`;
+
+// HTML de las estrellas. Son botones: también se puede votar con el teclado
 function widgetEstrellas(tipo, itemId, containerId) {
+  const fr = getLang() === 'fr';
   return `
     <div class="valoracion-widget" id="${containerId}">
-      <div class="val-estrellas" id="stars-${containerId}">
-        ${[1,2,3,4,5].map(n => `
-          <span class="estrella" data-n="${n}" 
-            onmouseover="hoverEstrellas('${containerId}',${n})"
-            onmouseout="resetEstrellas('${containerId}')"
-            onclick="votar('${tipo}',${itemId},${n},'${containerId}')">☆</span>
+      <div class="val-estrellas" id="stars-${containerId}" role="group" aria-label="${fr ? 'Note cet animal' : 'Valora este animal'}" onmouseleave="resetEstrellas('${containerId}')">
+        ${[1, 2, 3, 4, 5].map(n => `
+          <button type="button" class="estrella" aria-label="${n} ${n > 1 ? (fr ? 'étoiles' : 'estrellas') : (fr ? 'étoile' : 'estrella')}"
+            onmouseenter="hoverEstrellas('${containerId}',${n})" onfocus="hoverEstrellas('${containerId}',${n})" onblur="resetEstrellas('${containerId}')"
+            onclick="votar('${tipo}',${itemId},${n},'${containerId}')">☆</button>
         `).join('')}
       </div>
-      <div class="val-info" id="info-${containerId}">${t('val_cargando')}</div>
+      <div class="val-info" id="info-${containerId}" aria-live="polite">${t('val_cargando')}</div>
     </div>
   `;
 }
 
-// Cargar valoración en un widget
+const estrellasDe = containerId => document.querySelectorAll(`#stars-${containerId} .estrella`);
+
 async function cargarWidget(tipo, itemId, containerId) {
   let valoracion = null;
   try { valoracion = await obtenerValoracion(tipo, itemId); }
@@ -63,54 +70,40 @@ async function cargarWidget(tipo, itemId, containerId) {
   document.getElementById(`stars-${containerId}`).hidden = !valoracion;
   if (!valoracion) { info.textContent = t('val_no_disponible'); return; }
   const { media, total } = valoracion;
-  if (total === 0) {
-    info.textContent = t('val_sin_votos');
-  } else {
-    info.textContent = `${media} ★ (${total} ${t(total !== 1 ? 'val_votos' : 'val_voto')})`;
-  }
-  // Mostrar estrellas llenas según media
-  const stars = document.querySelectorAll(`#stars-${containerId} .estrella`);
-  stars.forEach((s, i) => {
-    s.textContent = i < Math.round(media) ? '★' : '☆';
+  const numero = String(media).replace('.', ',');
+  info.textContent = total ? `${numero} ★ (${total} ${t(total !== 1 ? 'val_votos' : 'val_voto')})` : t('val_sin_votos');
+  const mio = localStorage.getItem(claveVoto(tipo, itemId));
+  if (mio) info.textContent += ` · ${t('val_ya_votaste')} (${mio} ★)`;
+  estrellasDe(containerId).forEach((s, i) => {
     s.classList.toggle('llena', i < Math.round(media));
+    s.disabled = !!mio;
   });
-
-  // Comprobar si ya votó (localStorage)
-  const yaVoto = localStorage.getItem(`voto-${tipo}-${itemId}`);
-  if (yaVoto) {
-    stars.forEach(s => s.style.cursor = 'default');
-    stars.forEach(s => s.onmouseover = null);
-    stars.forEach(s => s.onmouseout = null);
-    stars.forEach(s => s.onclick = null);
-    info.textContent += ' · ' + t('val_ya_votaste');
-  }
+  resetEstrellas(containerId);
 }
 
 function hoverEstrellas(containerId, n) {
-  const stars = document.querySelectorAll(`#stars-${containerId} .estrella`);
-  stars.forEach((s, i) => s.textContent = i < n ? '★' : '☆');
+  estrellasDe(containerId).forEach((s, i) => { if (!s.disabled) s.textContent = i < n ? '★' : '☆'; });
 }
 
 function resetEstrellas(containerId) {
-  const yaVoto = localStorage.getItem(`voto-${containerId}`);
-  if (yaVoto) return;
-  // Restaurar estado actual
-  const stars = document.querySelectorAll(`#stars-${containerId} .estrella`);
-  stars.forEach(s => s.textContent = s.classList.contains('llena') ? '★' : '☆');
+  estrellasDe(containerId).forEach(s => { s.textContent = s.classList.contains('llena') ? '★' : '☆'; });
 }
 
 async function votar(tipo, itemId, estrellas, containerId) {
-  const yaVoto = localStorage.getItem(`voto-${tipo}-${itemId}`);
-  if (yaVoto) return;
-
-  let ok = false;
-  try { ok = await enviarValoracion(tipo, itemId, estrellas); }
-  catch (e) { console.warn('No se pudo votar:', e.message); }
-  if (!ok) {
+  if (localStorage.getItem(claveVoto(tipo, itemId))) return;
+  const botones = estrellasDe(containerId);
+  botones.forEach(b => { b.disabled = true; });   // evita dos votos con un doble clic
+  try {
+    await enviarValoracion(tipo, itemId, estrellas);
+  } catch (e) {
+    console.warn('No se pudo votar:', e.message);
+    botones.forEach(b => { b.disabled = false; });
     const info = document.getElementById(`info-${containerId}`);
     if (info) info.textContent = t('val_error_voto');
     return;
   }
-  localStorage.setItem(`voto-${tipo}-${itemId}`, estrellas);
+  localStorage.setItem(claveVoto(tipo, itemId), estrellas);
   await cargarWidget(tipo, itemId, containerId);
+  // El explorador enseña las notas en las tarjetas
+  if (typeof ranking !== 'undefined') obtenerRanking(tipo).then(r => { ranking = r; filtrarAnimales(); }).catch(() => {});
 }

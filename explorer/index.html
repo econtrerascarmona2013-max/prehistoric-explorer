@@ -27,6 +27,13 @@
     .card-animal:hover { border-color: var(--acento); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(200,164,90,0.1); }
     .card-animal .media { aspect-ratio: 4/3; }
     .card-info { padding: 1rem; }
+    .card-dato { font-size: 0.85rem; color: var(--texto-apagado); margin-bottom: 0.6rem; }
+    .card-pie { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .card-pie span + span { color: var(--acento); font-size: 0.85rem; white-space: nowrap; }
+    .orden { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--texto-apagado); }
+    .detalle-nav { display: flex; justify-content: space-between; gap: 0.8rem; margin-top: 2.5rem; }
+    .detalle-nav .btn { min-width: 0; }
+    .detalle-nav .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .card-nombre { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
     .card-cientifico { font-size: 0.78rem; color: var(--texto-apagado); font-style: italic; margin-bottom: 0.5rem; }
     .sin-resultados { text-align: center; padding: 4rem 2rem; color: var(--texto-apagado); font-style: italic; display: none; }
@@ -83,7 +90,12 @@
         <div class="filtros" id="filtros-dieta"></div>
       </div>
 
-      <div class="contador-resultados" id="contador"></div>
+      <div class="herramientas">
+        <label class="orden"><span id="label-orden"></span> <select class="campo-texto" id="orden" onchange="cambiarOrden(this.value)"></select></label>
+        <button class="btn btn-secundario" id="btn-favs" onclick="soloFavoritos = !soloFavoritos; renderPagina()"></button>
+        <button class="btn btn-secundario" id="btn-azar" onclick="alAzar()"></button>
+      </div>
+      <div class="contador-resultados" id="contador" aria-live="polite"></div>
       <div class="grid-animales" id="gridAnimales"></div>
       <div class="sin-resultados" id="sinResultados"></div>
     </div>
@@ -97,7 +109,7 @@
   <footer id="footer"></footer>
   
   <script src="../supabase.js"></script>
-  <script src="../data.js"></script>
+  <script src="../data.js"></script><script src="../fr.js"></script>
 <script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
   <script>
     // Clasificación de períodos por animal (basado en data.js)
@@ -106,7 +118,7 @@
       'Jurásico':    a => a.periodo.toLowerCase().includes('jurás'),
       'Cretácico':   a => a.periodo.toLowerCase().includes('cretác'),
       'Paleozoico':  a => a.periodo.toLowerCase().includes('pérmico') || a.periodo.toLowerCase().includes('devónico') || a.periodo.toLowerCase().includes('carbon') || a.periodo.toLowerCase().includes('cámbr') || a.periodo.toLowerCase().includes('ordov') || a.periodo.toLowerCase().includes('silúr'),
-      'Cenozoico':   a => a.periodo.toLowerCase().includes('pleisto') || a.periodo.toLowerCase().includes('mioceno') || a.periodo.toLowerCase().includes('plioceno') || a.periodo.toLowerCase().includes('holoceno') || a.periodo.toLowerCase().includes('actual') || a.periodo.toLowerCase().includes('eoceno') || a.periodo.toLowerCase().includes('oligoceno'),
+      'Cenozoico':   a => a.periodo.toLowerCase().includes('pleisto') || a.periodo.toLowerCase().includes('mioceno') || a.periodo.toLowerCase().includes('plioceno') || a.periodo.toLowerCase().includes('holoceno') || a.periodo.toLowerCase().includes('actual') || a.periodo.toLowerCase().includes('paleoceno') || a.periodo.toLowerCase().includes('eoceno') || a.periodo.toLowerCase().includes('oligoceno'),
     };
 
     const DIETA_MAP = {
@@ -119,6 +131,27 @@
     let filtroPeriodo = 'todos';
     let filtroDieta   = 'todos';
     let animalAbierto = null;
+    let posLista = 0;          // por dónde ibas en la lista, para volver al mismo sitio
+    let soloFavoritos = false;
+    let orden = 'lista';
+    let ranking = {};          // votos por animal; se piden una vez al abrir la página
+    let ultimaLista = ANIMALES; // la lista que se ve, para pasar de una ficha a otra en ese orden
+    const pedidoPeriodo = new URLSearchParams(location.search).get('periodo');   // ?periodo=Jurásico (enlace desde el timeline)
+    if (PERIODO_MAP[pedidoPeriodo]) filtroPeriodo = pedidoPeriodo;
+
+    // El tamaño es la mayor de las dos medidas; la edad, cuándo apareció
+    const tam = a => { const m = medidasDe(a); return m ? Math.max(m.largo, m.alto) : 0; };
+    const ORDENES = {
+      lista:    ['Orden de la web', 'Ordre du site', null],
+      nombre:   ['Nombre (A–Z)', 'Nom (A–Z)', (a, b) => trAnimal(a).nombre.localeCompare(trAnimal(b).nombre, getLang())],
+      grande:   ['De mayor a menor', 'Du plus grand au plus petit', (a, b) => tam(b) - tam(a)],
+      pequeno:  ['De menor a mayor', 'Du plus petit au plus grand', (a, b) => tam(a) - tam(b)],
+      antiguo:  ['Más antiguos primero', "Les plus anciens d'abord", (a, b) => edadDe(b) - edadDe(a)],
+      reciente: ['Más recientes primero', "Les plus récents d'abord", (a, b) => edadDe(a) - edadDe(b)],
+      votos:    ['Mejor valorados', 'Les mieux notés', (a, b) => { const x = ranking[a.id] || { media: 0, total: 0 }, y = ranking[b.id] || { media: 0, total: 0 }; return y.media - x.media || y.total - x.total; }],
+    };
+    function cambiarOrden(v) { orden = v; filtrarAnimales(); }
+    function alAzar() { verAnimal(ANIMALES[Math.floor(Math.random() * ANIMALES.length)].id); }
 
     function renderPagina() {
       const lang = getLang();
@@ -149,7 +182,7 @@
       // Filtros período
       document.getElementById('filtros-periodo').innerHTML = [
         ['todos',      lang === 'fr' ? 'Tous' : 'Todos'],
-        ['Triásico',   lang === 'fr' ? 'Triasique' : 'Triásico'],
+        ['Triásico',   lang === 'fr' ? 'Trias' : 'Triásico'],
         ['Jurásico',   lang === 'fr' ? 'Jurassique' : 'Jurásico'],
         ['Cretácico',  lang === 'fr' ? 'Crétacé' : 'Cretácico'],
         ['Paleozoico', lang === 'fr' ? 'Paléozoïque' : 'Paleozoico'],
@@ -169,6 +202,14 @@
         <button class="btn-filtro ${filtroDieta===val?'activo-tipo':''} ${filtroDieta===val?'activo':''}"
           onclick="setFiltroDieta('${val}',this)">${label}</button>
       `).join('');
+
+      document.getElementById('campoBusqueda').setAttribute('aria-label', t('explorer_titulo'));
+      document.getElementById('label-orden').textContent = dos('Ordenar:', 'Trier :');
+      document.getElementById('orden').innerHTML = Object.keys(ORDENES).map(k => `<option value="${k}" ${orden === k ? 'selected' : ''}>${ORDENES[k][lang === 'fr' ? 1 : 0]}</option>`).join('');
+      const favs = document.getElementById('btn-favs');
+      favs.innerHTML = ico('star', 16) + dos(' Mis favoritos', ' Mes favoris') + ' (' + Favoritos.lista().length + ')';
+      favs.setAttribute('aria-pressed', soloFavoritos);
+      document.getElementById('btn-azar').innerHTML = ico('sparkles', 16) + dos(' Sorpréndeme', ' Au hasard');
 
       filtrarAnimales();
       if (animalAbierto) verAnimal(animalAbierto, true);
@@ -194,8 +235,16 @@
       if (q)
         lista = lista.filter(a => coincideAnimal(a, q));
 
-      document.getElementById('contador').innerHTML =
-        `Mostrando <span>${lista.length}</span> de ${ANIMALES.length} animales`;
+      if (soloFavoritos)
+        lista = lista.filter(a => Favoritos.tiene(a.id));
+
+      if (ORDENES[orden][2]) lista = lista.slice().sort(ORDENES[orden][2]);
+      ultimaLista = lista;
+
+      document.getElementById('contador').innerHTML = dos('Mostrando', 'Affichage de') + ` <span>${lista.length}</span> ` + dos('de', 'sur') + ` ${ANIMALES.length} ` + dos('animales', 'animaux');
+      document.getElementById('sinResultados').textContent = soloFavoritos && !Favoritos.lista().length
+        ? dos('Aún no tienes favoritos. Abre un animal y pulsa «Guardar en favoritos».', "Tu n'as pas encore de favoris. Ouvre un animal et appuie sur « Ajouter aux favoris ».")
+        : t('explorer_sin_result');
 
       renderizarAnimales(lista);
     }
@@ -208,16 +257,18 @@
       grid.innerHTML = lista.map(tarjeta).join('');
     }
 
-    function tarjeta(a) {
+    function tarjeta(o) {
+      const a = trAnimal(o), v = ranking[a.id];
       return `
         <div class="card-animal" role="button" tabindex="0" onclick="verAnimal(${a.id})">
-          ${media(a.wiki || a.cientifico, iconoAnimal(a), a.nombre)}
+          ${media(a.wiki || a.cientifico, iconoAnimal(o), a.nombre)}
           <div class="card-info">
             <div class="card-nombre">${a.nombre}</div>
             <div class="card-cientifico">${a.cientifico}</div>
-            <span class="etiqueta etiqueta-${a.estado}">
+            <div class="card-dato">${a.periodo.split(' (')[0]}</div>
+            <div class="card-pie"><span class="etiqueta etiqueta-${a.estado}">
               ${a.estado === 'extinto' ? t('explorer_extinto') : t('explorer_viviente')}
-            </span>
+            </span><span>${v ? '★ ' + String(v.media).replace('.', ',') : ''}${Favoritos.tiene(a.id) ? ' ' + ico('star', 14) : ''}</span></div>
           </div>
         </div>
       `;
@@ -236,19 +287,21 @@
     }
 
     function verAnimal(id, sinHistorial) {
-      const a = ANIMALES.find(x => x.id === id);
-      if (!a) return cerrarDetalle(true);
+      const o = ANIMALES.find(x => x.id === id);
+      if (!o) return cerrarDetalle(true);
+      const a = trAnimal(o);
       const lang = getLang();
+      if (!animalAbierto) posLista = window.scrollY;
       animalAbierto = id;
       if (!sinHistorial) history.pushState({ id }, '', '?id=' + id);
       document.title = a.nombre + " | Edu's Prehistoric Explorer";
       document.getElementById('vistaLista').classList.add('oculta');
       document.getElementById('vistaDetalle').classList.add('visible');
       document.getElementById('btn-volver').textContent = t('explorer_volver');
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       document.getElementById('contenidoDetalle').innerHTML = `
         <div class="detalle-cabecera animar">
-          <div class="detalle-media">${media(a.wiki || a.cientifico, iconoAnimal(a), a.nombre)}</div>
+          <div class="detalle-media">${media(a.wiki || a.cientifico, iconoAnimal(o), a.nombre)}</div>
           <div>
             <h2 class="detalle-titulo">${a.nombre}</h2>
             <div class="detalle-sci">${a.cientifico}</div>
@@ -277,22 +330,52 @@
           </div>
         </div>
         <div class="detalle-enlaces">
+          <button class="btn btn-secundario" aria-pressed="${Favoritos.tiene(a.id)}" onclick="alternarFavorito(${a.id}, this)">${textoFavorito(a.id)}</button>
+          <button class="btn btn-secundario" onclick="compartir(document.title)">${ico('external-link', 16)} ${dos('Compartir', 'Partager')}</button>
           <a class="btn btn-secundario" href="../comparator/index.html?a=${a.id}">${ico('ruler', 16)} ${lang === 'fr' ? 'Comparer la taille' : 'Comparar tamaño'}</a>
-          <a class="btn btn-secundario" href="https://en.wikipedia.org/wiki/${encodeURIComponent((a.wiki || a.cientifico).split(';')[0].replace(/ /g, '_'))}" target="_blank" rel="noopener">${ico('external-link', 16)} ${lang === 'fr' ? 'Plus sur Wikipédia (anglais)' : 'Más en Wikipedia (inglés)'}</a>
+          <a class="btn btn-secundario" href="../arbol/index.html#a${a.id}">${ico('tree-deciduous', 16)} ${dos('Ver sus parientes', 'Voir ses cousins')}</a>
+          <a class="btn btn-secundario" href="https://en.wikipedia.org/wiki/${encodeURIComponent((a.wiki || a.cientifico).split(';')[0].replace(/ /g, '_'))}" target="_blank" rel="noopener">${ico('external-link', 16)} ${lang === 'fr' ? 'Wikipédia (en anglais)' : 'Wikipedia (en inglés)'}</a>
         </div>
         ${widgetEstrellas('animal', a.id, `animal-${a.id}`)}
         <h3 class="parecidos-titulo">${lang === 'fr' ? 'À voir aussi' : 'También te puede interesar'}</h3>
-        <div class="grid-animales">${parecidos(a).map(tarjeta).join('')}</div>
+        <div class="grid-animales">${parecidos(o).map(tarjeta).join('')}</div>
+        ${navegacion(o)}
       `;
       cargarWidget('animal', a.id, `animal-${a.id}`);
     }
+    const textoFavorito = id => ico('star', 16) + (Favoritos.tiene(id) ? dos(' En favoritos', ' Dans les favoris') : dos(' Guardar en favoritos', ' Ajouter aux favoris'));
+    function alternarFavorito(id, btn) {
+      Favoritos.alternar(id);
+      btn.innerHTML = textoFavorito(id);
+      btn.setAttribute('aria-pressed', Favoritos.tiene(id));
+    }
+    // Anterior y siguiente, en el orden de la lista que se estaba viendo
+    function vecinos(o) {
+      const l = ultimaLista.includes(o) ? ultimaLista : ANIMALES, i = l.indexOf(o);
+      return [l[i - 1], l[i + 1]];
+    }
+    function navegacion(o) {
+      const [a, s] = vecinos(o);
+      return `<div class="detalle-nav">
+        ${a ? `<button class="btn btn-secundario" onclick="verAnimal(${a.id})">${ico('chevron-left', 16)}<span>${trAnimal(a).nombre}</span></button>` : '<span></span>'}
+        ${s ? `<button class="btn btn-secundario" onclick="verAnimal(${s.id})"><span>${trAnimal(s).nombre}</span>${ico('chevron-right', 16)}</button>` : ''}
+      </div>`;
+    }
+    document.addEventListener('keydown', e => {
+      if (!animalAbierto || e.altKey || e.ctrlKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+      const [a, s] = vecinos(ANIMALES.find(x => x.id === animalAbierto));
+      if (e.key === 'ArrowLeft' && a) verAnimal(a.id);
+      if (e.key === 'ArrowRight' && s) verAnimal(s.id);
+      if (e.key === 'Escape') cerrarDetalle();
+    });
+
     function cerrarDetalle(sinHistorial) {
       animalAbierto = null;
       if (!sinHistorial) history.pushState({}, '', location.pathname);
-      document.title = "Animal Explorer | Edu's Prehistoric Explorer";
+      renderPagina();   // vuelve a poner el título y actualiza favoritos
       document.getElementById('vistaLista').classList.remove('oculta');
       document.getElementById('vistaDetalle').classList.remove('visible');
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: posLista, behavior: 'instant' });
     }
 
     function abrirSegunURL() {
@@ -301,8 +384,9 @@
     }
     window.addEventListener('popstate', abrirSegunURL);
 
-    renderPagina();
     abrirSegunURL();
+    if (animalAbierto) renderPagina();
+    obtenerRanking('animal').then(r => { ranking = r; if (Object.keys(r).length) filtrarAnimales(); }).catch(() => {});
   </script>
 </body>
 </html>

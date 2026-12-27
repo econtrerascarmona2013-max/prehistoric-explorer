@@ -24,15 +24,15 @@
   <div id="panel"></div>
 </main>
 <footer id="footer"></footer>
-<script src="../data.js"></script><script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
+<script src="../data.js"></script><script src="../fr.js"></script><script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
 <script>
 var BIOMAS = [
-  { nombre: "Bosques del Carbonífero", periodo: "358–299 Ma", icono: "trees", wiki: "Carboniferous;Lepidodendron", clima: "Cálido y húmedo, ~30°C", flora: "Licopodios gigantes de 30 m, helechos arborescentes", fauna: "Libélulas gigantes, escorpiones de 70cm", desc: "Selvas tropicales que cubrían Europa y América del Norte. Parte de la vegetación quedaba enterrada en suelos encharcados sin llegar a pudrirse, y con el tiempo formó el carbón que usamos hoy." },
-  { nombre: "Desiertos del Triásico", periodo: "252–201 Ma", icono: "sun", wiki: "Triassic;Pangaea", clima: "Árido y caluroso, hasta 50°C", flora: "Coníferas, cicadáceas, helechos", fauna: "Primeros dinosaurios, reptiles arcosaurios", desc: "El interior de Pangea era un desierto donde las temperaturas superaban los 50°C. Aquí surgieron los primeros dinosaurios." },
+  { nombre: "Bosques del Carbonífero", periodo: "358–299 Ma", icono: "trees", wiki: "Carboniferous;Lepidodendron", clima: "Cálido y húmedo, ~30 °C", flora: "Licopodios gigantes de 30 m, helechos arborescentes", fauna: "Parientes gigantes de las libélulas, escorpiones de 70 cm", desc: "Selvas tropicales que cubrían Europa y América del Norte. Parte de la vegetación quedaba enterrada en suelos encharcados sin llegar a pudrirse, y con el tiempo formó el carbón que usamos hoy." },
+  { nombre: "Desiertos del Triásico", periodo: "252–201 Ma", icono: "sun", wiki: "Triassic;Pangaea", clima: "Árido y muy caluroso", flora: "Coníferas, cicadáceas, helechos", fauna: "Primeros dinosaurios, reptiles arcosaurios", desc: "El interior de Pangea era muy seco, con mucho calor y estaciones muy marcadas. En ese mundo surgieron los primeros dinosaurios, hace más de 230 millones de años." },
   { nombre: "Océanos del Cretácico", periodo: "145–66 Ma", icono: "waves", wiki: "Mosasaurus;Cretaceous", clima: "Muy cálido, con aguas tropicales de más de 30 °C", flora: "Algas, primeras angiospermas costeras", fauna: "Mosasaurios, plesiosaurios, Archelon", desc: "El nivel del mar era mucho más alto que hoy, quizá unos 200 m en su máximo, y buena parte de los continentes estaba inundada. Un mar partía Norteamérica en dos y en él cazaban reptiles marinos gigantes." },
   { nombre: "Tundra del Pleistoceno", periodo: "Desde hace 2,6 Ma hasta hace 11.700 años", icono: "snowflake", wiki: "Mammoth steppe;Woolly mammoth", clima: "Frío y seco, con glaciaciones y épocas más suaves", flora: "Gramíneas, musgos, árboles enanos", fauna: "Mamuts, rinocerontes lanudos, bisontes, leones de las cavernas", desc: "La megafauna del Pleistoceno coexistió con los humanos modernos. Muchas especies desaparecieron al final por la caza, el cambio del clima o ambas cosas: todavía se discute cuánto pesó cada una." },
   { nombre: "Mares del Ordovícico", periodo: "487–443 Ma", icono: "shell", wiki: "Ordovician;Trilobite", clima: "Cálido, luego glaciación terminal", flora: "Algas marinas, plantas terrestres primitivas", fauna: "Trilobites, cefalópodos, primeros vertebrados", desc: "La vida animal explotó en diversidad. El período terminó con una de las 5 grandes extinciones masivas." },
-  { nombre: "Pantanos del Carbonífero", periodo: "320–300 Ma", icono: "cloud-fog", wiki: "Lepidodendron;Carboniferous", clima: "Húmedo tropical, alta humedad", flora: "Sigillaria, Lepidodendron (30m), Calamites", fauna: "Hylonomus (1er reptil), Arthropleura (milpiés de 2m)", desc: "Los pantanos carboníferos son la fuente del carbón que el mundo usa hoy. El aire tenía más oxígeno que hoy, lo que favorecía los incendios." },
+  { nombre: "Pantanos del Carbonífero", periodo: "320–300 Ma", icono: "cloud-fog", wiki: "Lepidodendron;Carboniferous", clima: "Húmedo tropical, alta humedad", flora: "Sigillaria, Lepidodendron (30m), Calamites", fauna: "Hylonomus (uno de los primeros reptiles), Arthropleura (milpiés de 2 m)", desc: "De estos pantanos viene buena parte del carbón del mundo. El aire tenía más oxígeno que hoy, lo que favorecía los incendios." },
   {"nombre": "Mares del Cámbrico", "periodo": "539–487 Ma", "icono": "shell", "wiki": "Cambrian;Burgess Shale", "clima": "Cálido, con mares someros y sin hielo en los polos", "flora": "Algas y bacterias; aún no había plantas terrestres", "fauna": "Trilobites, Anomalocaris, Hallucigenia, Opabinia", "desc": "La llamada «explosión cámbrica»: en unas decenas de millones de años aparecen casi todos los grandes grupos de animales actuales, muchos con conchas y esqueletos."},
   {"nombre": "Arrecifes del Devónico", "periodo": "419–359 Ma", "icono": "fish", "wiki": "Devonian;Dunkleosteus", "clima": "Cálido, con mares someros y arrecifes", "flora": "Primeros bosques (Archaeopteris, hasta 30 m) y helechos", "fauna": "Dunkleosteus, Tiktaalik, Ichthyostega, tiburones primitivos", "desc": "La «edad de los peces»: aparecen peces acorazados gigantes y los primeros vertebrados con patas. El período termina con una extinción masiva en el Devónico tardío."},
   {"nombre": "Bosques polares del Cretácico", "periodo": "145–66 Ma", "icono": "trees", "wiki": "Polar dinosaurs;Cretaceous", "clima": "Templado, con meses de oscuridad y sin casquetes de hielo", "flora": "Coníferas, helechos y ginkgos", "fauna": "Leaellynasaura, Pachyrhinosaurus, Nanuqsaurus", "desc": "Hace unos 100 millones de años había dinosaurios cerca de los polos. Soportaban noches de varios meses y un clima más fresco, pero sin hielo permanente."},
@@ -51,11 +51,18 @@ var EXTINCIONES = [
   ["Final del Cretácico","hace 66 Ma","orbit","Chicxulub crater;Cretaceous–Paleogene extinction event","~75 % de las especies","Un asteroide de unos 10 km cayó en Chicxulub (México) y oscureció el cielo. El vulcanismo de la India pudo empeorarlo.","Todos los dinosaurios menos las aves, los pterosaurios, los mosasaurios y los amonites.","Los mamíferos y las aves se diversificaron hasta el mundo actual."],
   ["¿La sexta? La crisis actual","desde hace unos miles de años","user","Holocene extinction;Dodo","Las especies desaparecen entre 100 y 1.000 veces más rápido de lo normal","Nosotros: destrucción de hábitats, caza y pesca excesivas, especies invasoras y cambio climático.","Dodo, alca gigante, vaca marina de Steller, moas y tilacino, entre muchas otras.","Aún no ha llegado al nivel de las cinco grandes, y se puede frenar."]
 ];
-var RECON = [["Océano del Cretácico", "waves", "Mosasaurus;Cretaceous"], ["Selva del Jurásico", "trees", "Jurassic;Morrison Formation"], ["Desierto del Triásico", "sun", "Triassic"], ["Tundra del Pleistoceno", "snowflake", "Mammoth steppe"], ["Pangea en el Pérmico", "flame", "Pangaea;Permian"], ["Pantanos del Carbonífero", "cloud-fog", "Lepidodendron"],
-  ["Mares del Cámbrico", "shell", "Cambrian;Burgess Shale"],
-  ["Arrecifes del Devónico", "fish", "Devonian;Dunkleosteus"],
-  ["Bosque polar del Cretácico", "trees", "Polar dinosaurs;Cretaceous"],
-  ["Praderas del Mioceno", "wheat", "Miocene;Grassland"]];
+// Cómo se sabe: icono, foto, pista, explicación y ejemplo (en español y en francés)
+var PISTAS = [
+  ["sprout","Pollen","Polen fósil","Cada planta tiene un polen distinto, y su cubierta es tan dura que aguanta millones de años.","En el fondo de antiguos lagos del Sáhara hay polen de plantas de sabana: así se sabe que fue verde.","Pollen fossile","Chaque plante a un pollen différent, et son enveloppe est si dure qu'elle résiste des millions d'années.","Au fond d'anciens lacs du Sahara, on trouve du pollen de savane : on sait donc qu'il a été vert."],
+  ["leaf","Leaf;Fossil","La forma de las hojas","Los árboles de sitios cálidos suelen tener hojas de borde liso; los de sitios fríos, con dientes.","Contando cuántas hojas de cada tipo hay en un yacimiento se calcula la temperatura que hacía.","La forme des feuilles","Les arbres des régions chaudes ont souvent des feuilles à bord lisse ; ceux des régions froides, à bord denté.","En comptant les feuilles de chaque type dans un gisement, on estime la température de l'époque."],
+  ["snowflake","Ice core","Burbujas de aire en el hielo","La nieve atrapa aire al convertirse en hielo. Cada burbuja es una muestra del aire de entonces.","El hielo de la Antártida guarda un registro continuo de unos 800.000 años de dióxido de carbono.","Des bulles d'air dans la glace","En devenant glace, la neige piège de l'air. Chaque bulle est un échantillon de l'air de l'époque.","La glace de l'Antarctique garde un registre continu d'environ 800 000 ans de dioxyde de carbone."],
+  ["shell","Foraminifera","Conchas microscópicas","El oxígeno de las conchas de los foraminíferos cambia según la temperatura del mar y el hielo que hay en el mundo.","Con ellas se ha dibujado la curva del clima de los últimos 66 millones de años.","Des coquilles microscopiques","L'oxygène des coquilles de foraminifères change selon la température de la mer et la quantité de glace sur Terre.","Grâce à elles, on a tracé la courbe du climat des 66 derniers millions d'années."],
+  ["layers","Paleosol","Suelos fósiles","El color, las raíces y los nódulos de cal de un suelo antiguo cuentan cuánto llovía.","Los suelos rojizos con nódulos de cal suelen indicar un clima cálido con una estación seca.","Des sols fossiles","La couleur, les racines et les nodules de calcaire d'un sol ancien racontent combien il pleuvait.","Les sols rouges à nodules calcaires indiquent souvent un climat chaud avec une saison sèche."],
+  ["waves","Ripple marks;Cross-bedding","Ondas en la roca","El agua y el viento dejan ondas en la arena que a veces se convierten en piedra.","Su forma dice si allí había una playa, un río o una duna, y hacia dónde iba la corriente.","Des rides dans la roche","L'eau et le vent laissent dans le sable des rides qui deviennent parfois de la pierre.","Leur forme dit s'il y avait une plage, une rivière ou une dune, et dans quel sens allait le courant."],
+  ["flame","Coal","Carbón y sal","El carbón se forma en pantanos y las capas de sal, cuando un mar se evapora.","Las gruesas capas de sal bajo el Mediterráneo son la prueba de que llegó a secarse.","Charbon et sel","Le charbon se forme dans des marais et les couches de sel, quand une mer s'évapore.","Les épaisses couches de sel sous la Méditerranée prouvent qu'elle s'est asséchée."],
+  ["compass","Paleomagnetism","La brújula de las rocas","Al enfriarse, la lava guarda la dirección del campo magnético, y con ella la latitud donde se formó.","Así se sabe cómo se han movido los continentes y se dibujan mapas como los de la línea del tiempo.","La boussole des roches","En refroidissant, la lave garde la direction du champ magnétique, et donc la latitude où elle s'est formée.","On sait ainsi comment les continents ont bougé et on dessine des cartes comme celles de la chronologie."],
+  ["search","Coprolite","Excrementos y estómagos","Los coprolitos (cacas fósiles) y el contenido del estómago dicen quién se comía a quién.","Dentro de Borealopelta se conserva su última comida: sobre todo helechos.","Excréments et estomacs","Les coprolithes (crottes fossiles) et le contenu de l'estomac disent qui mangeait qui.","Dans Borealopelta, on conserve son dernier repas : surtout des fougères."]
+];
 var COMPARA = [
   ["Sahara", "~10.000 años", "sprout", "Sabana verde con ríos y lagos", "sun", "Desierto árido"],
   ["Antártida", "~34 millones de años", "trees", "Bosques templados con fauna", "snowflake", "Capa de hielo de 2 km"],
@@ -63,15 +70,64 @@ var COMPARA = [
   ["Colombia (La Guajira)", "~58 millones de años", "tree-palm", "Selva tropical con la serpiente Titanoboa", "sun", "Zona seca con minas de carbón"],
   ["Estrecho de Bering", "~20.000 años", "snowflake", "Llanura que unía Asia y América", "waves", "Mar entre Rusia y Alaska"],
   ["Europa Central", "~20.000 años", "snowflake", "Tundra glacial con mamuts", "trees", "Bosques caducifolios"],
-  ["Mar del Norte", "~8.000 años", "sprout", "Planicie habitada (Doggerland)", "waves", "Mar inundado"],
-  ["India", "~65 millones de años", "flame", "Isla volcánica separada de Asia", "mountain", "Subcontinente colisionado"],
-  ["España", "~100 millones de años", "waves", "Archipiélago tropical bajo el mar", "mountain", "Península con cordilleras"],
+  ["Mar del Norte", "~8.000 años", "sprout", "Planicie habitada (Doggerland)", "waves", "Mar"],
+  ["India", "~65 millones de años", "flame", "Isla volcánica separada de Asia", "mountain", "Subcontinente unido a Asia"],
+  ["España", "~100 millones de años", "waves", "Archipiélago en un mar tropical", "mountain", "Península con cordilleras"],
   ["Alaska", "~70 millones de años", "trees", "Bosques templados con dinosaurios polares", "snowflake", "Tundra y glaciares"],
   ["Desierto del Gobi", "~75 millones de años", "sun", "Dunas y oasis con Velociraptor y Protoceratops", "sun", "Desierto frío y árido"],
   ["Himalaya", "~50 millones de años", "waves", "Fondo del antiguo océano Tetis", "mountain", "Cordillera más alta del mundo, con fósiles marinos en la cima"],
   ["Mar Mediterráneo", "~5,6 millones de años", "sun", "Casi seco, convertido en un gran valle de sal", "waves", "Mar abierto desde la inundación de hace 5,3 millones de años"]
 ];
-var tab = 'biomas';
+// Textos en francés, en el mismo orden que las listas de arriba
+var BIOMAS_FR = [
+  ["Forêts du Carbonifère","358–299 Ma","Chaud et humide, ~30 °C","Lycopodes géants de 30 m, fougères arborescentes","Cousins géants des libellules, scorpions de 70 cm","Des forêts tropicales couvraient l'Europe et l'Amérique du Nord. Une partie de la végétation restait enfouie dans des sols gorgés d'eau sans pourrir et a formé, avec le temps, le charbon que nous utilisons."],
+  ["Déserts du Trias","252–201 Ma","Aride et très chaud","Conifères, cycadées, fougères","Premiers dinosaures, reptiles archosaures","L'intérieur de la Pangée était très sec, avec de fortes chaleurs et des saisons marquées. Les premiers dinosaures sont apparus dans ce monde, il y a plus de 230 millions d'années."],
+  ["Océans du Crétacé","145–66 Ma","Très chaud, avec des eaux tropicales de plus de 30 °C","Algues, premières plantes à fleurs sur les côtes","Mosasaures, plésiosaures, Archelon","Le niveau de la mer était bien plus haut qu'aujourd'hui, peut-être de 200 m au maximum, et une bonne partie des continents était inondée. Une mer coupait l'Amérique du Nord en deux, et des reptiles marins géants y chassaient."],
+  ["Toundra du Pléistocène","De 2,6 Ma à il y a 11 700 ans","Froid et sec, avec des glaciations et des périodes plus douces","Graminées, mousses, arbres nains","Mammouths, rhinocéros laineux, bisons, lions des cavernes","La mégafaune du Pléistocène a vécu avec les humains modernes. Beaucoup d'espèces ont disparu à la fin à cause de la chasse, du climat ou des deux : on en discute encore."],
+  ["Mers de l'Ordovicien","487–443 Ma","Chaud, puis glaciation finale","Algues marines, plantes terrestres primitives","Trilobites, céphalopodes, premiers vertébrés","La vie animale s'est énormément diversifiée. La période s'est terminée par l'une des cinq grandes extinctions massives."],
+  ["Marais du Carbonifère","320–300 Ma","Tropical et très humide","Sigillaria, Lepidodendron (30 m), Calamites","Hylonomus (l'un des premiers reptiles), Arthropleura (mille-pattes de 2 m)","Ces marais sont à l'origine d'une grande partie du charbon du monde. L'air contenait plus d'oxygène qu'aujourd'hui, ce qui favorisait les incendies."],
+  ["Mers du Cambrien","539–487 Ma","Chaud, avec des mers peu profondes et sans glace aux pôles","Algues et bactéries ; pas encore de plantes terrestres","Trilobites, Anomalocaris, Hallucigenia, Opabinia","C'est « l'explosion cambrienne » : en quelques dizaines de millions d'années apparaissent presque tous les grands groupes d'animaux actuels, beaucoup avec coquilles et squelettes."],
+  ["Récifs du Dévonien","419–359 Ma","Chaud, avec des mers peu profondes et des récifs","Premières forêts (Archaeopteris, jusqu'à 30 m) et fougères","Dunkleosteus, Tiktaalik, Ichthyostega, requins primitifs","« L'âge des poissons » : apparaissent des poissons cuirassés géants et les premiers vertébrés à pattes. La période se termine par une extinction massive."],
+  ["Forêts polaires du Crétacé","145–66 Ma","Tempéré, avec des mois d'obscurité et sans calottes de glace","Conifères, fougères et ginkgos","Leaellynasaura, Pachyrhinosaurus, Nanuqsaurus","Il y a environ 100 millions d'années, des dinosaures vivaient près des pôles. Ils supportaient des nuits de plusieurs mois et un climat plus frais, mais sans glace permanente."],
+  ["Prairies du Miocène","23–5,3 Ma","Plus frais et sec qu'avant","Graminées, qui s'étendent et forment des savanes","Chevaux à trois doigts, mastodontes, rhinocéros, grands félins","Le climat devient plus sec et les prairies s'étendent sur beaucoup de continents. Les herbivores développent des dents plus résistantes pour manger de l'herbe."],
+  ["Fonds marins d'Ediacara","575–539 Ma","Plus doux après une grande glaciation","Tapis de microbes sur le sable","Dickinsonia, Charnia, Spriggina","Le premier écosystème connu d'êtres grands et complexes. Presque tous vivaient immobiles au fond ou rampaient lentement. Ils n'avaient ni coquille, ni pattes, ni yeux, et il n'y avait presque pas de prédateurs."],
+  ["Plaines de Morrison (Jurassique)","156–147 Ma","Chaud, avec une longue saison sèche","Conifères, fougères, ginkgos et prêles ; pas encore d'herbe","Diplodocus, Camarasaurus, Stegosaurus, Allosaurus","Une immense plaine fluviale dans l'ouest de l'Amérique du Nord. C'est le paysage des sauropodes géants : plusieurs espèces vivaient ensemble car elles mangeaient des plantes différentes, à des hauteurs différentes."],
+  ["Forêts de l'Éocène","56–34 Ma","Le plus chaud de l'ère des mammifères, sans glace aux pôles","Palmiers et forêts tropicales en Europe ; des forêts jusque dans l'Arctique","Chevaux de la taille d'un chien, premières chauves-souris, oiseaux géants","Au début de l'Éocène, la température moyenne de la planète était d'environ 27 °C (contre 15 °C aujourd'hui). À Messel (Allemagne), un lac a conservé ce monde avec poils, plumes et nourriture dans l'estomac."],
+  ["La Méditerranée à sec","5,97–5,33 Ma","Très sec et chaud","Buissons et plantes résistantes au sel sur les rives","Animaux d'Afrique et d'Europe qui passaient à pied","Le passage vers l'Atlantique s'est fermé et la Méditerranée s'est presque entièrement évaporée, en laissant des centaines de mètres de sel. Tout a pris fin quand l'océan est revenu par Gibraltar dans une inondation gigantesque."]
+];
+var EXTINCIONES_FR = [
+  ["Fin de l'Ordovicien","il y a environ 445 Ma","~71 % des espèces marines","Une glaciation rapide : le niveau de la mer a baissé et l'oxygène de l'eau a changé. On étudie aussi le rôle des éruptions volcaniques.","Trilobites, brachiopodes, graptolites et coraux. Sur terre, il n'y avait presque pas de vie.","La vie marine a mis environ 5 millions d'années à retrouver sa variété."],
+  ["Dévonien supérieur","il y a 372 et 359 Ma (en deux fois)","~40 % des espèces marines la première fois (discuté)","Manque d'oxygène dans les mers. Les premières forêts ont pu y contribuer en envoyant des nutriments dans l'eau.","Les grands récifs et, la deuxième fois, les poissons cuirassés comme Dunkleosteus.","Requins et poissons osseux ont pris leur place, et les vertébrés ont continué à conquérir la terre."],
+  ["Fin du Permien : la Grande Extinction","il y a 251,9 Ma","~81 % des espèces marines et ~70 % des vertébrés terrestres","Les énormes éruptions de Sibérie : réchauffement, océans acides et sans oxygène.","Les derniers trilobites, les gorgonopsiens comme Inostrancevia et énormément d'insectes.","Lystrosaurus s'est répandu dans toute la Pangée. Ensuite sont arrivés les premiers dinosaures."],
+  ["Fin du Trias","il y a 201,4 Ma","~23–34 % des genres marins","Des éruptions au moment où la Pangée se déchirait et où l'Atlantique s'ouvrait.","Les conodontes et presque tous les grands cousins des crocodiles.","La place était libre pour les dinosaures, qui ont dominé la terre pendant 135 millions d'années."],
+  ["Fin du Crétacé","il y a 66 Ma","~75 % des espèces","Un astéroïde d'environ 10 km est tombé à Chicxulub (Mexique) et a obscurci le ciel. Le volcanisme de l'Inde a pu aggraver la situation.","Tous les dinosaures sauf les oiseaux, les ptérosaures, les mosasaures et les ammonites.","Les mammifères et les oiseaux se sont diversifiés jusqu'au monde actuel."],
+  ["La sixième ? La crise actuelle","depuis quelques milliers d'années","Les espèces disparaissent de 100 à 1 000 fois plus vite que la normale","Nous : destruction des habitats, chasse et pêche excessives, espèces invasives et changement climatique.","Dodo, grand pingouin, rhytine de Steller, moas et thylacine, parmi beaucoup d'autres.","Elle n'a pas encore atteint le niveau des cinq grandes, et on peut la freiner."]
+];
+var COMPARA_FR = [
+  ["Sahara","~10 000 ans","Savane verte avec rivières et lacs","Désert aride"],
+  ["Antarctique","~34 millions d'années","Forêts tempérées avec des animaux","Couche de glace de 2 km"],
+  ["Désert occidental d'Égypte","~40 millions d'années","Mer peu profonde avec des baleines primitives","Vallée des Baleines, en plein désert"],
+  ["Colombie (La Guajira)","~58 millions d'années","Forêt tropicale avec le serpent Titanoboa","Zone sèche avec des mines de charbon"],
+  ["Détroit de Béring","~20 000 ans","Plaine qui reliait l'Asie et l'Amérique","Mer entre la Russie et l'Alaska"],
+  ["Europe centrale","~20 000 ans","Toundra glaciaire avec des mammouths","Forêts de feuillus"],
+  ["Mer du Nord","~8 000 ans","Plaine habitée (Doggerland)","Mer"],
+  ["Inde","~65 millions d'années","Île volcanique séparée de l'Asie","Sous-continent uni à l'Asie"],
+  ["Espagne","~100 millions d'années","Archipel dans une mer tropicale","Péninsule avec des chaînes de montagnes"],
+  ["Alaska","~70 millions d'années","Forêts tempérées avec des dinosaures polaires","Toundra et glaciers"],
+  ["Désert de Gobi","~75 millions d'années","Dunes et oasis avec Velociraptor et Protoceratops","Désert froid et aride"],
+  ["Himalaya","~50 millions d'années","Fond de l'ancien océan Téthys","La plus haute chaîne du monde, avec des fossiles marins au sommet"],
+  ["Mer Méditerranée","~5,6 millions d'années","Presque à sec, une grande vallée de sel","Mer ouverte depuis l'inondation d'il y a 5,3 millions d'années"]
+];
+var tab = ['biomas', 'recon', 'extinciones', 'comparacion'].indexOf(location.hash.slice(1)) > -1 ? location.hash.slice(1) : 'biomas';
+function biomas() {
+  return getLang() !== 'fr' ? BIOMAS : BIOMAS.map(function (b, i) { var f = BIOMAS_FR[i]; return Object.assign({}, b, { nombre: f[0], periodo: f[1], clima: f[2], flora: f[3], fauna: f[4], desc: f[5] }); });
+}
+function extinciones() {
+  return getLang() !== 'fr' ? EXTINCIONES : EXTINCIONES.map(function (e, i) { var f = EXTINCIONES_FR[i]; return [f[0], f[1], e[2], e[3], f[2], f[3], f[4], f[5]]; });
+}
+function comparaciones() {
+  return getLang() !== 'fr' ? COMPARA : COMPARA.map(function (c, i) { var f = COMPARA_FR[i]; return [f[0], f[1], c[2], f[2], c[4], f[3]]; });
+}
 function celda(i, txt) { return '<div class="celda">' + ico(i, 18) + '<span>' + txt + '</span></div>'; }
 function renderPagina() {
   chrome('landscapes');
@@ -79,12 +135,12 @@ function renderPagina() {
   g('seccion-label').innerHTML = ico('mountain', 18) + t('landscapes_label');
   g('seccion-titulo').textContent = t('landscapes_titulo');
   g('seccion-sub').textContent = t('landscapes_sub');
-  g('tabs').innerHTML = [['biomas', 'tab_biomas'], ['recon', 'tab_recon'], ['extinciones', ''], ['comparacion', 'tab_comparacion']].map(function (x) {
-    return '<button class="tab-btn ' + (tab === x[0] ? 'activo' : '') + '" onclick="tab=\'' + x[0] + '\';renderPagina()">' + (x[1] ? t(x[1]) : getLang() === 'fr' ? 'Grandes extinctions' : 'Grandes extinciones') + '</button>';
+  g('tabs').innerHTML = [['biomas', 'tab_biomas'], ['recon', '', dos('Cómo lo sabemos', 'Comment on le sait')], ['extinciones', '', dos('Grandes extinciones', 'Grandes extinctions')], ['comparacion', 'tab_comparacion']].map(function (x) {
+    return '<button class="tab-btn ' + (tab === x[0] ? 'activo' : '') + '" onclick="tab=\'' + x[0] + '\';history.replaceState(null,\'\',\'#' + x[0] + '\');renderPagina()">' + (x[2] || t(x[1])) + '</button>';
   }).join('');
   var html = '';
   if (tab === 'biomas') {
-    html = '<div class="grid">' + BIOMAS.map(function (b) {
+    html = '<div class="grid">' + biomas().map(function (b) {
       return '<div class="card">' + media(b.wiki, b.icono, b.nombre) + '<div class="card-cuerpo"><h3 class="card-titulo">' + b.nombre + '</h3><div class="bioma-periodo">' + b.periodo + '</div><p class="card-texto">' + b.desc + '</p>' +
         '<div class="bioma-dato">' + ico('thermometer', 16) + '<span><strong>' + t('bioma_clima') + ':</strong> ' + b.clima + '</span></div>' +
         '<div class="bioma-dato">' + ico('leaf', 16) + '<span><strong>' + t('bioma_flora') + ':</strong> ' + b.flora + '</span></div>' +
@@ -92,17 +148,18 @@ function renderPagina() {
     }).join('') + '</div>';
   } else if (tab === 'extinciones') {
     var fr = getLang() === 'fr', dato = function (i, et, tx) { return '<div class="bioma-dato">' + ico(i, 16) + '<span><strong>' + et + ':</strong> ' + tx + '</span></div>'; };
-    html = '<p class="ext-intro">' + (fr ? "Cinq fois au moins, la vie a failli disparaître. Voici ce qui s'est passé et ce qui a suivi." : 'Al menos cinco veces la vida perdió gran parte de sus especies en poco tiempo. Esto es lo que se sabe de cada una. Los porcentajes son estimaciones y cambian de un estudio a otro.') + '</p><div class="grid">' + EXTINCIONES.map(function (e) {
+    html = '<p class="ext-intro">' + (fr ? "Au moins cinq fois, la vie a perdu une grande partie de ses espèces en peu de temps. Voici ce que l'on sait de chacune. Les pourcentages sont des estimations et changent d'une étude à l'autre." : 'Al menos cinco veces la vida perdió gran parte de sus especies en poco tiempo. Esto es lo que se sabe de cada una. Los porcentajes son estimaciones y cambian de un estudio a otro.') + '</p><div class="grid">' + extinciones().map(function (e) {
       return '<div class="card">' + media(e[3], e[2], e[0]) + '<div class="card-cuerpo"><h3 class="card-titulo">' + e[0] + '</h3><div class="bioma-periodo">' + e[1] + '</div>' +
         dato('skull', fr ? 'Pertes' : 'Pérdidas', e[4]) + dato('flame', fr ? 'Causes' : 'Causas', e[5]) + dato('bone', fr ? 'Victimes' : 'Víctimas', e[6]) + dato('sprout', fr ? 'Et après' : 'Después', e[7]) + '</div></div>';
     }).join('') + '</div>';
   } else if (tab === 'recon') {
-    html = '<div class="grid">' + RECON.map(function (r) {
-      return '<div class="card">' + media(r[2], r[1], r[0]) + '<div class="card-cuerpo"><h3 class="card-titulo">' + r[0] + '</h3></div></div>';
+    html = '<p class="ext-intro">' + dos('Nadie estuvo allí para verlo. Estas son las pistas con las que los científicos reconstruyen un paisaje desaparecido.', "Personne n'était là pour le voir. Voici les indices qui permettent aux scientifiques de reconstruire un paysage disparu.") + '</p><div class="grid">' + PISTAS.map(function (p) {
+      var x = p.slice(getLang() === 'fr' ? 5 : 2);
+      return '<div class="card">' + media(p[1], p[0], x[0]) + '<div class="card-cuerpo"><h3 class="card-titulo">' + x[0] + '</h3><p class="card-texto">' + x[1] + '</p><div class="bioma-dato">' + ico('lightbulb', 16) + '<span><strong>' + dos('Ejemplo', 'Exemple') + ':</strong> ' + x[2] + '</span></div></div></div>';
     }).join('') + '</div>';
   } else {
     html = '<div class="tabla-wrap"><table class="tabla-comparacion"><thead><tr><th>' + t('tabla_lugar') + '</th><th>' + t('tabla_hace') + '</th><th>' + t('tabla_entonces') + '</th><th>' + t('tabla_hoy') + '</th></tr></thead><tbody>' +
-      COMPARA.map(function (c) { return '<tr><td>' + c[0] + '</td><td>' + c[1] + '</td><td>' + celda(c[2], c[3]) + '</td><td>' + celda(c[4], c[5]) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      comparaciones().map(function (c) { return '<tr><td>' + c[0] + '</td><td>' + c[1] + '</td><td>' + celda(c[2], c[3]) + '</td><td>' + celda(c[4], c[5]) + '</td></tr>'; }).join('') + '</tbody></table></div>';
   }
   g('panel').innerHTML = html;
   WikiImg.fill(g('panel'));

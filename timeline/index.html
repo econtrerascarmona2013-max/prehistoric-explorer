@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Timeline Geológico | Edu's Prehistoric Explorer</title>
+  <title>Línea del tiempo | Edu's Prehistoric Explorer</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <style>
@@ -270,7 +270,9 @@
       transition: color 1s;
       text-shadow: 0 0 60px currentColor;
     }
-  </style>
+    .panel-leyenda b { font-weight: inherit; }
+  a.fauna-chip:hover { border-color: var(--acento); color: var(--acento); }
+</style>
 </head>
 <body data-page="timeline">
     <canvas id="globoCanvas"></canvas>
@@ -284,24 +286,26 @@
   <div class="panel-ma" id="p-ma"></div>
   <div class="panel-mapa" id="p-mapa"></div>
   <div class="panel-leyenda" id="p-leyenda">
-    <span><i style="background:#0e2a4a"></i>Mar profundo</span>
-    <span><i style="background:#348096"></i>Mar poco profundo</span>
-    <span><i style="background:#688c4e"></i>Tierras bajas</span>
-    <span><i style="background:#a08c56"></i>Tierras altas</span>
-    <span><i style="background:#eceff5"></i>Hielo</span>
+    <span><i style="background:#0e2a4a"></i><b data-fr="Mer profonde">Mar profundo</b></span>
+    <span><i style="background:#348096"></i><b data-fr="Mer peu profonde">Mar poco profundo</b></span>
+    <span><i style="background:#688c4e"></i><b data-fr="Terres basses">Tierras bajas</b></span>
+    <span><i style="background:#a08c56"></i><b data-fr="Terres hautes">Tierras altas</b></span>
+    <span><i style="background:#eceff5"></i><b data-fr="Glace">Hielo</b></span>
   </div>
   <div id="p-extincion"></div>
   <div class="panel-divisor" id="p-divisor"></div>
   <div class="panel-descripcion" id="p-desc"></div>
-  <div class="panel-seccion">Clima</div>
+  <div class="panel-seccion" data-fr="Climat">Clima</div>
   <div class="panel-descripcion" id="p-clima"></div>
-  <div class="panel-seccion" id="p-fauna-t">Fauna</div>
+  <div class="panel-seccion" id="p-fauna-t" data-fr="Vie">Vida</div>
   <div class="panel-fauna" id="p-fauna"></div>
-  <div class="panel-seccion">Eventos clave</div>
+  <div class="panel-seccion" id="p-animales-t" data-fr="Dans l'explorateur">En el explorador</div>
+  <div class="panel-fauna" id="p-animales"></div>
+  <div class="panel-seccion" data-fr="Événements clés">Eventos clave</div>
   <div class="panel-eventos" id="p-eventos"></div>
-  <div class="panel-seccion">¿Sabías que…?</div>
+  <div class="panel-seccion" data-fr="Le saviez-vous ?">¿Sabías que…?</div>
   <div class="panel-descripcion" id="p-saber"></div>
-  <div class="panel-credito">Mapas: datos PALEOMAP de C. R. Scotese (licencia CC BY 4.0), procesados por J. S. Arias. El hielo y el relieve son aproximados.</div>
+  <div class="panel-credito" data-fr="Cartes : données PALEOMAP de C. R. Scotese (licence CC BY 4.0), traitées par J. S. Arias. La glace et le relief sont approximatifs.">Mapas: datos PALEOMAP de C. R. Scotese (licencia CC BY 4.0), procesados por J. S. Arias. El hielo y el relieve son aproximados.</div>
 </div>
 
 <div id="indicador-central">
@@ -316,7 +320,7 @@
   <div id="tl-labels"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="../data.js"></script>
+<script src="../data.js"></script><script src="../fr.js"></script>
 <script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
 <script>
 const PERIODOS = [
@@ -360,6 +364,38 @@ const EXTRA_PERIODO = {
  "holoceno": ["Templado y bastante estable, ahora en rápido calentamiento", "Las aves son los dinosaurios que viven hoy: hay más de 10.000 especies"]
 };
 
+// Textos en francés, en el mismo orden: nombre, era, fechas, resumen, fauna, eventos, clima y curiosidad
+const PERIODOS_FR = [
+  ["Hadéen","Hadéen","4 600 – 4 000 Ma","Formation de la Terre. Océans de magma et bombardement constant de météorites. Aucune vie.","","Formation de la Lune par l'impact de Théia (~4 500 Ma)·Premiers minéraux : zircons d'Australie (~4 400 Ma)","Une surface en partie fondue ; plus tard, les premiers océans","Un jour durait bien moins d'heures qu'aujourd'hui, car la Terre tournait plus vite"],
+  ["Archéen","Archéen","4 000 – 2 500 Ma","Premières bactéries et archées. Les stromatolites libèrent de l'oxygène. Des océans couleur rouille.","Bactéries·Archées·Cyanobactéries","Premières bactéries (~3 800 Ma)·Premiers stromatolites (~3 500 Ma)","Un air sans oxygène, avec du dioxyde de carbone et du méthane","Les stromatolites, des roches formées par des microbes, grandissent encore à Shark Bay (Australie)"],
+  ["Protérozoïque","Protérozoïque","2 500 – 635 Ma","Grande Oxydation : l'O₂ remplit l'atmosphère. Terre boule de neige. Premiers eucaryotes.","Eucaryotes·Algues","Grande Oxydation (~2 400 Ma)·Terre boule de neige (~700 Ma)·Premiers êtres multicellulaires (~600 Ma)","Plusieurs glaciations extrêmes","Il a duré presque 2 000 millions d'années, plus que tout ce qui a suivi"],
+  ["Édiacarien","Protérozoïque","635 – 539 Ma","Première faune complexe : Dickinsonia, Charnia. Des corps mous sans squelette. Mers peu profondes.","Dickinsonia·Charnia·Spriggina","Premier biote animal complexe (~575 Ma)","Plus doux après les grandes glaciations","Jusqu'en 1957, presque personne ne croyait à de grands fossiles antérieurs au Cambrien : une étudiante, Tina Negus, et un écolier, Roger Mason, ont trouvé Charnia"],
+  ["Cambrien","Paléozoïque","539 – 487 Ma","Explosion cambrienne : presque tous les groupes d'animaux apparaissent. Trilobites, Anomalocaris. Évolution de l'œil.","Trilobites·Anomalocaris·Hallucigenia·Opabinia","Explosion cambrienne (~538 Ma)·Premier œil complexe (~530 Ma)","Chaud, avec des mers hautes","Au début, Anomalocaris a été décrit comme trois animaux différents"],
+  ["Ordovicien","Paléozoïque","487 – 443 Ma","La plus grande diversité marine du Paléozoïque. Il se termine par une extinction massive : environ 71 % des espèces marines.","Céphalopodes géants·Trilobites·Poissons sans mâchoire","Extinction de la fin de l'Ordovicien (~445 Ma) : ~71 % des espèces marines","Chaud puis, à la fin, glaciaire","Le Sahara était couvert de glace : il se trouvait alors près du pôle Sud"],
+  ["Silurien","Paléozoïque","443 – 420 Ma","Les plantes conquièrent la terre. Euryptérides géants dans les mers. Premiers requins.","Euryptérides·Poissons à mâchoire·Premiers requins·Premières plantes terrestres","Premières plantes vasculaires (~430 Ma)·Premiers requins (~420 Ma)","Plus stable et doux","Le plus grand arthropode connu, le scorpion de mer Jaekelopterus, date de la fin de cette période et de la suivante"],
+  ["Dévonien","Paléozoïque","420 – 359 Ma","L'âge des poissons. Dunkleosteus, d'environ 4 m. Tiktaalik, à mi-chemin de la terre. Premières forêts. Deux extinctions à la fin.","Dunkleosteus·Tiktaalik·Premiers tétrapodes·Premières forêts","Premiers tétrapodes (~375 Ma)·Extinctions du Dévonien supérieur (372 et 359 Ma)","Chaud, avec de la glace à la fin","Un jour durait environ 22 heures ; on le sait en comptant les lignes de croissance de coraux fossiles"],
+  ["Carbonifère","Paléozoïque","359 – 299 Ma","Forêts de 30 m. Plus d'oxygène qu'aujourd'hui et insectes géants de 70 cm d'envergure. Premiers reptiles.","Arthropleura (2,5 m)·Meganeura (70 cm)·Premiers reptiles·Amphibiens géants","Maximum d'oxygène dans l'air, peut-être 30–35 % (~300 Ma)·Premiers reptiles (~320 Ma)","Humide et tropical à l'équateur ; de la glace au sud","Presque tout le charbon d'Europe et d'Amérique du Nord vient de ses forêts"],
+  ["Permien","Paléozoïque","299 – 252 Ma","Pangée complète. Les synapsides dominent. Il se termine par la pire extinction de l'histoire : environ 81 % des espèces marines.","Dimetrodon·Gorgonopsiens·Dicynodontes","Dimetrodon domine les continents·Grande extinction Permien-Trias (252 Ma) : ~81 % des espèces marines","Très sec à l'intérieur de la Pangée","Les synapsides, comme Dimetrodon, sont plus proches de toi que des dinosaures"],
+  ["Trias","Mésozoïque","252 – 201 Ma","Reprise. Premiers dinosaures et mammifères. Un monde aride et chaud. Extinction à la fin.","Eoraptor·Premiers crocodiles·Premières tortues·Premiers mammifères","Premiers dinosaures (~230 Ma)·Premiers mammifères (~225 Ma)·Extinction de la fin du Trias (201 Ma)","Chaud, avec des saisons très marquées","Les premiers dinosaures étaient petits et peu abondants"],
+  ["Jurassique","Mésozoïque","201 – 145 Ma","L'âge des géants. Brachiosaurus, Diplodocus. Archaeopteryx. Océans chauds et mers intérieures.","Brachiosaurus·Diplodocus·Allosaurus·Archaeopteryx·Ptérosaures","Archaeopteryx, entre les dinosaures et les oiseaux (~150 Ma)·La Pangée commence à se briser (~175 Ma)","Chaud et sans grandes calottes de glace","Il s'est écoulé plus de temps entre Stegosaurus et T. rex qu'entre T. rex et nous"],
+  ["Crétacé","Mésozoïque","145 – 66 Ma","T. rex, Triceratops, Velociraptor. Premières fleurs. Astéroïde de Chicxulub : environ 75 % des espèces disparues.","T. rex·Triceratops·Velociraptor·Premières fleurs·Quetzalcoatlus","Premières fleurs (~130 Ma)·Impact de Chicxulub (66 Ma) : ~75 % des espèces","Très chaud, avec des mers très hautes","L'herbe est apparue à la fin de la période"],
+  ["Paléogène","Cénozoïque","66 – 23 Ma","Reprise. Les mammifères occupent les places libres. Premiers primates. Les baleines viennent de mammifères terrestres.","Mammifères primitifs·Premiers primates·Pakicetus (ancêtre des baleines)·Gastornis (2 m)","Premiers primates (~65 Ma)·Des mammifères terrestres aux baleines (~50 Ma)·Maximum thermique PETM (56 Ma)","Une serre au début ; à la fin, l'Antarctique gèle","Il y a eu des palmiers et des crocodiles dans l'Arctique"],
+  ["Néogène","Cénozoïque","23 – 2,6 Ma","Le mégalodon domine les océans. Premiers homininés en Afrique. Des prairies partout. Lucy (3,2 Ma).","Mégalodon·Australopithecus·Premières girafes·Smilodon","Mégalodon (23–3,6 Ma)·Séparation humain-chimpanzé (~7 Ma)·Lucy, australopithèque (~3,2 Ma)","De plus en plus frais et sec","La Méditerranée s'est presque entièrement asséchée et s'est remplie de nouveau il y a 5,3 millions d'années"],
+  ["Pléistocène","Cénozoïque","2,6 Ma – il y a 11 700 ans","Âge de glace. Mammouths, rhinocéros laineux. Homo sapiens. Extinction de la mégafaune.","Mammouth laineux·Rhinocéros laineux·Smilodon·Homo sapiens·Néandertal","Homo sapiens (il y a ~300 000 ans)·Les plus anciennes peintures d'Altamira (il y a ~36 000 ans)·Une grande partie de la mégafaune disparaît (il y a ~12 000 ans)","Des glaciations avec des pauses plus chaudes","La mer est descendue d'environ 120 m, et on pouvait aller à pied d'Asie en Amérique"],
+  ["Holocène","Cénozoïque","Il y a 11 700 ans – aujourd'hui","Agriculture, civilisations, époque moderne. L'être humain domine la planète. Début de l'Anthropocène.","Agriculture·Civilisations·Dodo (disparu en 1681)·8 000 millions d'humains","Agriculture (il y a ~11 500 ans)·Extinction du dodo (1681)·Anthropocène (XXe siècle)","Tempéré et assez stable, aujourd'hui en réchauffement rapide","Les oiseaux sont les dinosaures d'aujourd'hui : il y en a plus de 10 000 espèces"]
+];
+// Período en el idioma elegido, con el clima y la curiosidad incluidos
+function periodo(i) {
+  const p = PERIODOS[i], x = EXTRA_PERIODO[p.id];
+  if (getLang() !== 'fr') return { ...p, clima: x[0], saber: x[1] };
+  const f = PERIODOS_FR[i], fauna = f[4] ? f[4].split('·') : [];
+  return { ...p, nombre: f[0], era: f[1], ma: f[2], evento: f[3], fauna: p.fauna.map((e, k) => e.split(' ')[0] + ' ' + (fauna[k] || '')), eventos: f[5].split('·'), clima: f[6], saber: f[7] };
+}
+// Animales del explorador que vivieron en cada período (se busca en el texto en español de su ficha)
+const BUSCA = { cambrico: /Cámbrico/, ordovicico: /Ordovícico/, silurico: /Silúrico/, devonico: /Devónico/, carbonifero: /Carbonífero/, permico: /Pérmico/, triasico: /Triásico/, jurasico: /Jurásico/, cretacico: /Cretácico/,
+  paleogeno: /Paleoceno|Eoceno|Oligoceno/, neogeno: /Mioceno|Plioceno/, pleistoceno: /Pleistoceno/, holoceno: /Holoceno|Actual/ };
+const EN_EXPLORADOR = { cambrico: 'Paleozoico', ordovicico: 'Paleozoico', silurico: 'Paleozoico', devonico: 'Paleozoico', carbonifero: 'Paleozoico', permico: 'Paleozoico', triasico: 'Triásico', jurasico: 'Jurásico', cretacico: 'Cretácico', paleogeno: 'Cenozoico', neogeno: 'Cenozoico', pleistoceno: 'Cenozoico', holoceno: 'Cenozoico' };
+
 // ── THREE.JS ──
 const canvas = document.getElementById('globoCanvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -400,6 +436,12 @@ function cargarTextura(url, cb) {
 function textoMapa(p) {
   const m = MAPAS[p.id];
   if (!m) return '';
+  if (getLang() === 'fr') {
+    if (m.ilus) return "Illustration artistique. Avant le Cambrien, il n'existe pas de reconstruction fiable de la position des continents.";
+    if (p.id === 'pleistoceno') return "Côtes actuelles avec la glace des glaciations (approximatif). Le niveau de la mer était alors environ 120 m plus bas.";
+    if (p.id === 'holoceno') return 'Carte de la Terre actuelle.';
+    return 'Voici la Terre il y a environ ' + m.ma + " millions d'années (un instantané de cette période).";
+  }
   if (m.ilus) return 'Ilustración artística. Antes del Cámbrico no hay reconstrucciones fiables de dónde estaban los continentes.';
   if (p.id === 'pleistoceno') return 'Costas actuales con el hielo de las glaciaciones (aproximado). Entonces el nivel del mar estaba unos 120 m más bajo.';
   if (p.id === 'holoceno') return 'Mapa de la Tierra actual.';
@@ -484,12 +526,18 @@ slider.value = 0;
 // Segmentos de color
 const tlPeriodos = document.getElementById('tl-periodos');
 document.getElementById('timeline-bar').style.setProperty('--n', PERIODOS.length);
-tlPeriodos.innerHTML = PERIODOS.map((p, i) => {
-  return `<div class="tl-segmento" id="seg-${i}" style="background:${p.color};color:${p.color}"
-    onclick="irAPeriodo(${i})" title="${p.nombre}">
-    <div class="tl-segmento-tooltip">${p.nombre}</div>
-  </div>`;
-}).join('');
+function pintarBarra() {
+  tlPeriodos.innerHTML = PERIODOS.map((x, i) => {
+    const p = periodo(i);
+    return `<div class="tl-segmento ${i === periodoActual ? 'activo' : ''}" id="seg-${i}" style="background:${p.color};color:${p.color}"
+      onclick="irAPeriodo(${i})" title="${p.nombre}">
+      <div class="tl-segmento-tooltip">${p.nombre}</div>
+    </div>`;
+  }).join('');
+  const eras = { Paleozoico: 'Paléozoïque', Mesozoico: 'Mésozoïque', Cenozoico: 'Cénozoïque', 'Precámbrico': 'Précambrien' };
+  document.getElementById('tl-labels').innerHTML = ERAS.map(e => `<span style="flex:${e.n} 1 0">${dos(e.era, eras[e.era])}</span>`).join('');
+  slider.setAttribute('aria-label', dos('Período', 'Période'));
+}
 
 // Etiquetas de las eras: cada una ocupa justo el ancho de sus períodos
 const ERAS = [];
@@ -498,7 +546,6 @@ PERIODOS.forEach(p => {
   const ultima = ERAS[ERAS.length - 1];
   if (ultima && ultima.era === era) ultima.n++; else ERAS.push({ era, n: 1 });
 });
-document.getElementById('tl-labels').innerHTML = ERAS.map(e => `<span style="flex:${e.n} 1 0">${e.era}</span>`).join('');
 
 function irAPeriodo(idx) {
   slider.value = idx;
@@ -510,8 +557,9 @@ slider.addEventListener('input', () => actualizarPeriodo(parseInt(slider.value))
 function actualizarPeriodo(idx) {
   idx = Math.max(0, Math.min(PERIODOS.length - 1, parseInt(idx)));
   periodoActual = idx;
-  const p = PERIODOS[idx];
-  if (!p) return;
+  const p = periodo(idx);
+  history.replaceState(null, '', '#' + p.id);
+  slider.setAttribute('aria-valuetext', p.nombre);
 
   const mapa = MAPAS[p.id], token = ++tokenMapa;
   colorObjetivo = mapa ? new THREE.Color(1, 1, 1) : new THREE.Color(...p.globoColor);
@@ -539,10 +587,15 @@ function actualizarPanel(p) {
   document.getElementById('p-leyenda').style.display = (MAPAS[p.id] && !MAPAS[p.id].ilus) ? 'flex' : 'none';
   document.getElementById('p-divisor').style.background = p.color;
   document.getElementById('p-desc').textContent   = p.evento;
-  document.getElementById('p-clima').textContent  = EXTRA_PERIODO[p.id][0] + '.';
-  document.getElementById('p-saber').textContent  = EXTRA_PERIODO[p.id][1] + '.';
+  document.getElementById('p-clima').textContent  = p.clima + '.';
+  document.getElementById('p-saber').textContent  = p.saber + '.';
+  // Enlaces a las fichas del explorador
+  const animales = BUSCA[p.id] ? ANIMALES.filter(a => BUSCA[p.id].test(a.periodo)) : [];
+  document.getElementById('p-animales-t').style.display = animales.length ? '' : 'none';
+  document.getElementById('p-animales').innerHTML = animales.slice(0, 8).map(a => `<a class="fauna-chip" href="../explorer/index.html?id=${a.id}">${trAnimal(a).nombre}</a>`).join('') +
+    (animales.length > 8 ? `<a class="fauna-chip" href="../explorer/index.html?periodo=${encodeURIComponent(EN_EXPLORADOR[p.id])}">${dos('Ver más', 'Voir plus')} (${animales.length})</a>` : '');
   document.getElementById('p-extincion').innerHTML = p.extincion
-    ? '<span class="badge-extincion">' + ico('skull', 14) + ' Extinción masiva</span>' : '';
+    ? '<span class="badge-extincion">' + ico('skull', 14) + dos(' Extinción masiva', ' Extinction massive') + '</span>' : '';
 
   document.getElementById('p-fauna-t').style.display = p.fauna.length ? '' : 'none';
   document.getElementById('p-fauna').innerHTML = p.fauna
@@ -640,16 +693,27 @@ function animate() {
 
 // ── NAV ──
 function renderNav() {
-  const lang = getLang();
-      chrome('timeline');
-  
+  chrome('timeline');
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    if (!el.dataset.es) el.dataset.es = el.textContent;
+    el.textContent = dos(el.dataset.es, el.dataset.fr);
+  });
+  pintarBarra();
+  actualizarPanel(periodo(periodoActual));
 }
+// Flechas del teclado para pasar de período (si la barra tiene el foco, ya lo hace ella)
+document.addEventListener('keydown', e => {
+  if (e.target === slider || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowLeft') irAPeriodo(Math.max(0, periodoActual - 1));
+  if (e.key === 'ArrowRight') irAPeriodo(Math.min(PERIODOS.length - 1, periodoActual + 1));
+});
 
 window.renderPagina = renderNav;
 
-// Init
+// Init: timeline/index.html#jurasico abre ese período
+periodoActual = Math.max(0, PERIODOS.findIndex(p => p.id === decodeURIComponent(location.hash.slice(1))));
 renderNav();
-actualizarPeriodo(0);
+irAPeriodo(periodoActual);
 ajustarCamara();
 if (document.fonts) document.fonts.ready.then(ajustarCamara);
 Object.keys(MAPAS).forEach((k, i) => setTimeout(() => cargarTextura(MAPAS[k].img, () => {}), 1200 + i * 350));   // precarga el resto

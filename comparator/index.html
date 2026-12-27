@@ -7,7 +7,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <style>
-    .selector-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: start; max-width: 700px; margin-bottom: 3rem; }
+    .selector-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; align-items: start; max-width: 700px; margin-bottom: 1.2rem; }
+    #acciones { margin-bottom: 2rem; }
+    .ratios { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .ratios .ratio-box { margin-bottom: 0; }
     .selector-bloque { display: flex; flex-direction: column; gap: 0.5rem; position: relative; }
     .selector-label { font-size: 0.78rem; color: var(--acento); }
     .selector-input { background: var(--surface); border: 1px solid var(--borde); color: var(--texto); padding: 0.8rem 1rem; font-family: 'Crimson Pro', serif; font-size: 1rem; border-radius: 4px; outline: none; transition: border-color 0.2s; width: 100%; box-sizing: border-box; }
@@ -97,28 +100,30 @@
     <div class="selector-grid">
       <div class="selector-bloque" id="bloque1">
         <div class="selector-label" id="label-a1"></div>
-        <div class="selector-seleccionado" id="sel1-display" onclick="toggleDropdown(1)">
+        <div class="selector-seleccionado" id="sel1-display" role="button" tabindex="0" aria-expanded="false" onclick="toggleDropdown(1)">
           <div class="sel-sil" id="sel1-sil"></div>
           <div><div class="sel-nombre" id="sel1-nombre"></div><div class="sel-sci" id="sel1-sci"></div></div>
         </div>
         <div class="dropdown" id="dropdown1">
-          <input class="selector-input" id="input1" placeholder="Buscar..." oninput="filtrarDropdown(1)" onkeydown="navegarDropdown(event,1)" autocomplete="off">
+          <input class="selector-input" id="input1" oninput="filtrarDropdown(1)" onkeydown="navegarDropdown(event,1)" autocomplete="off">
           <div id="lista1"></div>
         </div>
       </div>
       <div class="vs-badge">VS</div>
       <div class="selector-bloque" id="bloque2">
         <div class="selector-label" id="label-a2"></div>
-        <div class="selector-seleccionado" id="sel2-display" onclick="toggleDropdown(2)">
+        <div class="selector-seleccionado" id="sel2-display" role="button" tabindex="0" aria-expanded="false" onclick="toggleDropdown(2)">
           <div class="sel-sil" id="sel2-sil"></div>
           <div><div class="sel-nombre" id="sel2-nombre"></div><div class="sel-sci" id="sel2-sci"></div></div>
         </div>
         <div class="dropdown" id="dropdown2">
-          <input class="selector-input" id="input2" placeholder="Buscar..." oninput="filtrarDropdown(2)" onkeydown="navegarDropdown(event,2)" autocomplete="off">
+          <input class="selector-input" id="input2" oninput="filtrarDropdown(2)" onkeydown="navegarDropdown(event,2)" autocomplete="off">
           <div id="lista2"></div>
         </div>
       </div>
     </div>
+
+    <div class="herramientas" id="acciones"></div>
 
     <div class="escena">
       <div class="escena-cielo"></div>
@@ -127,7 +132,7 @@
       <div class="escena-suelo"></div>
     </div>
 
-    <div class="ratio-box" id="ratioBox"></div>
+    <div class="ratios" id="ratioBox"></div>
     <div class="barra-comparacion">
       <div class="barra-titulo" id="barra-titulo"></div>
       <div id="barras"></div>
@@ -137,93 +142,21 @@
 
   <footer id="footer"></footer>
 
-  <script src="../data.js"></script>
+  <script src="../data.js"></script><script src="../fr.js"></script>
 <script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
   <script>
-    const TAMAÑOS = {
-      1:  { largo: 12,   alto: 4.0 },
-      2:  { largo: 5,    alto: 3.4 },
-      3:  { largo: 18,   alto: 3.0 },
-      4:  { largo: 9,    alto: 3.0 },
-      5:  { largo: 5.5,  alto: 5.5 },
-      6:  { largo: 2,    alto: 0.5 },
-      7:  { largo: 9,    alto: 4.0 },
-      8:  { largo: 20,   alto: 11 },
-      9:  { largo: 15,   alto: 5.5 },
-      10: { largo: 7,    alto: 1.7 },
-      11: { largo: 25.5, alto: 4.5 },
-      12: { largo: 8.5,  alto: 2.8 },
-      13: { largo: 4.5,  alto: 2.0 },
-      14: { largo: 9.5,  alto: 4.0 },
-      15: { largo: 10,   alto: 3.0 },
-      16: { largo: 1.05, alto: 0.3 },
-      17: { largo: 33.3, alto: 16.5 },
-      18: { largo: 12,   alto: 2.2 },
-      19: { largo: 3.4,  alto: 1.5 },
-      20: { largo: 4,    alto: 1.5 },
-      21: { largo: 3,    alto: 1.7 },
-      22: { largo: 0.7,  alto: 0.7 },
-      23: { largo: 6.5,  alto: 3.5 },
-      24: { largo: 5.5,  alto: 5.5 },
-      25: { largo: 2.5,  alto: 1.2 },
-      26: { largo: 4.5,  alto: 1.0 },
-      27: { largo: 1.1,  alto: 1.1 },
-      28: { largo: 7.5,  alto: 3.0 },   // Carnotaurus
-      29: { largo: 9.5,  alto: 4.5 },   // Therizinosaurus
-      30: { largo: 3.0,  alto: 0.8 },   // Ichthyosaurus
-      31: { largo: 6.5,  alto: 1.5 },   // Pteranodon
-      32: { largo: 2.0,  alto: 1.2 },   // Smilodon
-      33: { largo: 12.5, alto: 3.5 },   // Giganotosaurus
-      34: { largo: 12.5, alto: 4 },   // Carcharodontosaurus
-      35: { largo: 6, alto: 1.8 },   // Utahraptor
-      36: { largo: 1.6, alto: 1 },   // Oviraptor
-      37: { largo: 2, alto: 0.8 },   // Protoceratops
-      38: { largo: 8.5, alto: 3 },   // Baryonyx
-      39: { largo: 3, alto: 1 },   // Coelophysis
-      40: { largo: 4.5, alto: 1.2 },   // Herrerasaurus
-      41: { largo: 1.5, alto: 0.6 },   // Eoraptor
-      42: { largo: 0.5, alto: 0.3 },   // Archaeopteryx
-      43: { largo: 0.9, alto: 0.3 },   // Microraptor
-      44: { largo: 9, alto: 3.5 },   // Maiasaura
-      45: { largo: 8.5, alto: 3.5 },   // Albertosaurus
-      46: { largo: 10, alto: 4 },   // Tarbosaurus
-      47: { largo: 6, alto: 2.4 },   // Gallimimus
-      48: { largo: 6.5, alto: 2.2 },   // Dilophosaurus
-      49: { largo: 22, alto: 4.5 },   // Apatosaurus
-      50: { largo: 6.2, alto: 2.5 },   // Europasaurus
-      51: { largo: 31, alto: 14 },   // Patagotitan
-      52: { largo: 11, alto: 5 },   // Deinocheirus
-      53: { largo: 1.4, alto: 0.5 },   // Dimorphodon
-      54: { largo: 6.5, alto: 1.5 },   // Liopleurodon
-      55: { largo: 10, alto: 2 },   // Elasmosaurus
-      56: { largo: 9.5, alto: 2 },   // Kronosaurus
-      57: { largo: 4.5, alto: 1.2 },   // Dunkleosteus
-      58: { largo: 2.5, alto: 0.5 },   // Tiktaalik
-      59: { largo: 18, alto: 1.6 },   // Basilosaurus
-      60: { largo: 15, alto: 3 },   // Livyatan
-      61: { largo: 6, alto: 3 },   // Megatherium
-      62: { largo: 3.3, alto: 1.5 },   // Glyptodon
-      63: { largo: 3.5, alto: 2 },   // Rinoceronte lanudo
-      64: { largo: 2.5, alto: 2.1 },   // Alce gigante
-      65: { largo: 7.7, alto: 4.8 },   // Paraceratherium
-      66: { largo: 1.8, alto: 0.6 },   // Tilacino
-      67: { largo: 0.8, alto: 0.8 },   // Alca gigante
-      68: { largo: 8.5, alto: 2.5 },   // Vaca marina de Steller
-      69: { largo: 2, alto: 3.6 },   // Moa gigante
-      70: { largo: 1.8, alto: 0.5 },   // Celacanto
-      71: { largo: 27, alto: 4 },   // Ballena azul
-      72: { largo: 5, alto: 1.5 },   // Tiburón blanco
-    };
-
     const HUMANO = { largo: 1.75, alto: 1.75, ancho: 1 };   // ancho: el de la silueta de frente
     let seleccion = { 1: 1, 2: 2 };
-    const pedido = +new URLSearchParams(location.search).get('a');   // ?a=9 abre el comparador con ese animal
+    const animalDe = id => trAnimal(ANIMALES.find(x => x.id === id));   // en el idioma elegido
+    // ?a=9&b=2 abre el comparador con esos dos animales
+    const params = new URLSearchParams(location.search), pedido = +params.get('a'), pedidoB = +params.get('b');
     if (ANIMALES.some(a => a.id === pedido)) { seleccion[1] = pedido; if (pedido === 2) seleccion[2] = 1; }
+    if (ANIMALES.some(a => a.id === pedidoB)) seleccion[2] = pedidoB;
     let highlightIdx = { 1: -1, 2: -1 };
     const silCache = {};
     let buildNumber = null;
 
-    function getTamaño(id) { const a = ANIMALES.find(x => x.id === id); return TAMAÑOS[id] || (a && a.medidas) || { largo: 3, alto: 2 }; }
+    function getTamaño(id) { const a = ANIMALES.find(x => x.id === id); return medidasDe(a) || { largo: 3, alto: 2 }; }
 
     async function getBuild() {
       if (buildNumber) return buildNumber;
@@ -235,8 +168,9 @@
       } catch(e) { return 536; }
     }
 
-    async function buscarSilueta(animal) {
-      if (silCache[animal.id] !== undefined) return silCache[animal.id];
+    // Guarda la búsqueda en marcha: si se pide dos veces a la vez, las dos reciben la misma respuesta
+    function buscarSilueta(animal) { return silCache[animal.id] = silCache[animal.id] || pedirSilueta(animal); }
+    async function pedirSilueta(animal) {
 
       const HARDCODED = {
         0:  'https://images.phylopic.org/images/f4a2eba1-0840-436b-813d-0c5bd1314002/raster/285x512.png',
@@ -244,38 +178,29 @@
         17: 'https://images.phylopic.org/images/f972f554-26cc-4c9c-93b0-0f58b6015de2/raster/512x315.png',
       };
 
-      if (HARDCODED[animal.id] !== undefined) {
-        silCache[animal.id] = HARDCODED[animal.id];
-        return HARDCODED[animal.id];
-      }
+      if (HARDCODED[animal.id]) return HARDCODED[animal.id];
 
-      try {
-        const build = await getBuild();
-        const genero = animal.cientifico ? animal.cientifico.split(' ')[0].toLowerCase() : '';
-        if (!genero) { silCache[animal.id] = null; return null; }
-        const res = await fetch(
-          `https://api.phylopic.org/nodes?build=${build}&filter_name=${encodeURIComponent(genero)}&embed_items=true&embed_primaryImage=true&page=0`
-        );
-        if (!res.ok) { silCache[animal.id] = null; return null; }
-        const data = await res.json();
-        const items = data._embedded && data._embedded.items;
-        if (!items || items.length === 0) { silCache[animal.id] = null; return null; }
-        for (const item of items) {
-          const img = item._embedded && item._embedded.primaryImage;
-          if (!img) continue;
-          const rasters = img._links && img._links.rasterFiles;
-          if (!rasters || rasters.length === 0) continue;
-          const file = rasters.find(f => f.href.includes('512')) || rasters[rasters.length - 1];
-          if (file) { silCache[animal.id] = file.href; return file.href; }
-        }
-        silCache[animal.id] = null; return null;
-      } catch(e) {
-        silCache[animal.id] = null; return null;
+      // Primero se busca la silueta del género; si no hay, la de su familia (un pariente parecido)
+      const original = ANIMALES.find(x => x.id === animal.id) || animal;
+      const nombres = [original.cientifico.split(' ')[0]].concat((original.clasificacion || []).filter(c => /idae$|^Trilobita$|^Ammonoidea$/.test(c)));
+      for (const nombre of nombres) {
+        try {
+          const build = await getBuild();
+          const res = await fetch(`https://api.phylopic.org/nodes?build=${build}&filter_name=${encodeURIComponent(nombre.toLowerCase())}&embed_items=true&embed_primaryImage=true&page=0`);
+          if (!res.ok) continue;
+          for (const item of ((await res.json())._embedded || {}).items || []) {
+            const img = item._embedded && item._embedded.primaryImage;
+            const rasters = (img && img._links && img._links.rasterFiles) || [];
+            const file = rasters.find(f => f.href.includes('512')) || rasters[rasters.length - 1];
+            if (file) return file.href;
+          }
+        } catch (e) { /* sin red: se usa el icono */ }
       }
+      return null;
     }
 
     async function cargarSiluetaDisplay(n) {
-      const a = ANIMALES.find(x => x.id === seleccion[n]);
+      const a = animalDe(seleccion[n]);
       if (!a) return;
       const url = await buscarSilueta(a);
       const el = document.getElementById('sel' + n + '-sil');
@@ -290,7 +215,10 @@
       const dd = document.getElementById('dropdown' + n);
       const otro = document.getElementById('dropdown' + (n === 1 ? 2 : 1));
       otro.classList.remove('visible');
-      if (dd.classList.contains('visible')) {
+      const abierto = dd.classList.contains('visible');
+      document.getElementById('sel1-display').setAttribute('aria-expanded', n === 1 && !abierto);
+      document.getElementById('sel2-display').setAttribute('aria-expanded', n === 2 && !abierto);
+      if (abierto) {
         dd.classList.remove('visible');
       } else {
         dd.classList.add('visible');
@@ -309,8 +237,8 @@
 
     function renderLista(n, lista) {
       const el = document.getElementById('lista' + n);
-      if (lista.length === 0) { el.innerHTML = `<div class="dropdown-vacio">Sin resultados</div>`; return; }
-      el.innerHTML = lista.map((a, i) => `
+      if (lista.length === 0) { el.innerHTML = `<div class="dropdown-vacio">${dos('Sin resultados', 'Aucun résultat')}</div>`; return; }
+      el.innerHTML = lista.map(trAnimal).map((a, i) => `
         <div class="dropdown-item ${i === highlightIdx[n] ? 'highlighted' : ''}" onclick="seleccionar(${n}, ${a.id})">
           <span class="di-emoji">${emo(a.emoji, 20)}</span>
           <div><div class="di-nombre">${a.nombre}</div><div class="di-sci">${a.cientifico}</div></div>
@@ -323,10 +251,20 @@
       document.getElementById('dropdown' + n).classList.remove('visible');
       actualizarDisplay(n);
       actualizar();
+      document.getElementById('sel' + n + '-display').setAttribute('aria-expanded', 'false');
+      document.getElementById('sel' + n + '-display').focus({ preventScroll: true });
+    }
+
+    function intercambiar() { [seleccion[1], seleccion[2]] = [seleccion[2], seleccion[1]]; renderPagina(); }
+    function alAzar() {
+      const id = () => ANIMALES[Math.floor(Math.random() * ANIMALES.length)].id;
+      seleccion[1] = id();
+      do seleccion[2] = id(); while (seleccion[2] === seleccion[1]);
+      renderPagina();
     }
 
     function actualizarDisplay(n) {
-      const a = ANIMALES.find(x => x.id === seleccion[n]);
+      const a = animalDe(seleccion[n]);
       if (!a) return;
       document.getElementById('sel' + n + '-nombre').textContent = a.nombre;
       document.getElementById('sel' + n + '-sci').textContent    = a.cientifico;
@@ -337,10 +275,13 @@
     function navegarDropdown(e, n) {
       const q = document.getElementById('input' + n).value.toLowerCase();
       const lista = ANIMALES.filter(a => coincideAnimal(a, q));
+      if (/Arrow(Down|Up)/.test(e.key)) e.preventDefault();
       if (e.key === 'ArrowDown') { highlightIdx[n] = Math.min(highlightIdx[n] + 1, lista.length - 1); renderLista(n, lista); }
       else if (e.key === 'ArrowUp') { highlightIdx[n] = Math.max(highlightIdx[n] - 1, 0); renderLista(n, lista); }
       else if (e.key === 'Enter' && highlightIdx[n] >= 0) { seleccionar(n, lista[highlightIdx[n]].id); }
-      else if (e.key === 'Escape') { document.getElementById('dropdown' + n).classList.remove('visible'); }
+      else if (e.key === 'Escape') { toggleDropdown(n); document.getElementById('sel' + n + '-display').focus(); }
+      const marcado = document.querySelector('#lista' + n + ' .highlighted');
+      if (marcado) marcado.scrollIntoView({ block: 'nearest' });
     }
 
     document.addEventListener('click', e => {
@@ -356,7 +297,7 @@
       figuras.style.opacity = '0';
       figuras.style.transform = 'translateY(10px)';
 
-      const humanoObj = { id: 0, nombre: 'Humano', emoji: '🧍', cientifico: 'Homo sapiens' };
+      const humanoObj = { id: 0, nombre: dos('Humano', 'Humain'), emoji: '🧍', cientifico: 'Homo sapiens' };
       const [url1, url2, urlH] = await Promise.all([
         buscarSilueta(a1), buscarSilueta(a2), buscarSilueta(humanoObj)
       ]);
@@ -383,7 +324,7 @@
         const img = url
           ? `<img src="${url}" style="width:${w}px;height:${h}px;" alt="${a.nombre}">`
           : `<span class="figura-emoji-fb">${emo(a.emoji, Math.round(Math.max(16, Math.min(h, w))))}</span>`;
-        const medida = esHumano ? `${HUMANO.alto} m` : `${alto} m · ${largo} m`;
+        const medida = esHumano ? `${coma(HUMANO.alto)} m` : `${coma(largo)} × ${coma(alto)} m`;
         return `
           <div class="figura ${esHumano ? 'figura-humano' : ''}" style="width:${Math.floor(Math.max(w, minimo))}px">
             <div class="figura-img-wrap">${img}</div>
@@ -414,16 +355,33 @@
       document.getElementById('label-a1').textContent       = t('comparator_animal1');
       document.getElementById('label-a2').textContent       = t('comparator_animal2');
       document.getElementById('barra-titulo').textContent   = t('comparator_barras');
+      [1, 2].forEach(n => { const i = document.getElementById('input' + n); i.placeholder = dos('Buscar...', 'Rechercher...'); i.setAttribute('aria-label', i.placeholder); });
+      document.getElementById('acciones').innerHTML =
+        `<button class="btn btn-secundario" onclick="intercambiar()">${ico('refresh-cw', 16)} ${dos('Intercambiar', 'Échanger')}</button>
+         <button class="btn btn-secundario" onclick="alAzar()">${ico('sparkles', 16)} ${dos('Al azar', 'Au hasard')}</button>
+         <button class="btn btn-secundario" onclick="compartir(document.title)">${ico('external-link', 16)} ${dos('Compartir', 'Partager')}</button>`;
       actualizarDisplay(1);
       actualizarDisplay(2);
       actualizar();
     }
 
+    const coma = n => String(n).replace('.', ',');
+    // Cuántas veces pesa más uno que otro (con el peso medio de cada ficha)
+    function cajaPeso(id1, id2) {
+      const p = [id1, id2].map(id => pesoDe(ANIMALES.find(x => x.id === id)));
+      if (!p[0] || !p[1]) return `<div class="ratio-box"><div class="ratio-numero">?</div><div class="ratio-desc">${dos('No se puede comparar el peso: el de uno de ellos no se conoce', "On ne peut pas comparer les poids : l'un d'eux est inconnu")}</div></div>`;
+      const r = Math.max(...p) / Math.min(...p), n = r >= 10 ? Math.round(r).toLocaleString(getLang()) : coma(r.toFixed(1));
+      if (r < 1.05) return `<div class="ratio-box"><div class="ratio-numero">=</div><div class="ratio-desc">${dos('Pesan casi lo mismo', 'Ils pèsent presque autant')}</div></div>`;
+      const pesado = animalDe(p[0] > p[1] ? id1 : id2).nombre, ligero = animalDe(p[0] > p[1] ? id2 : id1).nombre;
+      return `<div class="ratio-box"><div class="ratio-numero">×${n}</div><div class="ratio-desc">${pesado}: ${n} ${dos('veces más pesado que', 'fois plus lourd que')} ${ligero}</div></div>`;
+    }
+
     async function actualizar() {
       const id1 = seleccion[1];
       const id2 = seleccion[2];
-      const a1  = ANIMALES.find(a => a.id === id1);
-      const a2  = ANIMALES.find(a => a.id === id2);
+      const a1  = animalDe(id1);
+      const a2  = animalDe(id2);
+      history.replaceState(null, '', '?a=' + id1 + '&b=' + id2);   // la dirección siempre lleva a lo que se ve
       const t1  = getTamaño(id1);
       const t2  = getTamaño(id2);
 
@@ -433,22 +391,24 @@
       const menor = t1.largo < t2.largo  ? a1 : a2;
       const ratio = (Math.max(t1.largo, t2.largo) / Math.min(t1.largo, t2.largo)).toFixed(1);
       document.getElementById('ratioBox').innerHTML = `
-        <div class="ratio-numero">×${ratio}</div>
-        <div class="ratio-desc">${mayor.nombre} es ${ratio} veces más largo que ${menor.nombre}</div>
+        <div class="ratio-box">${+ratio === 1
+          ? `<div class="ratio-numero">=</div><div class="ratio-desc">${dos('Miden casi lo mismo de largo', 'Ils ont presque la même longueur')}</div>`
+          : `<div class="ratio-numero">×${coma(ratio)}</div><div class="ratio-desc">${mayor.nombre}: ${coma(ratio)} ${t('comparator_veces')} ${menor.nombre}</div>`}</div>
+        ${cajaPeso(id1, id2)}
       `;
 
       const maxB = Math.max(t1.largo, t2.largo, HUMANO.largo);
       document.getElementById('barras').innerHTML = `
         <div class="barra-item">
-          <div class="barra-item-header"><span class="barra-item-nombre">${emo(a1.emoji, 16)} ${a1.nombre}</span><span class="barra-item-valor">${t1.largo} m</span></div>
+          <div class="barra-item-header"><span class="barra-item-nombre">${emo(a1.emoji, 16)} ${a1.nombre}</span><span class="barra-item-valor">${coma(t1.largo)} m</span></div>
           <div class="barra-track"><div class="barra-fill barra-fill-1" style="width:${(t1.largo/maxB*100).toFixed(1)}%"></div></div>
         </div>
         <div class="barra-item">
-          <div class="barra-item-header"><span class="barra-item-nombre">${emo(a2.emoji, 16)} ${a2.nombre}</span><span class="barra-item-valor">${t2.largo} m</span></div>
+          <div class="barra-item-header"><span class="barra-item-nombre">${emo(a2.emoji, 16)} ${a2.nombre}</span><span class="barra-item-valor">${coma(t2.largo)} m</span></div>
           <div class="barra-track"><div class="barra-fill barra-fill-2" style="width:${(t2.largo/maxB*100).toFixed(1)}%"></div></div>
         </div>
         <div class="barra-item">
-          <div class="barra-item-header"><span class="barra-item-nombre">${ico('person-standing', 16)} Humano (referencia)</span><span class="barra-item-valor">${HUMANO.largo} m</span></div>
+          <div class="barra-item-header"><span class="barra-item-nombre">${ico('person-standing', 16)} ${t('comparator_ref')}</span><span class="barra-item-valor">${coma(HUMANO.largo)} m</span></div>
           <div class="barra-track"><div class="barra-fill barra-fill-humano" style="width:${(HUMANO.largo/maxB*100).toFixed(1)}%"></div></div>
         </div>
       `;
@@ -466,10 +426,11 @@
             </div>
             <div class="datos-fila"><div class="datos-campo">${t('campo_dieta')}</div><div class="datos-valor">${a.dieta}</div></div>
             <div class="datos-fila"><div class="datos-campo">${t('campo_peso')}</div><div class="datos-valor">${a.peso}</div></div>
-            <div class="datos-fila"><div class="datos-campo">Largo</div><div class="datos-valor ${ta.largo>=tb.largo?'mayor':''}">${ta.largo} m</div></div>
-            <div class="datos-fila"><div class="datos-campo">Alto</div><div class="datos-valor ${ta.alto>=tb.alto?'mayor':''}">${ta.alto} m</div></div>
+            <div class="datos-fila"><div class="datos-campo">${dos('Largo', 'Longueur')}</div><div class="datos-valor ${ta.largo>=tb.largo?'mayor':''}">${coma(ta.largo)} m</div></div>
+            <div class="datos-fila"><div class="datos-campo">${dos('Alto', 'Hauteur')}</div><div class="datos-valor ${ta.alto>=tb.alto?'mayor':''}">${coma(ta.alto)} m</div></div>
             <div class="datos-fila"><div class="datos-campo">${t('campo_periodo')}</div><div class="datos-valor">${a.periodo}</div></div>
             <div class="datos-fila"><div class="datos-campo">${t('campo_habitat')}</div><div class="datos-valor">${a.habitat}</div></div>
+            <a class="btn btn-secundario" style="margin-top:1rem" href="../explorer/index.html?id=${a.id}">${dos('Ver su ficha', 'Voir la fiche')} ${ico('chevron-right', 16)}</a>
           </div>
         `;
       }
@@ -485,7 +446,7 @@
       anchoPrevio = window.innerWidth;
       clearTimeout(tmEscena);
       tmEscena = setTimeout(() => renderEscena(
-        ANIMALES.find(a => a.id === seleccion[1]), ANIMALES.find(a => a.id === seleccion[2]),
+        animalDe(seleccion[1]), animalDe(seleccion[2]),
         getTamaño(seleccion[1]), getTamaño(seleccion[2])), 200);
     });
 

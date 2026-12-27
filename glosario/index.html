@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Glosario | Edu's Prehistoric Explorer</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><style>
+.letras{display:flex;flex-wrap:wrap;gap:.2rem;margin-bottom:1.5rem}
+.letras a{min-width:2rem;padding:.2rem .4rem;text-align:center;border-radius:4px}
+.letras a:hover{background:var(--surface2)}
+.letra{font-size:1.6rem;color:var(--acento);border-bottom:1px solid var(--borde);margin:2rem 0 .6rem;padding-bottom:.3rem;scroll-margin-top:80px}
+.termino{display:grid;grid-template-columns:220px 1fr;gap:.3rem 1.5rem;padding:.7rem 0;scroll-margin-top:80px}
+.termino dt{font-weight:600;font-size:1.05rem}
+.termino dd{color:var(--texto-apagado);max-width:65ch}
+.termino:target dt{color:var(--acento)}
+@media(max-width:600px){.termino{grid-template-columns:1fr}}
+</style></head>
+<body data-page="glosario">
+<nav id="nav"></nav>
+<main class="contenedor">
+  <h1 class="seccion-titulo" id="titulo"></h1>
+  <p class="seccion-sub" id="sub"></p>
+  <div class="herramientas"><input class="campo-texto" id="buscar" type="search" oninput="pintar()"></div>
+  <div class="letras" id="letras"></div>
+  <div id="lista"></div>
+  <div class="sin-resultados" id="vacio"></div>
+</main>
+<footer id="footer"></footer>
+<script src="../data.js"></script><script src="../fr.js"></script><script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
+<script>
+// Cada línea: palabra, explicación, palabra en francés, explicación en francés
+var GLOSARIO = [
+  ["ADN antiguo","Material genético que se conserva en restos no muy viejos. El más antiguo recuperado tiene unos 2 millones de años, así que no hay ADN de dinosaurio.","ADN ancien","Matériel génétique conservé dans des restes pas trop vieux. Le plus ancien récupéré a environ 2 millions d'années : il n'y a donc pas d'ADN de dinosaure."],
+  ["Ámbar","Resina de árbol endurecida durante millones de años. A veces guarda insectos, plumas o flores.","Ambre","Résine d'arbre durcie pendant des millions d'années. Elle garde parfois des insectes, des plumes ou des fleurs."],
+  ["Amniota","Animal cuyo embrión crece dentro de una membrana con líquido, en un huevo o en la madre. Son los reptiles, las aves y los mamíferos.","Amniote","Animal dont l'embryon grandit dans une membrane remplie de liquide, dans un œuf ou dans la mère. Ce sont les reptiles, les oiseaux et les mammifères."],
+  ["Amonites","Moluscos con concha en espiral, parientes de los calamares. Se extinguieron a la vez que los dinosaurios.","Ammonite","Mollusque à coquille en spirale, cousin des calmars. Les ammonites ont disparu en même temps que les dinosaures."],
+  ["Arcosaurio","Grupo de reptiles que incluye a los cocodrilos, los pterosaurios, los dinosaurios y las aves.","Archosaure","Groupe de reptiles qui comprend les crocodiles, les ptérosaures, les dinosaures et les oiseaux."],
+  ["Bípedo","Que anda sobre dos patas, como T. rex o nosotros.","Bipède","Qui marche sur deux pattes, comme T. rex ou nous."],
+  ["Cadena trófica","Quién se come a quién en un ecosistema: plantas, herbívoros, carnívoros y animales que aprovechan los restos.","Chaîne alimentaire","Qui mange qui dans un écosystème : plantes, herbivores, carnivores et animaux qui profitent des restes."],
+  ["Cámbrico, explosión del","Tiempo, hace unos 538 millones de años, en el que aparecen en los fósiles casi todos los grandes grupos de animales.","Cambrien, explosion du","Moment, il y a environ 538 millions d'années, où presque tous les grands groupes d'animaux apparaissent dans les fossiles."],
+  ["Carbono 14","Átomo que sirve para saber la edad de restos de hasta unos 50.000 años. No vale para dinosaurios: son mucho más viejos.","Carbone 14","Atome qui sert à dater des restes jusqu'à environ 50 000 ans. Il ne marche pas pour les dinosaures : ils sont bien plus vieux."],
+  ["Carroñero","Animal que come animales ya muertos. Muchos depredadores también lo hacen cuando pueden.","Charognard","Animal qui mange des animaux déjà morts. Beaucoup de prédateurs le font aussi quand ils peuvent."],
+  ["Coprolito","Excremento fósil. Cuenta qué comía el animal.","Coprolithe","Excrément fossile. Il raconte ce que mangeait l'animal."],
+  ["Cuadrúpedo","Que anda sobre cuatro patas, como Triceratops.","Quadrupède","Qui marche sur quatre pattes, comme Triceratops."],
+  ["Datación radiométrica","Forma de medir la edad de una roca contando átomos que se transforman a un ritmo conocido, como el uranio en plomo.","Datation radiométrique","Façon de mesurer l'âge d'une roche en comptant des atomes qui se transforment à un rythme connu, comme l'uranium en plomb."],
+  ["Deriva continental","Movimiento muy lento de los continentes, de unos centímetros al año.","Dérive des continents","Mouvement très lent des continents, de quelques centimètres par an."],
+  ["Depredador","Animal que caza a otros para comer.","Prédateur","Animal qui en chasse d'autres pour manger."],
+  ["Dimorfismo sexual","Cuando machos y hembras de la misma especie son distintos por fuera. En fósiles es difícil de demostrar.","Dimorphisme sexuel","Quand les mâles et les femelles d'une espèce sont différents. Chez les fossiles, c'est difficile à prouver."],
+  ["Dinosaurio","Grupo de reptiles que apareció hace más de 230 millones de años, con las patas rectas debajo del cuerpo. Las aves forman parte de él.","Dinosaure","Groupe de reptiles apparu il y a plus de 230 millions d'années, aux pattes droites sous le corps. Les oiseaux en font partie."],
+  ["Ecosistema","Todos los seres vivos de un lugar, el sitio donde viven y las relaciones entre ellos.","Écosystème","Tous les êtres vivants d'un lieu, l'endroit où ils vivent et leurs relations."],
+  ["Envergadura","Distancia entre las puntas de las alas abiertas.","Envergure","Distance entre les pointes des ailes ouvertes."],
+  ["Eón","La mayor división del tiempo de la Tierra. Vivimos en el Fanerozoico, que empezó hace 539 millones de años.","Éon","La plus grande division du temps de la Terre. Nous vivons dans le Phanérozoïque, qui a commencé il y a 539 millions d'années."],
+  ["Era","Parte de un eón. Las últimas tres son el Paleozoico, el Mesozoico y el Cenozoico.","Ère","Partie d'un éon. Les trois dernières sont le Paléozoïque, le Mésozoïque et le Cénozoïque."],
+  ["Especie","Grupo de seres vivos muy parecidos que pueden tener crías entre sí. En fósiles se decide comparando los huesos.","Espèce","Groupe d'êtres vivants très semblables qui peuvent avoir des petits entre eux. Chez les fossiles, on décide en comparant les os."],
+  ["Estrato","Capa de roca. Normalmente, las de abajo son más antiguas que las de arriba.","Strate","Couche de roche. En général, celles du bas sont plus anciennes que celles du haut."],
+  ["Evolución","Cambio de los seres vivos a lo largo de muchas generaciones.","Évolution","Changement des êtres vivants au fil de nombreuses générations."],
+  ["Extinción masiva","Desaparición de una gran parte de las especies en poco tiempo geológico. Se suelen contar cinco.","Extinction massive","Disparition d'une grande partie des espèces en peu de temps géologique. On en compte en général cinq."],
+  ["Fósil","Resto o huella de un ser vivo del pasado: huesos, conchas, hojas, pisadas, huevos o excrementos.","Fossile","Reste ou trace d'un être vivant du passé : os, coquilles, feuilles, empreintes, œufs ou excréments."],
+  ["Fósil guía","Fósil de una especie que duró poco y vivió en muchos lugares. Sirve para saber la edad de la roca.","Fossile stratigraphique","Fossile d'une espèce qui a duré peu de temps et a vécu en beaucoup d'endroits. Il sert à dater la roche."],
+  ["Fósil viviente","Nombre popular de animales actuales muy parecidos a sus parientes antiguos, como el celacanto. También ellos han seguido evolucionando.","Fossile vivant","Nom courant d'animaux actuels très proches de leurs anciens cousins, comme le cœlacanthe. Eux aussi ont continué d'évoluer."],
+  ["Gastrolito","Piedra que algunos animales tragan y llevan en el estómago.","Gastrolithe","Pierre que certains animaux avalent et gardent dans l'estomac."],
+  ["Género","Grupo de especies muy cercanas. En Tyrannosaurus rex, Tyrannosaurus es el género y rex la especie.","Genre","Groupe d'espèces très proches. Dans Tyrannosaurus rex, Tyrannosaurus est le genre et rex l'espèce."],
+  ["Glaciación","Tiempo frío en el que el hielo cubre grandes zonas de la Tierra.","Glaciation","Période froide où la glace couvre de grandes zones de la Terre."],
+  ["Gondwana","Gran continente del sur que unía Sudamérica, África, la India, Australia y la Antártida.","Gondwana","Grand continent du sud qui unissait l'Amérique du Sud, l'Afrique, l'Inde, l'Australie et l'Antarctique."],
+  ["Holotipo","Ejemplar que se usa para describir y dar nombre a una especie nueva.","Holotype","Spécimen qui sert à décrire et à nommer une nouvelle espèce."],
+  ["Homínido","Familia de los grandes simios y los humanos.","Hominidé","Famille des grands singes et des humains."],
+  ["Icnita","Huella fósil de una pisada. Dice cómo y a qué velocidad andaba el animal.","Empreinte fossile","Trace de pas fossilisée. Elle dit comment et à quelle vitesse marchait l'animal."],
+  ["Iridio","Metal raro en la Tierra y común en los asteroides. Una capa de iridio de hace 66 millones de años delató el impacto de Chicxulub.","Iridium","Métal rare sur Terre et courant dans les astéroïdes. Une couche d'iridium de 66 millions d'années a révélé l'impact de Chicxulub."],
+  ["Laurasia","Gran continente del norte que unía Norteamérica, Europa y casi toda Asia.","Laurasia","Grand continent du nord qui unissait l'Amérique du Nord, l'Europe et presque toute l'Asie."],
+  ["Ma","Abreviatura de «millones de años». 66 Ma quiere decir hace 66 millones de años.","Ma","Abréviation de « millions d'années ». 66 Ma veut dire il y a 66 millions d'années."],
+  ["Megafauna","Animales grandes, normalmente de más de 45 kilos. Se usa sobre todo para los de la Edad de Hielo.","Mégafaune","Grands animaux, en général de plus de 45 kilos. On le dit surtout de ceux de l'âge de glace."],
+  ["Melanosoma","Bolsita microscópica con color. En algunas plumas fósiles se conservan y permiten saber de qué color eran.","Mélanosome","Minuscule sac de pigment. Certaines plumes fossiles en conservent, ce qui permet de connaître leur couleur."],
+  ["Momia de dinosaurio","Fósil que conserva la forma de la piel, y a veces otras partes blandas.","Momie de dinosaure","Fossile qui conserve la forme de la peau, et parfois d'autres parties molles."],
+  ["Nombre científico","Nombre de dos palabras, igual en todos los idiomas, que se escribe en cursiva: Homo sapiens.","Nom scientifique","Nom de deux mots, le même dans toutes les langues, écrit en italique : Homo sapiens."],
+  ["Omnívoro","Que come tanto plantas como animales.","Omnivore","Qui mange des plantes et des animaux."],
+  ["Ornitisquio","Uno de los grandes grupos de dinosaurios. Incluye a Triceratops, Stegosaurus e Iguanodon.","Ornithischien","L'un des grands groupes de dinosaures. Il comprend Triceratops, Stegosaurus et Iguanodon."],
+  ["Osteodermo","Placa de hueso dentro de la piel, como las de los cocodrilos o Ankylosaurus.","Ostéoderme","Plaque d'os dans la peau, comme chez les crocodiles ou Ankylosaurus."],
+  ["Paleontología","Ciencia que estudia la vida del pasado a través de los fósiles. No es lo mismo que la arqueología, que estudia a las personas del pasado.","Paléontologie","Science qui étudie la vie du passé grâce aux fossiles. Ce n'est pas l'archéologie, qui étudie les humains du passé."],
+  ["Pangea","Supercontinente que reunió casi toda la tierra firme hace entre 335 y 175 millones de años.","Pangée","Supercontinent qui a réuni presque toute la terre ferme il y a 335 à 175 millions d'années."],
+  ["Permineralización","Proceso por el que el agua llena de minerales los huecos de un hueso o un tronco y lo endurece.","Perminéralisation","Processus où l'eau remplit de minéraux les vides d'un os ou d'un tronc et le durcit."],
+  ["Pterosaurio","Reptil volador. Fueron parientes de los dinosaurios, pero no eran dinosaurios.","Ptérosaure","Reptile volant. Les ptérosaures étaient des cousins des dinosaures, mais pas des dinosaures."],
+  ["Saurópodo","Dinosaurio herbívoro de cuello y cola largos y cuatro patas como columnas, como Diplodocus.","Sauropode","Dinosaure herbivore au long cou et à la longue queue, avec quatre pattes en colonnes, comme Diplodocus."],
+  ["Sedimento","Arena, barro o restos que se depositan y pueden convertirse en roca. Casi todos los fósiles están en rocas sedimentarias.","Sédiment","Sable, boue ou restes qui se déposent et peuvent devenir de la roche. Presque tous les fossiles sont dans des roches sédimentaires."],
+  ["Sinápsido","Grupo de los mamíferos y sus antepasados. Dimetrodon es uno de ellos.","Synapside","Groupe des mammifères et de leurs ancêtres. Dimetrodon en fait partie."],
+  ["Taxonomía","Forma de ordenar y poner nombre a los seres vivos.","Taxonomie","Façon de classer et de nommer les êtres vivants."],
+  ["Terópodo","Dinosaurio de dos patas, casi siempre carnívoro. De este grupo salieron las aves.","Théropode","Dinosaure à deux pattes, presque toujours carnivore. Les oiseaux viennent de ce groupe."],
+  ["Tetrápodo","Animal con cuatro patas, o descendiente de uno que las tenía: anfibios, reptiles, aves y mamíferos.","Tétrapode","Animal à quatre pattes, ou descendant d'un animal qui en avait : amphibiens, reptiles, oiseaux et mammifères."],
+  ["Tomografía","Radiografía en tres dimensiones. Permite ver dentro de un fósil sin romperlo.","Tomographie","Radiographie en trois dimensions. Elle permet de voir l'intérieur d'un fossile sans le casser."],
+  ["Trilobites","Animales marinos con el cuerpo en tres lóbulos. Vivieron unos 270 millones de años.","Trilobite","Animal marin au corps en trois lobes. Les trilobites ont vécu environ 270 millions d'années."],
+  ["Yacimiento","Lugar donde se encuentran fósiles.","Gisement","Lieu où l'on trouve des fossiles."]
+];
+var g = function (id) { return document.getElementById(id); };
+function renderPagina() {
+  chrome('glosario');
+  g('titulo').textContent = dos('Glosario', 'Glossaire');
+  g('sub').textContent = dos(GLOSARIO.length + ' palabras de paleontología explicadas de forma sencilla.', GLOSARIO.length + ' mots de paléontologie expliqués simplement.');
+  g('buscar').placeholder = dos('Buscar una palabra...', 'Rechercher un mot...');
+  g('buscar').setAttribute('aria-label', g('buscar').placeholder);
+  g('vacio').textContent = dos('No hay ninguna palabra así.', 'Aucun mot de ce type.');
+  pintar();
+}
+function pintar() {
+  var q = g('buscar').value, grupos = {}, i = getLang() === 'fr' ? 2 : 0;
+  GLOSARIO.map(function (x) { return [x[i], x[i + 1]]; }).filter(function (x) { return coincide(q, x[0]) || normalizar(x[1]).includes(normalizar(q).trim()); })
+    .sort(function (a, b) { return a[0].localeCompare(b[0], getLang()); })
+    .forEach(function (x) { var l = normalizar(x[0])[0].toUpperCase(); (grupos[l] = grupos[l] || []).push(x); });
+  var letras = Object.keys(grupos);
+  g('letras').innerHTML = letras.map(function (l) { return '<a href="#letra-' + l + '">' + l + '</a>'; }).join('');
+  g('lista').innerHTML = letras.map(function (l) {
+    return '<h2 class="letra" id="letra-' + l + '">' + l + '</h2><dl>' + grupos[l].map(function (x) { return '<div class="termino"><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
+  }).join('');
+  g('vacio').style.display = letras.length ? 'none' : 'block';
+}
+g('buscar').value = new URLSearchParams(location.search).get('q') || '';   // enlace del buscador general
+renderPagina();
+</script>
+</body></html>
