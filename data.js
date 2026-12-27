@@ -1537,87 +1537,64 @@ const NOTICIAS = [
     resumen: "Había parientes de las libélulas con unos 70 cm de envergadura, y se creía que era gracias a un aire con más oxígeno. Un estudio de los músculos de vuelo de 44 especies cuestiona esa idea: el reparto de oxígeno no parece limitar su tamaño."
   },
   {
+    id: 21,
+    titulo: "Spinosaurus mirabilis: una nueva especie con cresta en forma de cimitarra",
+    wiki: "Spinosaurus",
+    fecha: "Febrero 2026",
+    fuente: "Science",
+    url: "https://doi.org/10.1126/science.adx5486",
+    categoria: "descubrimiento",
+    resumen: "Hallado en Níger, lejos de cualquier costa antigua, vivía junto a ríos hace unos 95 millones de años. Una cresta ósea curva sobresalía muy por encima de su cráneo."
+  },
+  {
     id: 23,
-    titulo: "Confirmado: Nanotyrannus era una especie real, no un T. rex joven",
+    titulo: "Nanotyrannus era una especie real, no un T. rex joven",
     wiki: "Nanotyrannus",
-    fecha: "Enero 2026",
+    fecha: "Octubre 2025",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-025-09801-6",
     categoria: "ciencia",
-    resumen: "Después de 40 años de debate, una nueva investigación aporta la evidencia más sólida hasta la fecha de que Nanotyrannus lancensis era una especie independiente de tiranosáurido y no simplemente un Tyrannosaurus rex juvenil.",
-    fuente: "https://www.nationalgeographic.com/history/article/dead-world-nanotyrannus-video"
+    resumen: "Tras unos 40 años de debate, este estudio aporta la prueba más sólida hasta ahora de que Nanotyrannus y Tyrannosaurus eran dinosaurios distintos y convivieron al final del Cretácico."
   },
   {
     id: 22,
-    titulo: "Chadititan calvoi: un nuevo titanosaurio de 78 millones de años en Patagonia",
+    titulo: "Chadititan calvoi: un nuevo titanosaurio de hace 78 millones de años",
     wiki: "Chadititan;Titanosauria",
     fecha: "Marzo 2025",
+    fuente: "National Geographic",
+    url: "https://www.nationalgeographic.com/science/article/new-titanosaur-dinosaur-fossils-patagonia",
     categoria: "descubrimiento",
-    resumen: "Descubierto en una cantera de Neuquén junto a más de 400 fósiles de tortugas, peces y cocodrilos, este titanosaurio de 7 metros arroja nueva luz sobre la biodiversidad del Cretácico tardío en el hemisferio sur.",
-    fuente: "https://www.nationalgeographic.com/science/article/new-titanosaur-dinosaur-fossils-patagonia"
-  },
-  {
-    id: 21,
-    titulo: "Spinosaurus mirabilis: nueva especie del depredador más largo de la historia",
-    wiki: "Spinosaurus",
-    fecha: "Febrero 2025",
-    categoria: "descubrimiento",
-    resumen: "Una cresta ósea en forma de cimitarra encontrada en Níger pertenece a una especie completamente nueva de Spinosaurus. El animal superaba los 15 metros de longitud y habitaba ecosistemas fluviales hace 95 millones de años.",
-    fuente: "https://www.nationalgeographic.com/science/article/spinosaurus-scimitar-head-crest"
-  },
-  {
-    id: 2,
-    titulo: "El ADN más antiguo del mundo: 2 millones de años en el permafrost",
-    wiki: "Woolly mammoth;Ancient DNA",
-    fecha: "Diciembre 2024",
-    fuente: "Nature",
-    url: "https://www.nature.com/articles/s41586-022-05453-y",
-    categoria: "ciencia",
-    resumen: "Científicos han secuenciado fragmentos genéticos de mamíferos extintos del Ártico, batiendo todos los récords anteriores de preservación de ADN antiguo."
+    resumen: "Medía unos 7 metros y apareció cerca de General Roca, en el norte de la Patagonia argentina. En la misma cantera había más de 400 fósiles, sobre todo de tortugas, además de peces, caracoles y parientes de los cocodrilos."
   },
   {
     id: 20,
-    titulo: "Fona herzogae: el dinosaurio que cavaba su propia madriguera",
+    titulo: "Fona herzogae: el dinosaurio que cavaba madrigueras",
     wiki: "Fona herzogae;Ornithopoda",
     fecha: "Julio 2024",
+    fuente: "The Anatomical Record",
+    url: "https://doi.org/10.1002/ar.25505",
     categoria: "descubrimiento",
-    resumen: "Este herbívoro del Cretácico de Utah vivía en madrigueras subterráneas. Gracias a ese hábito, sus fósiles se conservaron en cantidad inusual: varios esqueletos completos en la misma capa rocosa.",
-    fuente: "https://www.nationalgeographic.com/science/article/dinosaur-burrow-fossil-new-species"
-  },
-  {
-    id: 5,
-    titulo: "El Spinosaurus era más acuático de lo que se pensaba, confirma nuevo estudio",
-    wiki: "Spinosaurus",
-    fecha: "Mayo 2024",
-    fuente: "Nature",
-    url: "https://www.nature.com/articles/s41586-020-2190-3",
-    categoria: "ciencia",
-    resumen: "Análisis de isótopos en los dientes del Spinosaurus confirman que pasaba la mayor parte de su vida dentro del agua, siendo el único dinosaurio semiacuático conocido."
+    resumen: "Este pequeño herbívoro vivió en Utah hace unos 99 millones de años. Se han encontrado un esqueleto casi completo y restos de varios ejemplares, quizá porque quedaban enterrados en sus propias madrigueras."
   },
   {
     id: 18,
-    titulo: "Koleken inakayali: el nuevo carnívoro patagónico con brazos aún más cortos que el T. rex",
+    titulo: "Koleken inakayali: el carnívoro patagónico de brazos diminutos",
     wiki: "Koleken;Abelisauridae",
     fecha: "Mayo 2024",
+    fuente: "National Geographic",
+    url: "https://www.nationalgeographic.com/premium/article/new-carnivorous-dinosaur-patagonia-argentina",
     categoria: "descubrimiento",
-    resumen: "Descubierto en la Formación La Colonia de Argentina, este abelisáurido es una especie completamente nueva. Sus extremidades anteriores apenas sobresalían del cuerpo, incluso menos que las del tiranosaurio.",
-    fuente: "https://www.nationalgeographic.com/premium/article/new-carnivorous-dinosaur-patagonia-argentina"
+    resumen: "Este abelisáurido de hace unos 70 millones de años apareció en la Formación La Colonia, en Argentina. En su grupo los brazos eran aún más cortos que los del T. rex y apenas sobresalían del cuerpo."
   },
   {
     id: 19,
-    titulo: "Titanomachya gimenezi: el titanosaurio enano del fin del Cretácico",
+    titulo: "Titanomachya gimenezi: un titanosaurio muy pequeño del final del Cretácico",
     wiki: "Titanomachya;Titanosauria",
     fecha: "Abril 2024",
+    fuente: "National Geographic",
+    url: "https://www.nationalgeographic.com/science/article/new-dinosaur-titanosaur-patagonia-fossils",
     categoria: "descubrimiento",
-    resumen: "Hallado en Patagonia, este saurópodo sorprendentemente pequeño podría haber reducido su tamaño para adaptarse a la reducción de tierra firme por la transgresión del océano Atlántico.",
-    fuente: "https://www.nationalgeographic.com/science/article/new-dinosaur-titanosaur-patagonia-fossils"
-  },
-  {
-    id: 24,
-    titulo: "Se descubren más de 50 nuevas especies de dinosaurio al año, y el ritmo no para",
-    wiki: "Dinosaur",
-    fecha: "2024",
-    categoria: "curiosidad",
-    resumen: "Gracias a la apertura de países como China, Argentina y Mongolia a la paleontología, el ritmo de descubrimientos no tiene precedentes: una especie nueva cada semana de media.",
-    fuente: "https://www.nationalgeographic.com/science/article/why-now-is-the-best-time-ever-for-dinosaur-discoveries"
+    resumen: "Medía unos 6 metros y pesaba entre 5 y 10 toneladas, poco para un titanosaurio. Una hipótesis es que encogieron cuando el Atlántico inundó parte de la Patagonia, pero aún no se sabe."
   },
   {
     id: 32,
@@ -1638,6 +1615,16 @@ const NOTICIAS = [
     url: "https://doi.org/10.1093/zoolinnean/zlad076",
     categoria: "descubrimiento",
     resumen: "Hallado en Riodeva, podía llegar a los 7 metros y es el mayor ornitópodo descrito en el Jurásico Superior de Europa. Su nombre completo, Oblitosaurus bunnueli, homenajea al cineasta Luis Buñuel."
+  },
+  {
+    id: 2,
+    titulo: "El ADN más antiguo: un ecosistema ártico de hace 2 millones de años",
+    wiki: "Woolly mammoth;Ancient DNA",
+    fecha: "Diciembre 2022",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-022-05453-y",
+    categoria: "ciencia",
+    resumen: "El ADN conservado en sedimentos del norte de Groenlandia revela un bosque con álamos y abedules donde vivían mastodontes, renos, liebres y gansos. No existe hoy ningún ecosistema igual."
   },
   {
     id: 27,
@@ -1678,6 +1665,26 @@ const NOTICIAS = [
     url: "https://doi.org/10.1016/j.jsames.2020.102992",
     categoria: "descubrimiento",
     resumen: "En una pared casi vertical de una cantera de cemento, a las afueras de Sucre, se han contado 12.093 huellas del Cretácico, y se calcula que hay unas 14.000. Las dejaron saurópodos, terópodos y anquilosaurios."
+  },
+  {
+    id: 5,
+    titulo: "La cola del Spinosaurus servía para nadar, según un estudio",
+    wiki: "Spinosaurus",
+    fecha: "Mayo 2020",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-020-2190-3",
+    categoria: "ciencia",
+    resumen: "Una cola fósil de Marruecos, alta y flexible como una aleta, apoya que se impulsaba en el agua. La idea sigue en debate: otros investigadores creen que cazaba desde la orilla, como una garza."
+  },
+  {
+    id: 24,
+    titulo: "Se descubren unas 50 especies nuevas de dinosaurio al año",
+    wiki: "Dinosaur",
+    fecha: "Junio 2018",
+    fuente: "National Geographic",
+    url: "https://www.nationalgeographic.com/science/article/why-now-is-the-best-time-ever-for-dinosaur-discoveries",
+    categoria: "curiosidad",
+    resumen: "Lo contaba el paleontólogo Stephen Brusatte: casi una especie nueva por semana. Lo atribuye a que países como China, Mongolia y Argentina se han abierto a la investigación y tienen muchos paleontólogos jóvenes."
   },
   {
     id: 6,
