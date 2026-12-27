@@ -148,21 +148,21 @@
       5:  { largo: 5.5,  alto: 5.5 },
       6:  { largo: 2,    alto: 0.5 },
       7:  { largo: 9,    alto: 4.0 },
-      8:  { largo: 25,   alto: 12.5 },
+      8:  { largo: 20,   alto: 11 },
       9:  { largo: 15,   alto: 5.5 },
       10: { largo: 7,    alto: 1.7 },
       11: { largo: 25.5, alto: 4.5 },
-      12: { largo: 11,   alto: 3.5 },
+      12: { largo: 8.5,  alto: 2.8 },
       13: { largo: 4.5,  alto: 2.0 },
       14: { largo: 9.5,  alto: 4.0 },
       15: { largo: 10,   alto: 3.0 },
       16: { largo: 1.05, alto: 0.3 },
       17: { largo: 33.3, alto: 16.5 },
-      18: { largo: 16,   alto: 3.0 },
+      18: { largo: 12,   alto: 2.2 },
       19: { largo: 3.4,  alto: 1.5 },
       20: { largo: 4,    alto: 1.5 },
       21: { largo: 3,    alto: 1.7 },
-      22: { largo: 0.9,  alto: 1.0 },
+      22: { largo: 0.7,  alto: 0.7 },
       23: { largo: 6.5,  alto: 3.5 },
       24: { largo: 5.5,  alto: 5.5 },
       25: { largo: 2.5,  alto: 1.2 },
@@ -187,11 +187,11 @@
       44: { largo: 9, alto: 3.5 },   // Maiasaura
       45: { largo: 8.5, alto: 3.5 },   // Albertosaurus
       46: { largo: 10, alto: 4 },   // Tarbosaurus
-      47: { largo: 5, alto: 2 },   // Gallimimus
+      47: { largo: 6, alto: 2.4 },   // Gallimimus
       48: { largo: 6.5, alto: 2.2 },   // Dilophosaurus
       49: { largo: 22, alto: 4.5 },   // Apatosaurus
       50: { largo: 6.2, alto: 2.5 },   // Europasaurus
-      51: { largo: 37, alto: 17 },   // Patagotitan
+      51: { largo: 31, alto: 14 },   // Patagotitan
       52: { largo: 11, alto: 5 },   // Deinocheirus
       53: { largo: 1.4, alto: 0.5 },   // Dimorphodon
       54: { largo: 6.5, alto: 1.5 },   // Liopleurodon
@@ -199,7 +199,7 @@
       56: { largo: 9.5, alto: 2 },   // Kronosaurus
       57: { largo: 4.5, alto: 1.2 },   // Dunkleosteus
       58: { largo: 2.5, alto: 0.5 },   // Tiktaalik
-      59: { largo: 17, alto: 1.5 },   // Basilosaurus
+      59: { largo: 18, alto: 1.6 },   // Basilosaurus
       60: { largo: 15, alto: 3 },   // Livyatan
       61: { largo: 6, alto: 3 },   // Megatherium
       62: { largo: 3.3, alto: 1.5 },   // Glyptodon
@@ -217,11 +217,13 @@
 
     const HUMANO = { largo: 1.75, alto: 1.75, ancho: 1 };   // ancho: el de la silueta de frente
     let seleccion = { 1: 1, 2: 2 };
+    const pedido = +new URLSearchParams(location.search).get('a');   // ?a=9 abre el comparador con ese animal
+    if (ANIMALES.some(a => a.id === pedido)) { seleccion[1] = pedido; if (pedido === 2) seleccion[2] = 1; }
     let highlightIdx = { 1: -1, 2: -1 };
     const silCache = {};
     let buildNumber = null;
 
-    function getTamaño(id) { return TAMAÑOS[id] || { largo: 3, alto: 2 }; }
+    function getTamaño(id) { const a = ANIMALES.find(x => x.id === id); return TAMAÑOS[id] || (a && a.medidas) || { largo: 3, alto: 2 }; }
 
     async function getBuild() {
       if (buildNumber) return buildNumber;

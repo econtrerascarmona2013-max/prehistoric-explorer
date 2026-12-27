@@ -45,6 +45,11 @@
     .campo-label { font-size: 0.78rem; color: var(--texto-apagado); margin-bottom: 0.3rem; }
     .campo-valor { font-size: 0.92rem; }
     .clasificacion-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 1rem; }
+    .sabias { background: var(--surface2); border-left: 3px solid var(--acento); border-radius: 0 6px 6px 0; padding: 1rem 1.4rem; margin-bottom: 1.5rem; max-width: 760px; }
+    .sabias h3, .parecidos-titulo { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.6rem; }
+    .sabias ul { padding-left: 1.1rem; display: grid; gap: 0.45rem; }
+    .detalle-enlaces { display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 1.5rem 0; }
+    .parecidos-titulo { margin-top: 2.2rem; }
     .tag-clasificacion { background: var(--surface2); border: 1px solid var(--borde); padding: 0.2rem 0.7rem; border-radius: 3px; font-size: 0.8rem; color: var(--texto-apagado); }
   </style>
 </head>
@@ -113,6 +118,7 @@
     let filtroEstado  = 'todos';
     let filtroPeriodo = 'todos';
     let filtroDieta   = 'todos';
+    let animalAbierto = null;
 
     function renderPagina() {
       const lang = getLang();
@@ -165,6 +171,7 @@
       `).join('');
 
       filtrarAnimales();
+      if (animalAbierto) verAnimal(animalAbierto, true);
     }
 
     function setFiltroEstado(val)  { filtroEstado  = val; renderPagina(); }
@@ -198,8 +205,12 @@
       const sin  = document.getElementById('sinResultados');
       if (lista.length === 0) { grid.innerHTML = ''; sin.style.display = 'block'; return; }
       sin.style.display = 'none';
-      grid.innerHTML = lista.map(a => `
-        <div class="card-animal" onclick="verAnimal(${a.id})">
+      grid.innerHTML = lista.map(tarjeta).join('');
+    }
+
+    function tarjeta(a) {
+      return `
+        <div class="card-animal" role="button" tabindex="0" onclick="verAnimal(${a.id})">
           ${media(a.wiki || a.cientifico, iconoAnimal(a), a.nombre)}
           <div class="card-info">
             <div class="card-nombre">${a.nombre}</div>
@@ -209,11 +220,28 @@
             </span>
           </div>
         </div>
-      `).join('');
+      `;
     }
 
-    function verAnimal(id) {
+    // Animales del mismo período que comparten grupo o época, para seguir explorando
+    function parecidos(a) {
+      const clave = Object.keys(PERIODO_MAP).filter(k => PERIODO_MAP[k](a));
+      const generales = ['Dinosauria', 'Carnívoro', 'Herbívoro', 'Omnívoro', 'Mammalia'];
+      return ANIMALES.filter(b => b.id !== a.id).map(b => {
+        const grupo = b.clasificacion.filter(c => a.clasificacion.includes(c) && !generales.includes(c)).length;
+        const epoca = clave.some(k => PERIODO_MAP[k](b)) ? 1 : 0;
+        const mismo = b.periodo.split(' (')[0] === a.periodo.split(' (')[0] ? 1 : 0;
+        return [b, grupo * 2 + epoca + mismo];
+      }).filter(x => x[1] > 0).sort((x, y) => y[1] - x[1] || x[0].id - y[0].id).slice(0, 4).map(x => x[0]);
+    }
+
+    function verAnimal(id, sinHistorial) {
       const a = ANIMALES.find(x => x.id === id);
+      if (!a) return cerrarDetalle(true);
+      const lang = getLang();
+      animalAbierto = id;
+      if (!sinHistorial) history.pushState({ id }, '', '?id=' + id);
+      document.title = a.nombre + " | Edu's Prehistoric Explorer";
       document.getElementById('vistaLista').classList.add('oculta');
       document.getElementById('vistaDetalle').classList.add('visible');
       document.getElementById('btn-volver').textContent = t('explorer_volver');
@@ -237,26 +265,44 @@
           <div class="campo"><div class="campo-label">${t('campo_habitat')}</div><div class="campo-valor">${a.habitat}</div></div>
           <div class="campo"><div class="campo-label">${t('campo_periodo')}</div><div class="campo-valor">${a.periodo}</div></div>
           ${a.añoDescubrimiento ? `<div class="campo"><div class="campo-label">${t('campo_año')}</div><div class="campo-valor">${a.añoDescubrimiento}</div></div>` : ''}
+          ${a.significado ? `<div class="campo"><div class="campo-label">${lang === 'fr' ? 'Signification du nom' : 'Qué significa su nombre'}</div><div class="campo-valor">${a.significado}</div></div>` : ''}
           ${a.lugarFosil !== '-' ? `<div class="campo"><div class="campo-label">${t('campo_fosil')}</div><div class="campo-valor">${a.lugarFosil}</div></div>` : ''}
           <div class="campo"><div class="campo-label">${t('campo_cientifico')}</div><div class="campo-valor">${a.cientifico2}</div></div>
         </div>
+        ${a.datos ? `<div class="sabias"><h3>${lang === 'fr' ? 'Le saviez-vous ?' : '¿Sabías que…?'}</h3><ul>${a.datos.map(d => `<li>${d}</li>`).join('')}</ul></div>` : ''}
         <div>
           <div class="campo-label">${t('campo_clasificacion')}</div>
           <div class="clasificacion-tags">
             ${a.clasificacion.map(tag => `<span class="tag-clasificacion">${tag}</span>`).join('')}
           </div>
         </div>
+        <div class="detalle-enlaces">
+          <a class="btn btn-secundario" href="../comparator/index.html?a=${a.id}">${ico('ruler', 16)} ${lang === 'fr' ? 'Comparer la taille' : 'Comparar tamaño'}</a>
+          <a class="btn btn-secundario" href="https://en.wikipedia.org/wiki/${encodeURIComponent((a.wiki || a.cientifico).split(';')[0].replace(/ /g, '_'))}" target="_blank" rel="noopener">${ico('external-link', 16)} ${lang === 'fr' ? 'Plus sur Wikipédia (anglais)' : 'Más en Wikipedia (inglés)'}</a>
+        </div>
         ${widgetEstrellas('animal', a.id, `animal-${a.id}`)}
+        <h3 class="parecidos-titulo">${lang === 'fr' ? 'À voir aussi' : 'También te puede interesar'}</h3>
+        <div class="grid-animales">${parecidos(a).map(tarjeta).join('')}</div>
       `;
       cargarWidget('animal', a.id, `animal-${a.id}`);
     }
-    function cerrarDetalle() {
+    function cerrarDetalle(sinHistorial) {
+      animalAbierto = null;
+      if (!sinHistorial) history.pushState({}, '', location.pathname);
+      document.title = "Animal Explorer | Edu's Prehistoric Explorer";
       document.getElementById('vistaLista').classList.remove('oculta');
       document.getElementById('vistaDetalle').classList.remove('visible');
       window.scrollTo(0, 0);
     }
 
+    function abrirSegunURL() {
+      const id = +new URLSearchParams(location.search).get('id');
+      if (id && ANIMALES.some(a => a.id === id)) verAnimal(id, true); else cerrarDetalle(true);
+    }
+    window.addEventListener('popstate', abrirSegunURL);
+
     renderPagina();
+    abrirSegunURL();
   </script>
 </body>
 </html>

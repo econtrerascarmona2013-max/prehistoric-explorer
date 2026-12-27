@@ -50,7 +50,10 @@ window.iconoAnimal = function (a) {
   if (/aves|pterosauria/.test(c)) return 'bird';
   if (/chondrichthyes|mosasaur|plesiosaur|ichthyosaur|océano|oceano/.test(c)) return 'fish';
   if (/crocodylia|archelon/.test(c)) return 'turtle';
-  if (/mammalia|proboscidea|carnivora/.test(c)) return 'paw-print';
+  if (/testudines/.test(c)) return 'turtle';
+  if (/arthropoda|insecta/.test(c)) return 'bug';
+  if (/serpentes/.test(c)) return 'worm';
+  if (/mammalia|proboscidea|carnivora|synapsida/.test(c)) return 'paw-print';
   return 'bone';
 };
 
@@ -72,6 +75,11 @@ window.coincideAnimal = function (a, consulta) {
   var p = normalizar(a.cientifico).split(/\s+/), q = normalizar(consulta).replace(/[^a-z0-9]+/g, '');
   return p.length > 1 && q.length > 1 && (p[0][0] + p[1]).indexOf(q) === 0;
 };
+
+/* Tarjetas que se abren al pulsarlas: también funcionan con el teclado (Tab y Enter o Espacio). */
+document.addEventListener('keydown', function (e) {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[role="button"][tabindex]')) { e.preventDefault(); e.target.click(); }
+});
 
 window.icoDe = function (emoji, def) { return E2I[String(emoji || '').replace(/\uFE0F/g, '')] || def; };
 

@@ -9,6 +9,10 @@ Imagenes: cada animal, yacimiento, noticia e ilustracion tiene un campo "wiki" c
 de Wikipedia (en ingles). Si una imagen no sale o no es la que quieres, cambia ese titulo en data.js.
 En galeria, el campo "wiki" esta dentro de cada ilustracion en gallery/index.html.
 
+Animales (data.js): ademas de los campos de siempre, cada animal puede llevar "significado" (que quiere decir su nombre),
+"datos" (lista de curiosidades) y "medidas: { largo, alto }" en metros, que usa el comparador. Son opcionales.
+Cada ficha tiene su direccion: explorer/index.html?id=9 abre el Spinosaurus.
+
 Timeline: timeline/mapas/ contiene un mapa de la Tierra por periodo (datos PALEOMAP de C. R. Scotese, licencia CC BY 4.0,
 procesados por J. S. Arias). Antes del Cambrico son ilustraciones artisticas. El hielo es aproximado.
 Las texturas necesitan un servidor (GitHub Pages o el comando de abajo); abriendo el archivo con doble clic no cargan.

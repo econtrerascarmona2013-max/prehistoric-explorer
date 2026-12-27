@@ -26,7 +26,7 @@
     .libro-autor { font-size: 0.78rem; color: var(--texto-apagado); font-style: italic; margin-bottom: 0.5rem; }
     .libro-categoria { margin-top: auto; font-size: 0.78rem; color: var(--acento2); padding-top: 0.6rem; border-top: 1px solid var(--borde); }
     .grid-recursos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
-    .card-recurso { background: var(--surface); border: 1px solid var(--borde); border-radius: 6px; padding: 1.5rem; transition: border-color 0.2s; }
+    .card-recurso { display: block; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--borde); border-radius: 6px; padding: 1.5rem; transition: border-color 0.2s; }
     .card-recurso:hover { border-color: var(--acento2); }
     .recurso-icono { font-size: 2rem; margin-bottom: 0.8rem; }
     .recurso-titulo { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
@@ -118,7 +118,10 @@
       { icono: "🔬", titulo: "Palaeontologia Electronica", url: "palaeo-electronica.org", desc: "Revista científica de paleontología de acceso completamente libre.", tipo: "Revista" },
       { icono: "📖", titulo: "Biodiversity Heritage Library", url: "biodiversitylibrary.org", desc: "Millones de páginas de publicaciones científicas históricas.", tipo: "Archivo" },
       { icono: "🦕", titulo: "Dinosaur Database", url: "dinosaurpictures.org", desc: "Base de datos visual de dinosaurios con reconstrucciones científicas.", tipo: "Base de datos" },
-      { icono: "🖥️", titulo: "iNaturalist", url: "inaturalist.org", desc: "Plataforma de ciencia ciudadana para identificar fauna y flora actual.", tipo: "Web" }
+      { icono: "🖥️", titulo: "iNaturalist", url: "inaturalist.org", desc: "Plataforma de ciencia ciudadana para identificar fauna y flora actual.", tipo: "Web" },
+      { icono: "🔬", titulo: "Paleobiology Database", url: "paleobiodb.org", desc: "La base de datos que usan los paleontólogos: dónde y cuándo se ha encontrado cada fósil.", tipo: "Base de datos" },
+      { icono: "🌍", titulo: "Ancient Earth Globe", url: "dinosaurpictures.org/ancient-earth", desc: "Globo interactivo para ver dónde estaba tu ciudad hace millones de años.", tipo: "Web" },
+      { icono: "🦴", titulo: "PhyloPic", url: "www.phylopic.org", desc: "Siluetas libres de animales y plantas. Son las que usa el comparador de esta web.", tipo: "Archivo" }
     ];
 
     let tabActual = "recomendados";
@@ -140,19 +143,19 @@
       document.getElementById("gridRecomendados").innerHTML = LIBROS_DATA.filter(l => l.tipo === "recomendado").map(l => cardLibro(l)).join("");
       document.getElementById("gridDigitales").innerHTML    = LIBROS_DATA.filter(l => l.tipo === "digital").map(l => cardLibro(l)).join("");
       document.getElementById("gridRecursos").innerHTML     = RECURSOS.map(r => `
-        <div class="card-recurso">
+        <a class="card-recurso" href="https://${r.url}" target="_blank" rel="noopener">
           <div class="recurso-icono">${emo(r.icono, 28)}</div>
           <div class="recurso-titulo">${r.titulo}</div>
-          <div class="recurso-url">${r.url}</div>
+          <div class="recurso-url">${r.url} ${ico("external-link", 13)}</div>
           <p class="recurso-desc">${r.desc}</p>
           <span class="recurso-tipo">${r.tipo}</span>
-        </div>
+        </a>
       `).join("");
     }
 
     function cardLibro(l) {
       return `
-        <div class="card-libro" onclick="abrirLibro(${l.id})">
+        <div class="card-libro" role="button" tabindex="0" onclick="abrirLibro(${l.id})">
           <div class="libro-portada">
             ${l.portada ? `<img src="${l.portada}" alt="${l.titulo}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">` : ""}
             <div class="portada-fallback" ${l.portada ? 'style="display:none"' : ""}>

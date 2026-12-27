@@ -1,5 +1,12 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Edu's Prehistoric Explorer</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Edu's Prehistoric Explorer</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><style>
+.animal-dia{display:grid;grid-template-columns:minmax(180px,280px) 1fr;gap:1.6rem;align-items:center;margin:0 0 2.4rem;padding:1.2rem;background:var(--surface);border:1px solid var(--borde);border-radius:6px;color:inherit;text-decoration:none}
+.animal-dia:hover{border-color:var(--acento)}
+.animal-dia .media{aspect-ratio:4/3;border-radius:4px}
+.animal-dia h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.4rem}
+.animal-dia p{color:var(--texto-apagado);margin-bottom:.9rem;max-width:60ch}
+@media(max-width:600px){.animal-dia{grid-template-columns:1fr}}
+</style></head>
 <body data-page="home">
 <nav id="nav"></nav>
 <main class="contenedor">
@@ -12,6 +19,7 @@
     </div>
     <figure class="hero-foto"><div id="heroImg"></div><figcaption>Tyrannosaurus rex</figcaption></figure>
   </section>
+  <section id="animalDia"></section>
   <div class="grid" id="seccionesGrid"></div>
 </main>
 <footer id="footer"></footer>
@@ -28,7 +36,11 @@ function renderPagina() {
   document.getElementById('seccionesGrid').innerHTML = SECCIONES.map(function (s) {
     return '<a class="seccion-card" href="' + s[0] + '/index.html"><span class="seccion-icono">' + ico(s[1], 26) + '</span><div><div class="seccion-card-titulo">' + t('home_card_' + s[0] + '_titulo') + '</div><div class="seccion-card-desc">' + t('home_card_' + s[0] + '_desc') + '</div></div></a>';
   }).join('');
-  WikiImg.fill(document.getElementById('heroImg'));
+  // Animal del día: cambia cada día y es el mismo para todos
+  var a = ANIMALES[Math.floor(Date.now() / 864e5) * 37 % ANIMALES.length], fr = getLang() === 'fr';
+  document.getElementById('animalDia').innerHTML = '<a class="animal-dia" href="explorer/index.html?id=' + a.id + '">' + media(a.wiki || a.cientifico, iconoAnimal(a), a.nombre) +
+    '<div><p class="seccion-label">' + (fr ? 'Animal du jour' : 'Animal del día') + '</p><h2>' + a.nombre + '</h2><p>' + a.datos[Math.floor(Date.now() / 864e5) % 3] + '</p><span class="btn btn-secundario">' + (fr ? 'Voir la fiche' : 'Ver su ficha') + ' ' + ico('chevron-right', 16) + '</span></div></a>';
+  WikiImg.fill(document.getElementById('heroImg')); WikiImg.fill(document.getElementById('animalDia'));
 }
 renderPagina();
 </script>

@@ -14,6 +14,19 @@
 .timeline-paso{font-size:.85rem;color:var(--acento);margin-bottom:.2rem}
 .timeline-titulo{font-family:'Playfair Display',serif;font-weight:700;margin-bottom:.3rem}
 .timeline-desc{font-size:.92rem;color:var(--texto-apagado)}
+#mas .seccion-titulo-2{margin-top:3rem}
+.intro-mas{color:var(--texto-apagado);margin-bottom:1rem}
+.lista-mas{display:grid;gap:.2rem;max-width:760px}
+.fila-mas{display:flex;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--borde)}
+.fila-ico{color:var(--acento);flex-shrink:0;margin-top:.15rem}.fila-ico.mito{color:var(--acento3)}
+.fila-mas h3{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:.2rem}
+.fila-mas p,.historia span,.glosario dd{color:var(--texto-apagado);margin:0}
+.historia{list-style:none;padding:0;max-width:760px}
+.historia li{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--borde)}
+.historia strong{color:var(--acento)}
+.glosario{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem 2rem}
+.glosario dt{font-weight:600}
+@media(max-width:600px){.historia li{grid-template-columns:1fr;gap:.1rem}}
 </style></head>
 <body data-page="fossil">
 <nav id="nav"></nav>
@@ -25,25 +38,127 @@
   <div class="dato-destacado"><div class="dato-label" id="dato-label"></div><p id="dato-cientifico"></p></div>
   <h2 class="seccion-titulo-2" id="como-titulo"></h2>
   <div class="timeline" id="timeline"></div>
+  <div id="mas"></div>
 </main>
 <footer id="footer"></footer>
 <script src="../data.js"></script><script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
 <script>
 var CARDS = [['f1', 'mountain', 'Fossil'], ['f2', 'pickaxe', 'Fossil collecting;Paleontology'], ['f3', 'dna', 'Ancient DNA'], ['f4', 'printer', 'X-ray microtomography;3D printing']];
+// Secciones ampliadas: maneras de fosilizar, datación, historia, mitos y glosario
+var MAS = {
+ "es": {
+  "tiposT": "Maneras de fosilizar", "tipos": [
+   ["mountain", "Petrified wood", "Petrificación", "El agua subterránea deja minerales en los huecos del hueso o la madera, y el resto se endurece como piedra. Es lo habitual en los dinosaurios.", "Troncos del Bosque Petrificado de Arizona"],
+   ["footprints", "Fossil track", "Huellas y rastros", "No es el animal, sino lo que hizo: pisadas, madrigueras, nidos o excrementos (coprolitos). Cuentan cómo se movía y qué comía.", "Las 12.092 huellas de Cal Orcko, en Bolivia"],
+   ["droplets", "Amber", "Ámbar", "La resina de un árbol atrapa un insecto, una pluma o un lagarto y se endurece. Conserva el aspecto, pero no el ADN de los dinosaurios.", "Ámbar de Birmania, de hace unos 99 millones de años"],
+   ["shell", "Ammonoidea", "Moldes", "La concha se disuelve y queda su hueco en la roca. Si el hueco se rellena, se forma una copia natural.", "Muchos amonites y trilobites"],
+   ["snowflake", "Yuka (mammoth)", "Congelación", "El hielo permanente detiene la descomposición: se conservan piel, pelo y músculos. Solo funciona con restos geológicamente recientes.", "Los mamuts de Siberia"],
+   ["leaf", "Messel pit", "Compresión", "Barro muy fino sin oxígeno aplasta el cuerpo y deja una lámina oscura con plumas, piel u hojas.", "Messel (Alemania) y Liaoning (China)"]
+  ],
+  "ejemplo": "Ejemplo", "datarT": "¿Cómo se sabe la edad de un fósil?", "datarI": "Casi nunca se mide el propio fósil, sino las rocas que lo rodean.", "datar": [
+   ["layers", "Las capas", "En rocas sin deformar, las capas de abajo son más antiguas que las de arriba. Da el orden, pero no los años."],
+   ["shell", "Los fósiles guía", "Hay especies que vivieron poco tiempo en muchos sitios, como ciertos amonites. Si aparecen, la roca es de esa época."],
+   ["flame", "La ceniza volcánica", "Sus cristales tienen uranio, que se convierte en plomo a un ritmo conocido. Si el fósil está entre dos capas de ceniza, su edad está entre las dos."],
+   ["compass", "El campo magnético", "El norte y el sur magnéticos se han intercambiado muchas veces, y las rocas lo guardan. La secuencia se compara con un calendario mundial."],
+   ["timer", "El carbono 14", "Solo sirve hasta hace unos 50.000 años. Vale para un mamut, nunca para un dinosaurio."]
+  ],
+  "histT": "Breve historia de la paleontología", "hist": [
+   ["1796", "Cuvier demuestra que los mamuts eran una especie desaparecida: la extinción existe."],
+   ["1811-1823", "Mary Anning y su familia hallan en Lyme Regis ictiosaurios y el primer plesiosaurio casi completo."],
+   ["1824-1842", "William Buckland nombra a Megalosaurus, el primer dinosaurio. En 1842 Richard Owen inventa la palabra «Dinosauria»."],
+   ["1861", "Aparece Archaeopteryx, con rasgos de dinosaurio y de ave."],
+   ["1877-1892", "La «Guerra de los Huesos» entre Marsh y Cope: más de cien especies nuevas, y también muchos errores."],
+   ["1909", "Charles Walcott descubre Burgess Shale y sus animales del Cámbrico."],
+   ["1969", "John Ostrom describe a Deinonychus: los dinosaurios podían ser rápidos y activos."],
+   ["1980", "Luis y Walter Álvarez proponen que un asteroide causó la extinción del Cretácico. El cráter se identificó en 1991."],
+   ["1996", "Sinosauropteryx: el primer dinosaurio no aviano con plumas."],
+   ["2010", "Se deduce por primera vez el color de plumas de dinosaurio gracias a sus pigmentos."],
+   ["2022", "Se lee ADN de hace 2 millones de años en Groenlandia."]
+  ],
+  "mitosT": "Mitos frecuentes", "mitos": [
+   ["Los humanos convivieron con los dinosaurios", "No. Los separan unos 66 millones de años… salvo que cuentes a las aves, que son dinosaurios."],
+   ["Los pterosaurios y los plesiosaurios eran dinosaurios", "No. Eran otros grupos de reptiles, de su misma época."],
+   ["Se puede clonar un dinosaurio con sangre de un mosquito en ámbar", "No. El ADN se rompe con el tiempo y el más antiguo leído tiene unos 2 millones de años."],
+   ["El petróleo viene de los dinosaurios", "No. Procede sobre todo de plancton y algas acumulados en el fondo del mar."],
+   ["Todos los dinosaurios eran gigantes", "No. Muchos eran del tamaño de un perro o de una gallina."]
+  ],
+  "gloT": "Palabras útiles", "glo": [
+   ["Ma", "Millones de años. «66 Ma» significa hace 66 millones de años."],
+   ["Holotipo", "El ejemplar que sirve de referencia para dar nombre a una especie."],
+   ["Formación", "Conjunto de rocas con un origen común, como Hell Creek o Morrison."],
+   ["Osteodermo", "Placa de hueso que crece dentro de la piel, como en los anquilosaurios."],
+   ["Terópodo", "Dinosaurio de dos patas, casi siempre carnívoro. Incluye al T. rex y a las aves."],
+   ["Saurópodo", "Dinosaurio herbívoro de cuello y cola largos, como Diplodocus."],
+   ["Sinápsido", "Grupo de los mamíferos y sus parientes antiguos, como Dimetrodon."],
+   ["Evolución convergente", "Animales sin parentesco cercano que acaban pareciéndose, como el ictiosaurio y el delfín."],
+   ["Lagerstätte", "Yacimiento con una conservación excepcional, incluso de partes blandas."],
+   ["Tafonomía", "Estudio de lo que le pasa a un ser vivo desde que muere hasta que es fósil."]
+  ]
+ },
+ "fr": {
+  "tiposT": "Façons de se fossiliser", "tipos": [
+   ["mountain", "Petrified wood", "Pétrification", "L'eau souterraine dépose des minéraux dans les creux de l'os ou du bois, qui durcit comme de la pierre. C'est le cas habituel des dinosaures.", "Troncs de la Forêt pétrifiée d'Arizona"],
+   ["footprints", "Fossil track", "Empreintes et traces", "Ce n'est pas l'animal, mais ce qu'il a fait : pas, terriers, nids ou excréments (coprolithes).", "Les 12 092 empreintes de Cal Orcko, en Bolivie"],
+   ["droplets", "Amber", "Ambre", "La résine d'un arbre piège un insecte, une plume ou un lézard, puis durcit. Elle garde l'aspect, mais pas l'ADN des dinosaures.", "L'ambre de Birmanie, vieux d'environ 99 millions d'années"],
+   ["shell", "Ammonoidea", "Moulages", "La coquille se dissout et laisse un creux dans la roche. S'il se remplit, une copie naturelle se forme.", "Beaucoup d'ammonites et de trilobites"],
+   ["snowflake", "Yuka (mammoth)", "Congélation", "Le sol gelé arrête la décomposition : peau, poils et muscles se conservent. Cela ne vaut que pour des restes récents.", "Les mammouths de Sibérie"],
+   ["leaf", "Messel pit", "Compression", "Une boue très fine sans oxygène aplatit le corps et laisse un film sombre avec plumes, peau ou feuilles.", "Messel (Allemagne) et Liaoning (Chine)"]
+  ],
+  "ejemplo": "Exemple", "datarT": "Comment connaît-on l'âge d'un fossile ?", "datarI": "On ne mesure presque jamais le fossile lui-même, mais les roches qui l'entourent.", "datar": [
+   ["layers", "Les couches", "Dans des roches non déformées, les couches du bas sont plus anciennes que celles du haut. On obtient l'ordre, pas les années."],
+   ["shell", "Les fossiles stratigraphiques", "Certaines espèces, comme des ammonites, ont vécu peu de temps dans beaucoup d'endroits. Elles datent la roche."],
+   ["flame", "Les cendres volcaniques", "Leurs cristaux contiennent de l'uranium, qui devient du plomb à un rythme connu. Un fossile entre deux couches de cendres a un âge compris entre les deux."],
+   ["compass", "Le champ magnétique", "Le nord et le sud magnétiques se sont inversés de nombreuses fois, et les roches en gardent la trace."],
+   ["timer", "Le carbone 14", "Il ne marche que jusqu'à environ 50 000 ans : pour un mammouth, jamais pour un dinosaure."]
+  ],
+  "histT": "Petite histoire de la paléontologie", "hist": [
+   ["1796", "Cuvier démontre que les mammouths sont une espèce disparue : l'extinction existe."],
+   ["1811-1823", "Mary Anning et sa famille trouvent à Lyme Regis des ichtyosaures et le premier plésiosaure presque complet."],
+   ["1824-1842", "William Buckland nomme Megalosaurus, le premier dinosaure. En 1842, Richard Owen invente le mot « Dinosauria »."],
+   ["1861", "Découverte d'Archaeopteryx, à la fois dinosaure et oiseau."],
+   ["1877-1892", "La « guerre des os » entre Marsh et Cope : plus de cent espèces nouvelles, et beaucoup d'erreurs."],
+   ["1909", "Charles Walcott découvre les schistes de Burgess et leurs animaux du Cambrien."],
+   ["1969", "John Ostrom décrit Deinonychus : les dinosaures pouvaient être rapides et actifs."],
+   ["1980", "Luis et Walter Alvarez proposent qu'un astéroïde a causé l'extinction du Crétacé. Le cratère est identifié en 1991."],
+   ["1996", "Sinosauropteryx : le premier dinosaure non avien à plumes."],
+   ["2010", "On déduit pour la première fois la couleur de plumes de dinosaures grâce à leurs pigments."],
+   ["2022", "On lit de l'ADN vieux de 2 millions d'années au Groenland."]
+  ],
+  "mitosT": "Idées fausses", "mitos": [
+   ["Les humains ont vécu avec les dinosaures", "Non. Environ 66 millions d'années les séparent… sauf si l'on compte les oiseaux, qui sont des dinosaures."],
+   ["Les ptérosaures et les plésiosaures étaient des dinosaures", "Non. C'étaient d'autres groupes de reptiles de la même époque."],
+   ["On peut cloner un dinosaure avec le sang d'un moustique dans l'ambre", "Non. L'ADN se casse avec le temps ; le plus ancien lu a environ 2 millions d'années."],
+   ["Le pétrole vient des dinosaures", "Non. Il vient surtout de plancton et d'algues accumulés au fond des mers."],
+   ["Tous les dinosaures étaient géants", "Non. Beaucoup avaient la taille d'un chien ou d'une poule."]
+  ],
+  "gloT": "Mots utiles", "glo": [
+   ["Ma", "Millions d'années. « 66 Ma » veut dire il y a 66 millions d'années."],
+   ["Holotype", "Le spécimen de référence qui sert à nommer une espèce."],
+   ["Formation", "Ensemble de roches de même origine, comme Hell Creek ou Morrison."],
+   ["Ostéoderme", "Plaque d'os qui pousse dans la peau, comme chez les ankylosaures."],
+   ["Théropode", "Dinosaure à deux pattes, presque toujours carnivore. Il inclut T. rex et les oiseaux."],
+   ["Sauropode", "Dinosaure herbivore à long cou et longue queue, comme Diplodocus."],
+   ["Synapside", "Groupe des mammifères et de leurs anciens parents, comme Dimetrodon."],
+   ["Évolution convergente", "Des animaux sans parenté proche qui finissent par se ressembler, comme l'ichtyosaure et le dauphin."],
+   ["Lagerstätte", "Gisement à la conservation exceptionnelle, même des parties molles."],
+   ["Taphonomie", "Étude de ce qui arrive à un être vivant entre sa mort et sa fossilisation."]
+  ]
+ }
+};
 var PASOS_ICONO = ['skull', 'waves', 'hourglass', 'mountain-snow', 'microscope'];
 var CONTENIDO = {
   es: {
-    f1_titulo: "¿Qué es un fósil?", f1_texto: "Los fósiles son restos o huellas de organismos antiguos preservados en roca sedimentaria. Pueden ser huesos, dientes, huellas, impresiones de piel o incluso ADN parcialmente conservado.", f1_detalle: "<strong>Tipos:</strong> Fósiles corporales · Huellas · Ámbar · Momificación natural · Moldes e impresiones",
+    f1_titulo: "¿Qué es un fósil?", f1_texto: "Los fósiles son restos o huellas de organismos antiguos preservados en roca sedimentaria. Pueden ser huesos, dientes, huellas o impresiones de piel. En los más recientes puede quedar incluso ADN.", f1_detalle: "<strong>Tipos:</strong> Fósiles corporales · Huellas · Ámbar · Momificación natural · Moldes e impresiones",
     f2_titulo: "Cómo se descubren", f2_texto: "Los paleontólogos trabajan en excavaciones usando pinceles finos, cinceles y escáneres. Primero cartografían el yacimiento y luego extraen los fósiles con extremo cuidado.", f2_detalle: "<strong>Técnicas:</strong> Excavación manual · Georradar · Fotogrametría 3D · Tomografía computarizada",
-    f3_titulo: "ADN antiguo", f3_texto: "En condiciones frías y secas, el ADN puede conservarse miles o incluso millones de años. Se ha secuenciado ADN de mamuts, neandertales y aves extintas del Pleistoceno.", f3_detalle: "<strong>Récord actual:</strong> ADN de 2 millones de años (mamíferos del Ártico, 2022)",
+    f3_titulo: "ADN antiguo", f3_texto: "En condiciones frías y secas, el ADN puede conservarse miles de años y, en casos excepcionales, uno o dos millones. Se ha secuenciado ADN de mamuts, neandertales y aves extintas del Pleistoceno.", f3_detalle: "<strong>Récord actual:</strong> ADN de 2 millones de años (mamíferos del Ártico, 2022)",
     f4_titulo: "Tecnología científica", f4_texto: "Los escáneres CT permiten ver el interior de un fósil sin dañarlo. Las impresoras 3D crean réplicas exactas. Las simulaciones por ordenador reconstruyen movimientos y comportamientos.", f4_detalle: "<strong>Herramientas:</strong> CT scan · Impresión 3D · Microscopía electrónica · Simulación biomecánica",
-    datoLabel: "Dato científico", dato: "Solo se fosilizan menos del 0,01% de todos los organismos que han existido. Lo que conocemos del pasado es una fracción ínfima de la vida real que hubo.", como: "¿Cómo se forma un fósil?",
+    datoLabel: "Dato científico", dato: "Casi ningún ser vivo llega a fosilizar. Lo que conocemos del pasado es una fracción ínfima de la vida que hubo, y favorece a los animales con huesos o conchas que vivían cerca del agua.", como: "¿Cómo se forma un fósil?",
     pasos: [
       ["Paso 1", "El organismo muere", "El animal o planta muere y cae en un entorno donde puede ser enterrado rápidamente, como el fondo de un lago o una duna de arena."],
       ["Paso 2", "Enterramiento rápido", "Los restos quedan cubiertos por sedimento antes de descomponerse completamente. Las partes blandas desaparecen; los huesos y dientes resisten más."],
       ["Paso 3", "Mineralización", "Durante millones de años, el agua subterránea reemplaza los minerales de los huesos por minerales de la roca circundante. El hueso se convierte en piedra."],
       ["Paso 4", "Exposición geológica", "La erosión del viento y el agua acaban exponiendo el fósil en la superficie, donde un paleontólogo puede encontrarlo."],
-      ["Paso 5", "Excavación y estudio", "El fósil se extrae, consolida con resinas especiales, se lleva al laboratorio y se analiza con escáneres y técnicas de datación radiométrica."]
+      ["Paso 5", "Excavación y estudio", "El fósil se extrae, consolida con resinas especiales, se lleva al laboratorio y se analiza con escáneres. Su edad se calcula a partir de las rocas que lo rodeaban."]
     ]
   },
   fr: {
@@ -51,7 +166,7 @@ var CONTENIDO = {
     f2_titulo: "Comment les découvre-t-on ?", f2_texto: "Les paléontologues travaillent sur des fouilles avec des pinceaux fins et des scanners. Ils cartographient d'abord le site puis extraient les fossiles avec soin.", f2_detalle: "<strong>Techniques :</strong> Fouille manuelle · Géoradar · Photogrammétrie 3D · Tomodensitométrie",
     f3_titulo: "ADN ancien", f3_texto: "Dans des conditions froides et sèches, l'ADN peut se conserver des milliers voire des millions d'années. On a séquencé l'ADN de mammouths et de Néandertaliens.", f3_detalle: "<strong>Record actuel :</strong> ADN de 2 millions d'années (mammifères de l'Arctique, 2022)",
     f4_titulo: "Technologie scientifique", f4_texto: "Les scanners CT permettent de voir l'intérieur d'un fossile sans l'endommager. Les imprimantes 3D créent des répliques exactes pour les musées.", f4_detalle: "<strong>Outils :</strong> Scanner CT · Impression 3D · Microscopie électronique · Simulation biomécanique",
-    datoLabel: "Fait scientifique", dato: "Moins de 0,01% de tous les organismes qui ont existé se sont fossilisés. Ce que nous connaissons du passé est une infime fraction de la vie réelle.", como: "Comment se forme un fossile ?",
+    datoLabel: "Fait scientifique", dato: "Presque aucun être vivant ne se fossilise. Ce que nous connaissons du passé est une infime fraction de la vie, et favorise les animaux à os ou à coquille qui vivaient près de l'eau.", como: "Comment se forme un fossile ?",
     pasos: [
       ["Étape 1", "L'organisme meurt", "L'animal ou la plante meurt dans un environnement propice à un enterrement rapide, comme le fond d'un lac ou une dune de sable."],
       ["Étape 2", "Enfouissement rapide", "Les restes sont couverts de sédiments avant de se décomposer complètement. Les parties molles disparaissent ; les os et dents résistent mieux."],
@@ -76,7 +191,20 @@ function renderPagina() {
   g('timeline').innerHTML = c.pasos.map(function (p, i) {
     return '<div class="timeline-item"><div class="timeline-punto">' + ico(PASOS_ICONO[i], 18) + '</div><div class="timeline-contenido"><div class="timeline-paso">' + p[0] + '</div><div class="timeline-titulo">' + p[1] + '</div><div class="timeline-desc">' + p[2] + '</div></div></div>';
   }).join('');
-  WikiImg.fill(g('cards'));
+  var m = MAS[getLang()] || MAS.es, h2 = function (x) { return '<h2 class="seccion-titulo-2">' + x + '</h2>'; };
+  g('mas').innerHTML =
+    h2(m.tiposT) + '<div class="grid">' + m.tipos.map(function (x) {
+      return '<div class="card">' + media(x[1], x[0], x[2]) + '<div class="card-cuerpo"><h3 class="card-titulo">' + x[2] + '</h3><p class="card-texto">' + x[3] + '</p><div class="fossil-detalle"><strong>' + m.ejemplo + ':</strong> ' + x[4] + '</div></div></div>';
+    }).join('') + '</div>' +
+    h2(m.datarT) + '<p class="intro-mas">' + m.datarI + '</p><div class="lista-mas">' + m.datar.map(function (x) {
+      return '<div class="fila-mas"><span class="fila-ico">' + ico(x[0], 20) + '</span><div><h3>' + x[1] + '</h3><p>' + x[2] + '</p></div></div>';
+    }).join('') + '</div>' +
+    h2(m.histT) + '<ol class="historia">' + m.hist.map(function (x) { return '<li><strong>' + x[0] + '</strong><span>' + x[1] + '</span></li>'; }).join('') + '</ol>' +
+    h2(m.mitosT) + '<div class="lista-mas">' + m.mitos.map(function (x) {
+      return '<div class="fila-mas"><span class="fila-ico mito">' + ico('x', 20) + '</span><div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div></div>';
+    }).join('') + '</div>' +
+    h2(m.gloT) + '<dl class="glosario">' + m.glo.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
+  WikiImg.fill(g('cards')); WikiImg.fill(g('mas'));
 }
 renderPagina();
 </script>

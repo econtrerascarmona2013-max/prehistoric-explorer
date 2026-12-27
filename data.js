@@ -21,7 +21,7 @@ const ANIMALES = [
     wiki: "Tyrannosaurus rex",
     emoji: "🦖",
     estado: "extinto",
-    periodo: "Cretácico tardío (68–66 Ma)",
+    periodo: "Cretácico tardío (69–66 Ma)",
     dieta: "Carnívoro",
     tamaño: "12–13 m",
     peso: "8.000–14.000 kg",
@@ -30,7 +30,13 @@ const ANIMALES = [
     añoDescubrimiento: 1902,
     cientifico2: "Barnum Brown",
     descripcion: "El depredador terrestre más icónico. Tenía la mordida más potente de cualquier animal terrestre conocido: hasta 57.000 N.",
-    clasificacion: ["Theropoda", "Dinosauria", "Carnívoro"]
+    clasificacion: ["Theropoda", "Dinosauria", "Carnívoro"],
+    significado: "Lagarto tirano rey",
+    datos: [
+      "Vivió en Laramidia, una isla-continente que hoy es el oeste de Norteamérica.",
+      "Cada mano tenía solo dos dedos, pero los brazos eran muy fuertes para su tamaño.",
+      "El ejemplar más completo mide unos 12,3 m. Los más grandes pudieron llegar a 13 m y casi 9 toneladas."
+    ]
   },
   {
     id: 2,
@@ -39,7 +45,7 @@ const ANIMALES = [
     wiki: "Mammuthus primigenius",
     emoji: "🦣",
     estado: "extinto",
-    periodo: "Pleistoceno (400.000–4.000 a.C.)",
+    periodo: "Pleistoceno–Holoceno (hace 400.000–4.000 años)",
     dieta: "Herbívoro",
     tamaño: "3,4 m de altura",
     peso: "6.000 kg",
@@ -48,7 +54,13 @@ const ANIMALES = [
     añoDescubrimiento: 1799,
     cientifico2: "Johann Blumenbach",
     descripcion: "Pariente del elefante asiático. Coexistió con humanos que lo cazaron y pintaron en cuevas. El último vivió en la isla de Wrangel.",
-    clasificacion: ["Proboscidea", "Mammalia", "Herbívoro"]
+    clasificacion: ["Proboscidea", "Mammalia", "Herbívoro"],
+    significado: "Mamut primigenio (nacido primero)",
+    datos: [
+      "En 1796 Georges Cuvier demostró que era un elefante extinto, una idea revolucionaria: las especies podían desaparecer.",
+      "Se han encontrado cuerpos congelados con pelo, piel y restos de comida en el estómago.",
+      "El ADN muestra que se cruzó con el mamut colombino de Norteamérica."
+    ]
   },
   {
     id: 3,
@@ -65,8 +77,14 @@ const ANIMALES = [
     lugarFosil: "Múltiples localidades mundiales",
     añoDescubrimiento: 1835,
     cientifico2: "Louis Agassiz",
-    descripcion: "El tiburón más grande que jamás existió. Sus dientes de 18 cm son el fósil más frecuente del Mioceno.",
-    clasificacion: ["Chondrichthyes", "Lamniformes", "Superdepredador"]
+    descripcion: "El tiburón más grande conocido. Sus dientes, de hasta 18 cm, se encuentran en todos los continentes salvo la Antártida.",
+    clasificacion: ["Chondrichthyes", "Lamniformes", "Superdepredador"],
+    significado: "Diente grande",
+    datos: [
+      "Su esqueleto era de cartílago, así que casi solo se conservan dientes y vértebras. Por eso su tamaño y su forma se siguen discutiendo.",
+      "Se calcula que mordía con una fuerza de entre 108.500 y 182.200 newtons.",
+      "No era un antepasado del tiburón blanco: pertenecía a otra familia, Otodontidae."
+    ]
   },
   {
     id: 4,
@@ -84,7 +102,13 @@ const ANIMALES = [
     añoDescubrimiento: 1889,
     cientifico2: "Othniel Charles Marsh",
     descripcion: "Ceratopsio con tres cuernos y gran gola ósea. Coexistió con T. rex y es uno de los dinosaurios más reconocibles.",
-    clasificacion: ["Ceratopsia", "Dinosauria", "Herbívoro"]
+    clasificacion: ["Ceratopsia", "Dinosauria", "Herbívoro"],
+    significado: "Cara con tres cuernos",
+    datos: [
+      "Hoy se piensa que la gola y los cuernos servían sobre todo para reconocerse, atraer pareja e imponerse a los rivales.",
+      "Fue uno de los últimos dinosaurios no avianos: vivió hasta la extinción de hace 66 millones de años.",
+      "Algunos cráneos tienen heridas que encajan con los cuernos de otro Triceratops."
+    ]
   },
   {
     id: 5,
@@ -96,13 +120,19 @@ const ANIMALES = [
     periodo: "Cretácico tardío (68-66 Ma)",
     dieta: "Carnívoro/Piscívoro",
     tamaño: "Envergadura alar de 10–12 m",
-    peso: "75–544 kg",
+    peso: "~200–250 kg (estimado)",
     habitat: "Zonas interiores, humedales y llanuras semiáridas de América del Norte",
     lugarFosil: "Texas, EE.UU.",
     añoDescubrimiento: 1971,
     cientifico2: "Douglas A. Lawson",
     descripcion: "El animal volador más grande conocido, un pterosaurio azdárquido con cuello largo y pico sin dientes, que probablemente se alimentaba en tierra firme similar a las cigüeñas modernas.",
-    clasificacion: ["Pterosauria", "Azhdarchidae", "Carnívoro"]
+    clasificacion: ["Pterosauria", "Azhdarchidae", "Carnívoro"],
+    significado: "Por Quetzalcóatl, el dios serpiente emplumada de los aztecas",
+    datos: [
+      "De la especie gigante, Q. northropi, solo se conocen unos pocos huesos de un ala; de ahí que su tamaño sea una estimación.",
+      "En 2021 se nombró una segunda especie más pequeña, Q. lawsoni.",
+      "En el suelo caminaba a cuatro patas, apoyando las alas plegadas."
+    ]
   },
   {
     id: 6,
@@ -113,14 +143,20 @@ const ANIMALES = [
     estado: "extinto",
     periodo: "Cretácico tardío (75–71 Ma)",
     dieta: "Carnívoro",
-    tamaño: "2 m de largo",
-    peso: "15 kg",
+    tamaño: "1,5–2 m de largo",
+    peso: "14–20 kg",
     habitat: "Desiertos y zonas semiáridas de Asia",
     lugarFosil: "Desierto del Gobi, Mongolia",
-    añoDescubrimiento: 1924,
+    añoDescubrimiento: 1923,
     cientifico2: "Peter Kaisen",
     descripcion: "Pequeño dinosaurio terópodo ágil con una gran garra en forma de hoz en cada pie. Probablemente tenía plumas y cazaba presas pequeñas.",
-    clasificacion: ["Theropoda", "Dromaeosauridae", "Dinosauria", "Carnívoro"]
+    clasificacion: ["Theropoda", "Dromaeosauridae", "Dinosauria", "Carnívoro"],
+    significado: "Ladrón veloz",
+    datos: [
+      "Era del tamaño de un pavo. Los «raptores» del cine se inspiraron en parientes más grandes, como Deinonychus.",
+      "En 2007 se hallaron en un antebrazo las marcas donde se anclaban las plumas.",
+      "En 2026 se describieron dos especies nuevas del género."
+    ]
   },
   {
     id: 7,
@@ -138,7 +174,13 @@ const ANIMALES = [
     añoDescubrimiento: 1877,
     cientifico2: "Othniel Charles Marsh",
     descripcion: "Dinosaurio herbívoro con grandes placas óseas en la espalda y una cola con cuatro espinas defensivas llamadas thagomizer.",
-    clasificacion: ["Thyreophora", "Stegosauria", "Dinosauria", "Herbívoro"]
+    clasificacion: ["Thyreophora", "Stegosauria", "Dinosauria", "Herbívoro"],
+    significado: "Lagarto con tejado",
+    datos: [
+      "Se han encontrado restos de más de 80 individuos.",
+      "Las placas quizá servían sobre todo para exhibirse y, en segundo lugar, para regular la temperatura.",
+      "También se han hallado fósiles suyos en Portugal, lo que indica que entonces había paso entre América y Europa."
+    ]
   },
   {
     id: 8,
@@ -149,14 +191,20 @@ const ANIMALES = [
     estado: "extinto",
     periodo: "Jurásico tardío (154–150 Ma)",
     dieta: "Herbívoro",
-    tamaño: "25 m de largo",
-    peso: "50.000–60.000 kg",
+    tamaño: "18–22 m de largo",
+    peso: "28.000–47.000 kg",
     habitat: "Bosques y llanuras cercanas a ríos",
     lugarFosil: "Colorado, EE.UU.",
     añoDescubrimiento: 1903,
     cientifico2: "Elmer Riggs",
     descripcion: "Gran dinosaurio saurópodo con cuello muy largo y patas delanteras más largas que las traseras, lo que le daba una postura inclinada hacia arriba.",
-    clasificacion: ["Sauropoda", "Brachiosauridae", "Dinosauria", "Herbívoro"]
+    clasificacion: ["Sauropoda", "Brachiosauridae", "Dinosauria", "Herbívoro"],
+    significado: "Lagarto con brazos",
+    datos: [
+      "Muchas imágenes famosas de Brachiosaurus muestran en realidad a Giraffatitan, un pariente africano separado como género propio en 2009.",
+      "Sus patas delanteras eran más largas que las traseras, al revés que en casi todos los saurópodos.",
+      "El ejemplar con el que se nombró la especie aún no había terminado de crecer."
+    ]
   },
   {
     id: 9,
@@ -165,16 +213,22 @@ const ANIMALES = [
     wiki: "Spinosaurus aegyptiacus",
     emoji: "🦖",
     estado: "extinto",
-    periodo: "Cretácico medio (99–93 Ma)",
+    periodo: "Cretácico tardío (100–94 Ma)",
     dieta: "Carnívoro",
-    tamaño: "15 m de largo",
-    peso: "7.000–9.000 kg",
+    tamaño: "14–15 m de largo",
+    peso: "~7.400 kg (estimado)",
     habitat: "Ríos y zonas pantanosas",
     lugarFosil: "Egipto",
     añoDescubrimiento: 1912,
     cientifico2: "Ernst Stromer",
     descripcion: "Gran dinosaurio terópodo semiacuático con una enorme vela dorsal formada por largas espinas vertebrales. Probablemente se alimentaba principalmente de peces.",
-    clasificacion: ["Theropoda", "Spinosauridae", "Dinosauria", "Carnívoro"]
+    clasificacion: ["Theropoda", "Spinosauridae", "Dinosauria", "Carnívoro"],
+    significado: "Lagarto con espinas",
+    datos: [
+      "Los fósiles originales se destruyeron en un bombardeo sobre Múnich en 1944.",
+      "Un estudio de 2022 le calcula unos 14 m de largo y 7,4 toneladas.",
+      "En 2026 se presentó una segunda especie, Spinosaurus mirabilis, hallada en Níger."
+    ]
   },
   {
     id: 10,
@@ -192,7 +246,13 @@ const ANIMALES = [
     añoDescubrimiento: 1906,
     cientifico2: "Barnum Brown",
     descripcion: "Dinosaurio herbívoro fuertemente acorazado con placas óseas por todo el cuerpo y una gran maza en la cola para defenderse de depredadores.",
-    clasificacion: ["Ankylosauria", "Ankylosauridae", "Dinosauria", "Herbívoro"]
+    clasificacion: ["Ankylosauria", "Ankylosauridae", "Dinosauria", "Herbívoro"],
+    significado: "Lagarto fusionado",
+    datos: [
+      "Muchos huesos del cráneo y del cuerpo estaban soldados entre sí, y de ahí viene su nombre.",
+      "Aún no se ha encontrado ningún esqueleto completo.",
+      "Tenía los orificios nasales hacia los lados, algo raro entre los anquilosaurios."
+    ]
   },
   {
     id: 11,
@@ -210,7 +270,13 @@ const ANIMALES = [
     añoDescubrimiento: 1877,
     cientifico2: "Othniel Charles Marsh",
     descripcion: "Saurópodo de cuello largo y cola extremadamente larga, utilizado posiblemente como látigo defensivo.",
-    clasificacion: ["Sauropoda", "Diplodocidae", "Dinosauria", "Herbívoro"]
+    clasificacion: ["Sauropoda", "Diplodocidae", "Dinosauria", "Herbívoro"],
+    significado: "Doble viga",
+    datos: [
+      "El nombre se refiere a unos huesos de la parte inferior de la cola que terminan en dos puntas.",
+      "Es uno de los dinosaurios más comunes de la Formación Morrison, en Norteamérica.",
+      "A principios del siglo XX, Andrew Carnegie regaló copias de su esqueleto a varios museos, entre ellos el de Madrid."
+    ]
   },
   {
     id: 12,
@@ -219,16 +285,22 @@ const ANIMALES = [
     wiki: "Allosaurus fragilis",
     emoji: "🦖",
     estado: "extinto",
-    periodo: "Jurásico tardío (155-145 Ma)",
+    periodo: "Jurásico tardío (156–143 Ma)",
     dieta: "Carnívoro",
-    tamaño: "11 m de largo",
+    tamaño: "7,5–9 m de largo",
     peso: "2.000-3.000 kg",
     habitat: "Llanuras y bosques abiertos",
     lugarFosil: "Utah, EE.UU.",
     añoDescubrimiento: 1877,
     cientifico2: "Othniel Charles Marsh",
     descripcion: "Gran dinosaurio terópodo depredador con fuertes mandíbulas y brazos relativamente largos con tres garras.",
-    clasificacion: ["Theropoda", "Allosauridae", "Dinosauria", "Carnívoro"]
+    clasificacion: ["Theropoda", "Allosauridae", "Dinosauria", "Carnívoro"],
+    significado: "Lagarto diferente",
+    datos: [
+      "En la cantera Cleveland-Lloyd (Utah) aparecieron restos de al menos 46 individuos.",
+      "Una vértebra de Allosaurus tiene una herida que encaja con una púa de la cola de Stegosaurus.",
+      "También vivió en lo que hoy es Portugal."
+    ]
   },
   {
     id: 13,
@@ -246,7 +318,13 @@ const ANIMALES = [
     añoDescubrimiento: 1931,
     cientifico2: "Charles W. Gilmore",
     descripcion: "Dinosaurio herbívoro conocido por su cráneo extremadamente grueso y abombado, posiblemente utilizado en combates entre individuos.",
-    clasificacion: ["Ornithischia", "Pachycephalosauridae", "Dinosauria", "Herbívoro"]
+    clasificacion: ["Ornithischia", "Pachycephalosauridae", "Dinosauria", "Herbívoro"],
+    significado: "Lagarto de cabeza gruesa",
+    datos: [
+      "El techo de su cráneo medía hasta 22 cm de grosor.",
+      "Se conoce sobre todo por cráneos; del resto del cuerpo se sabe mucho menos.",
+      "Que se embistieran de cabeza como los carneros es una hipótesis que todavía se discute."
+    ]
   },
   {
     id: 14,
@@ -264,7 +342,13 @@ const ANIMALES = [
     añoDescubrimiento: 1922,
     cientifico2: "William Parks",
     descripcion: "Hadrosaurio con una cresta tubular muy larga en la cabeza que probablemente servía para producir sonidos o comunicación.",
-    clasificacion: ["Ornithopoda", "Hadrosauridae", "Dinosauria", "Herbívoro"]
+    clasificacion: ["Ornithopoda", "Hadrosauridae", "Dinosauria", "Herbívoro"],
+    significado: "Cercano al lagarto con cresta (Saurolophus)",
+    datos: [
+      "Los conductos nasales recorrían la cresta hueca, que pudo funcionar como caja de resonancia.",
+      "Podía andar a dos o a cuatro patas.",
+      "Se reconocen tres especies; una de ellas tenía la cresta corta y curva."
+    ]
   },
   {
     id: 15,
@@ -282,7 +366,13 @@ const ANIMALES = [
     añoDescubrimiento: 1825,
     cientifico2: "Gideon Mantell",
     descripcion: "Uno de los primeros dinosaurios descubiertos. Tenía un pulgar en forma de espina que posiblemente utilizaba para defensa.",
-    clasificacion: ["Ornithopoda", "Iguanodontidae", "Dinosauria", "Herbívoro"]
+    clasificacion: ["Ornithopoda", "Iguanodontidae", "Dinosauria", "Herbívoro"],
+    significado: "Diente de iguana",
+    datos: [
+      "Mantell creyó que la espina del pulgar era un cuerno y se la puso en la nariz.",
+      "En 1878 aparecieron decenas de esqueletos en una mina de carbón de Bernissart, a más de 300 m de profundidad.",
+      "Es uno de los tres géneros con los que Richard Owen definió el grupo Dinosauria en 1842."
+    ]
   },
   {
     id: 16,
@@ -300,7 +390,13 @@ const ANIMALES = [
     añoDescubrimiento: 1859,
     cientifico2: "Johann A. Wagner",
     descripcion: "Pequeño dinosaurio terópodo carnívoro, uno de los dinosaurios más pequeños conocidos. Probablemente cazaba pequeños lagartos y mamíferos.",
-    clasificacion: ["Theropoda", "Compsognathidae", "Dinosauria", "Carnívoro"]
+    clasificacion: ["Theropoda", "Compsognathidae", "Dinosauria", "Carnívoro"],
+    significado: "Mandíbula elegante",
+    datos: [
+      "Solo se conocen dos esqueletos buenos: uno alemán y otro francés.",
+      "Los dos conservan restos de lagartijas en el vientre, así que se sabe con certeza qué comían.",
+      "El ejemplar alemán, del tamaño de un pollo, era probablemente joven."
+    ]
   },
   {
     id: 17,
@@ -309,16 +405,22 @@ const ANIMALES = [
     wiki: "Argentinosaurus huinculensis",
     emoji: "🦕",
     estado: "extinto",
-    periodo: "Cretácico tardío (97-94 Ma)",
+    periodo: "Cretácico temprano (~111 Ma)",
     dieta: "Herbívoro",
-    tamaño: "30-35 m de largo",
-    peso: "70.000-100.000 kg",
+    tamaño: "30–35 m de largo",
+    peso: "65.000–80.000 kg (estimado)",
     habitat: "Llanuras con vegetación y zonas cercanas a ríos",
     lugarFosil: "Neuquén, Patagonia, Argentina",
     añoDescubrimiento: 1987,
     cientifico2: "Guillermo Heredia",
     descripcion: "Gigantesco dinosaurio saurópodo considerado uno de los animales terrestres más grandes que han existido. Vivía en grandes llanuras del Cretácico.",
-    clasificacion: ["Sauropoda", "Titanosauria", "Dinosauria", "Herbívoro"]
+    clasificacion: ["Sauropoda", "Titanosauria", "Dinosauria", "Herbívoro"],
+    significado: "Lagarto de Argentina",
+    datos: [
+      "Su primer hueso lo encontró un ganadero en su finca en 1987, y al principio pareció un tronco petrificado.",
+      "Según un modelo por ordenador, no pasaba de unos 7 km/h.",
+      "Durante años se le atribuyeron 97–94 millones de años, pero un estudio de 2026 data esas rocas en el Cretácico temprano."
+    ]
   },
   {
     id: 18,
@@ -327,16 +429,22 @@ const ANIMALES = [
     wiki: "Mosasaurus hoffmannii",
     emoji: "🦎",
     estado: "extinto",
-    periodo: "Cretácico tardío (70–66 Ma)",
+    periodo: "Cretácico tardío (82–66 Ma)",
     dieta: "Carnívoro",
-    tamaño: "15–18 m de largo",
-    peso: "15.000 kg",
+    tamaño: "Hasta unos 12 m de largo",
+    peso: "~10.000 kg (estimado)",
     habitat: "Océanos cálidos",
     lugarFosil: "Maastricht, Países Bajos",
     añoDescubrimiento: 1764,
     cientifico2: "Trabajadores de cantera cerca del río Mosa",
     descripcion: "Gran reptil marino depredador con cuerpo alargado, cola potente y fuertes mandíbulas con dientes afilados.",
-    clasificacion: ["Squamata", "Mosasauridae", "Reptilia", "Carnívoro"]
+    clasificacion: ["Squamata", "Mosasauridae", "Reptilia", "Carnívoro"],
+    significado: "Lagarto del río Mosa",
+    datos: [
+      "Su cráneo, hallado en Maastricht en el siglo XVIII, se tomó primero por el de un cocodrilo o una ballena.",
+      "Ayudó a Cuvier a defender que existían especies extintas.",
+      "No era un dinosaurio: sus parientes vivos más cercanos son los varanos o las serpientes."
+    ]
   },
   {
     id: 19,
@@ -345,7 +453,7 @@ const ANIMALES = [
     wiki: "Deinonychus antirrhopus",
     emoji: "🦖",
     estado: "extinto",
-    periodo: "Cretácico temprano (115–108 Ma)",
+    periodo: "Cretácico (115–98 Ma)",
     dieta: "Carnívoro",
     tamaño: "3,4 m de largo",
     peso: "70–100 kg",
@@ -354,7 +462,13 @@ const ANIMALES = [
     añoDescubrimiento: 1964,
     cientifico2: "John Ostrom",
     descripcion: "Dinosaurio terópodo ágil con una gran garra curva en el pie utilizada para cazar. Su descubrimiento revolucionó la visión de los dinosaurios como animales lentos.",
-    clasificacion: ["Theropoda", "Dromaeosauridae", "Dinosauria", "Carnívoro"]
+    clasificacion: ["Theropoda", "Dromaeosauridae", "Dinosauria", "Carnívoro"],
+    significado: "Garra terrible",
+    datos: [
+      "Su estudio en los años sesenta cambió la imagen de los dinosaurios: de torpes y lentos a activos y ágiles.",
+      "Sirvió de modelo para los «raptores» de «Parque Jurásico».",
+      "Abrió el debate sobre si los dinosaurios tenían la sangre caliente."
+    ]
   },
   {
     id: 20,
@@ -372,7 +486,13 @@ const ANIMALES = [
     añoDescubrimiento: 1823,
     cientifico2: "Mary Anning",
     descripcion: "Reptil marino con cuello muy largo, cabeza pequeña y cuatro grandes aletas para nadar. Inspiró la leyenda del monstruo del Lago Ness.",
-    clasificacion: ["Plesiosauria", "Sauropterygia", "Reptilia", "Carnívoro"]
+    clasificacion: ["Plesiosauria", "Sauropterygia", "Reptilia", "Carnívoro"],
+    significado: "Cercano al lagarto",
+    datos: [
+      "El esqueleto casi completo que halló Mary Anning en 1823 era tan raro que Cuvier sospechó que era falso.",
+      "Hoy solo se acepta una especie: Plesiosaurus dolichodeirus.",
+      "No era un dinosaurio, sino un reptil marino de otro grupo."
+    ]
   },
   {
     id: 21,
@@ -390,7 +510,13 @@ const ANIMALES = [
     añoDescubrimiento: 1878,
     cientifico2: "Edward Drinker Cope",
     descripcion: "Animal con una gran vela dorsal formada por espinas vertebrales, probablemente usada para regular la temperatura corporal. No era un dinosaurio sino un sinápsido, más emparentado con los mamíferos.",
-    clasificacion: ["Synapsida", "Sphenacodontidae", "Carnívoro"]
+    clasificacion: ["Synapsida", "Sphenacodontidae", "Carnívoro"],
+    significado: "Dos medidas de dientes",
+    datos: [
+      "Se extinguió unos 40 millones de años antes de que aparecieran los primeros dinosaurios.",
+      "Se han nombrado más de una docena de especies, de entre 1,7 y 4,6 m.",
+      "También se han encontrado fósiles suyos en Alemania."
+    ]
   },
   {
     id: 22,
@@ -401,14 +527,20 @@ const ANIMALES = [
     estado: "extinto",
     periodo: "Holoceno (extinto en el siglo XVII)",
     dieta: "Omnívoro",
-    tamaño: "1 m de alto",
+    tamaño: "63–75 cm de alto",
     peso: "10–18 kg",
     habitat: "Bosques tropicales",
     lugarFosil: "Isla Mauricio",
     añoDescubrimiento: 1598,
     cientifico2: "Marineros neerlandeses",
     descripcion: "Ave no voladora que se extinguió poco después de la llegada de los humanos a su isla. Se convirtió en símbolo de la extinción causada por el ser humano.",
-    clasificacion: ["Aves", "Columbiformes", "Raphidae", "Omnívoro"]
+    clasificacion: ["Aves", "Columbiformes", "Raphidae", "Omnívoro"],
+    significado: "Raphus cucullatus: «con capucha», por las plumas de la cabeza",
+    datos: [
+      "Era pariente de las palomas. Su familiar vivo más cercano es la paloma de Nicobar.",
+      "Las ilustraciones del siglo XVII no coinciden entre sí, así que su aspecto exacto no se conoce.",
+      "Solo se conservan tejidos blandos de un ejemplar, guardado en Oxford."
+    ]
   },
   {
     id: 23,
@@ -426,7 +558,13 @@ const ANIMALES = [
     añoDescubrimiento: 1758,
     cientifico2: "Carl Linnaeus",
     descripcion: "El animal terrestre más grande que vive actualmente. Pariente vivo del mamut lanudo.",
-    clasificacion: ["Mammalia", "Proboscidea", "Elephantidae", "Herbívoro"]
+    clasificacion: ["Mammalia", "Proboscidea", "Elephantidae", "Herbívoro"],
+    significado: "Dientes en forma de rombo (Loxodonta)",
+    datos: [
+      "Un adulto come unos 150 kg de plantas y bebe unos 230 litros de agua al día.",
+      "Sus grandes orejas le ayudan a perder calor.",
+      "El mayor ejemplar registrado medía 3,96 m de alto y pesaba unas 10,4 toneladas."
+    ]
   },
   {
     id: 24,
@@ -437,14 +575,20 @@ const ANIMALES = [
     estado: "viviente",
     periodo: "Actual (Holoceno)",
     dieta: "Herbívoro",
-    tamaño: "5–6 m de largo",
+    tamaño: "4,3–5,7 m de alto",
     peso: "800–1.200 kg",
     habitat: "Sabana africana",
     lugarFosil: "África",
     añoDescubrimiento: 1758,
     cientifico2: "Carl Linnaeus",
     descripcion: "El animal terrestre más alto del mundo, conocido por su largo cuello y manchas características.",
-    clasificacion: ["Mammalia", "Artiodactyla", "Giraffidae", "Herbívoro"]
+    clasificacion: ["Mammalia", "Artiodactyla", "Giraffidae", "Herbívoro"],
+    significado: "Camello leopardo (camelopardalis)",
+    datos: [
+      "Su cuello tiene siete vértebras, las mismas que el nuestro, pero muy alargadas.",
+      "Muchos científicos reconocen hoy cuatro especies de jirafa en lugar de una.",
+      "En 2016 se calculaba que quedaban unas 97.000 en total."
+    ]
   },
   {
     id: 25,
@@ -462,7 +606,13 @@ const ANIMALES = [
     añoDescubrimiento: 1758,
     cientifico2: "Carl Linnaeus",
     descripcion: "Gran felino social que vive en grupos llamados manadas y es uno de los principales depredadores de África.",
-    clasificacion: ["Mammalia", "Carnivora", "Felidae", "Carnívoro"]
+    clasificacion: ["Mammalia", "Carnivora", "Felidae", "Carnívoro"],
+    significado: "Panthera leo: «león»",
+    datos: [
+      "Hace unos miles de años también vivía en el sureste de Europa y en gran parte de Asia.",
+      "Hoy quedan poblaciones en África subsahariana y una pequeña en la India.",
+      "Las hembras de una manada son parientes entre sí y suelen cazar juntas."
+    ]
   },
   {
     id: 26,
@@ -479,8 +629,14 @@ const ANIMALES = [
     lugarFosil: "África",
     añoDescubrimiento: 1768,
     cientifico2: "Josephus Laurenti",
-    descripcion: "Gran reptil semiacuático con fuertes mandíbulas. Lleva prácticamente sin cambiar desde el Cretácico.",
-    clasificacion: ["Reptilia", "Crocodylia", "Crocodylidae", "Carnívoro"]
+    descripcion: "Gran reptil semiacuático con fuertes mandíbulas y el mayor depredador de África. Su grupo ya existía en tiempos de los dinosaurios, aunque su especie es mucho más reciente.",
+    clasificacion: ["Reptilia", "Crocodylia", "Crocodylidae", "Carnívoro"],
+    significado: "Cocodrilo del Nilo",
+    datos: [
+      "Vive en 26 países africanos.",
+      "Los mayores ejemplares registrados superan los 6 m y los 1.000 kg.",
+      "Las hembras son alrededor de un 30 % más pequeñas que los machos."
+    ]
   },
   {
     id: 27,
@@ -498,7 +654,13 @@ const ANIMALES = [
     añoDescubrimiento: 1844,
     cientifico2: "George Robert Gray",
     descripcion: "El pingüino más grande del mundo, adaptado a temperaturas extremadamente frías. Incuba los huevos en pleno invierno antártico.",
-    clasificacion: ["Aves", "Sphenisciformes", "Spheniscidae", "Carnívoro"]
+    clasificacion: ["Aves", "Sphenisciformes", "Spheniscidae", "Carnívoro"],
+    significado: "Buceador sin alas de Forster (Aptenodytes forsteri)",
+    datos: [
+      "Puede bajar a 535 m de profundidad y aguantar unos 20 minutos bajo el agua.",
+      "Sus huesos son macizos, lo que le ayuda a soportar la presión.",
+      "El macho incuba el huevo sobre los pies durante unos dos meses sin comer."
+    ]
   },
   {
     id: 28,
@@ -507,16 +669,22 @@ const ANIMALES = [
     wiki: "Carnotaurus sastrei",
     emoji: "🦖",
     estado: "extinto",
-    periodo: "Cretácico tardío (72–69 Ma)",
+    periodo: "Cretácico tardío (69–66 Ma)",
     dieta: "Carnívoro",
     tamaño: "7,5–8 m de largo",
-    peso: "1.500–2.000 kg",
+    peso: "1.300–2.100 kg",
     habitat: "Llanuras y bosques de América del Sur",
     lugarFosil: "Chubut, Patagonia, Argentina",
     añoDescubrimiento: 1984,
     cientifico2: "José Bonaparte",
     descripcion: "Terópodo único con dos cuernos sobre los ojos, el único dinosaurio carnívoro conocido con esta característica. Tenía brazos extremadamente reducidos, incluso más que el T. rex.",
-    clasificacion: ["Theropoda", "Abelisauridae", "Dinosauria", "Carnívoro"]
+    clasificacion: ["Theropoda", "Abelisauridae", "Dinosauria", "Carnívoro"],
+    significado: "Toro carnívoro",
+    datos: [
+      "Se conoce por un solo esqueleto, muy bien conservado.",
+      "El fósil guarda impresiones de la piel, cubierta de escamas y sin rastro de plumas.",
+      "Los músculos de la cola le permitían correr muy rápido en línea recta."
+    ]
   },
   {
     id: 29,
@@ -533,8 +701,14 @@ const ANIMALES = [
     lugarFosil: "Desierto del Gobi, Mongolia",
     añoDescubrimiento: 1948,
     cientifico2: "Evgeny Maleev",
-    descripcion: "Dinosaurio terópodo herbívoro con las garras más largas conocidas: hasta 1 metro. Pese a pertenecer al grupo de los carnívoros, evolucionó hacia una dieta de plantas.",
-    clasificacion: ["Theropoda", "Therizinosauria", "Dinosauria", "Herbívoro"]
+    descripcion: "Dinosaurio terópodo herbívoro con las garras más largas conocidas: solo el hueso medía más de 50 cm. Pese a pertenecer al grupo de los carnívoros, evolucionó hacia una dieta de plantas.",
+    clasificacion: ["Theropoda", "Therizinosauria", "Dinosauria", "Herbívoro"],
+    significado: "Lagarto guadaña",
+    datos: [
+      "Al principio se creyó que sus garras eran de una especie de tortuga gigante.",
+      "Usaba las garras probablemente para acercar ramas, no para cazar.",
+      "Medía 4 o 5 m de alto y tenía pico y un vientre muy ancho."
+    ]
   },
   {
     id: 30,
@@ -551,8 +725,14 @@ const ANIMALES = [
     lugarFosil: "Dorset, Inglaterra",
     añoDescubrimiento: 1821,
     cientifico2: "Mary Anning",
-    descripcion: "Reptil marino con forma similar a un delfín moderno, resultado de la evolución convergente. Mary Anning descubrió el primer esqueleto completo en Lyme Regis con solo 12 años.",
-    clasificacion: ["Reptilia", "Ichthyosauria", "Carnívoro"]
+    descripcion: "Reptil marino con forma similar a un delfín moderno, resultado de la evolución convergente. Mary Anning y su hermano Joseph hallaron un célebre esqueleto de ictiosaurio en Lyme Regis hacia 1811-1812, cuando ella tenía unos 12 años.",
+    clasificacion: ["Reptilia", "Ichthyosauria", "Carnívoro"],
+    significado: "Lagarto pez",
+    datos: [
+      "Paría crías vivas en el agua: se han hallado fósiles con embriones dentro.",
+      "Se han encontrado restos en Inglaterra, Bélgica, Alemania, Portugal y España.",
+      "No era pez ni delfín: era un reptil que respiraba aire."
+    ]
   },
   {
     id: 31,
@@ -562,7 +742,7 @@ const ANIMALES = [
     emoji: "🦅",
     estado: "extinto",
     periodo: "Cretácico tardío (86–84 Ma)",
-    dieta: "Piscívoro",
+    dieta: "Carnívoro (peces)",
     tamaño: "Envergadura de 6–7 m",
     peso: "20–25 kg",
     habitat: "Costas y mares interiores de América del Norte",
@@ -570,7 +750,13 @@ const ANIMALES = [
     añoDescubrimiento: 1876,
     cientifico2: "Othniel Charles Marsh",
     descripcion: "El pterosaurio más conocido, con una gran cresta ósea en la cabeza y sin dientes. Planeaba sobre el Mar de Niobrara cazando peces, similar a las fragatas actuales.",
-    clasificacion: ["Pterosauria", "Pteranodontidae", "Piscívoro"]
+    clasificacion: ["Pterosauria", "Pteranodontidae", "Piscívoro"],
+    significado: "Ala sin dientes",
+    datos: [
+      "Se conocen unos 1.200 ejemplares, más que de ningún otro pterosaurio.",
+      "Los machos eran mayores que las hembras y tenían la cresta más larga.",
+      "No era un dinosaurio, aunque los pterosaurios son sus parientes cercanos."
+    ]
   },
   {
     id: 32,
@@ -579,7 +765,7 @@ const ANIMALES = [
     wiki: "Smilodon fatalis",
     emoji: "🐆",
     estado: "extinto",
-    periodo: "Pleistoceno (2,5 Ma – 10.000 a.C.)",
+    periodo: "Pleistoceno (2,5 Ma – hace 10.000 años)",
     dieta: "Carnívoro",
     tamaño: "1,7–2,5 m de largo",
     peso: "160–280 kg",
@@ -588,7 +774,13 @@ const ANIMALES = [
     añoDescubrimiento: 1842,
     cientifico2: "Peter Wilhelm Lund",
     descripcion: "El felino dientes de sable más famoso. Sus caninos superiores medían hasta 28 cm. Miles de especímenes han sido recuperados de los pozos de alquitrán de La Brea en Los Ángeles.",
-    clasificacion: ["Mammalia", "Carnivora", "Felidae", "Carnívoro"]
+    clasificacion: ["Mammalia", "Carnivora", "Felidae", "Carnívoro"],
+    significado: "Diente cuchillo",
+    datos: [
+      "No era un tigre: su rama se separó de la de los felinos actuales hace unos 20 millones de años.",
+      "Hubo tres especies. La mayor, S. populator, vivió en Sudamérica.",
+      "Era mucho más robusto que un león y tenía la cola corta."
+    ]
   },
 {
   "id": 33,
@@ -597,10 +789,10 @@ const ANIMALES = [
   "wiki": "Giganotosaurus",
   "emoji": "🦖",
   "estado": "extinto",
-  "periodo": "Cretácico medio (99–97 Ma)",
+  "periodo": "Cretácico temprano (111–106 Ma)",
   "dieta": "Carnívoro",
   "tamaño": "12–13 m",
-  "peso": "6.000–8.000 kg",
+  "peso": "4.200–13.800 kg (según el estudio)",
   "habitat": "Llanuras con ríos de la Patagonia",
   "lugarFosil": "Neuquén, Argentina",
   "añoDescubrimiento": 1993,
@@ -611,6 +803,12 @@ const ANIMALES = [
     "Carcharodontosauridae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Lagarto gigante del sur",
+  "datos": [
+    "El primer esqueleto estaba completo en casi un 70 %.",
+    "Su cráneo medía entre 1,5 y 1,8 m.",
+    "Se creía que vivió hace 99–97 millones de años, pero un estudio de 2026 data sus rocas en torno a los 111 millones."
   ]
 },
 {
@@ -626,7 +824,7 @@ const ANIMALES = [
   "peso": "6.000–8.000 kg (estimado)",
   "habitat": "Manglares y ríos del norte de África",
   "lugarFosil": "Marruecos, Argelia y Egipto",
-  "añoDescubrimiento": 1927,
+  "añoDescubrimiento": 1925,
   "cientifico2": "Charles Depéret y Justin Savornin",
   "descripcion": "Su nombre significa «lagarto de dientes de tiburón». Tenía un cráneo de más de 1,5 m y dientes afilados como cuchillas.",
   "clasificacion": [
@@ -634,6 +832,12 @@ const ANIMALES = [
     "Carcharodontosauridae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Lagarto con dientes de tiburón",
+  "datos": [
+    "El esqueleto hallado en Egipto se destruyó en la Segunda Guerra Mundial.",
+    "En 2025, gracias a fotos antiguas, ese esqueleto se reconoció como otro género: Tameryraptor.",
+    "Compartió territorio con Spinosaurus en el norte de África."
   ]
 },
 {
@@ -643,9 +847,9 @@ const ANIMALES = [
   "wiki": "Utahraptor",
   "emoji": "🦖",
   "estado": "extinto",
-  "periodo": "Cretácico temprano (139–130 Ma)",
+  "periodo": "Cretácico temprano (139–135 Ma)",
   "dieta": "Carnívoro",
-  "tamaño": "5–7 m",
+  "tamaño": "6–7 m",
   "peso": "~500 kg",
   "habitat": "Llanuras con ríos del oeste de Norteamérica",
   "lugarFosil": "Utah, EE.UU.",
@@ -657,6 +861,12 @@ const ANIMALES = [
     "Dromaeosauridae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Depredador de Utah",
+  "datos": [
+    "Es el mayor dromeosáurido conocido.",
+    "Se han encontrado restos de individuos de distintas edades.",
+    "Vivió decenas de millones de años antes que Velociraptor."
   ]
 },
 {
@@ -680,6 +890,12 @@ const ANIMALES = [
     "Oviraptoridae",
     "Dinosauria",
     "Omnívoro"
+  ],
+  "significado": "Ladrón de huevos",
+  "datos": [
+    "No tenía dientes, sino un pico duro.",
+    "Solo se conoce con seguridad un esqueleto parcial, hallado junto a un nido de unos quince huevos.",
+    "Probablemente llevaba una cresta en la cabeza."
   ]
 },
 {
@@ -691,8 +907,8 @@ const ANIMALES = [
   "estado": "extinto",
   "periodo": "Cretácico tardío (75–71 Ma)",
   "dieta": "Herbívoro",
-  "tamaño": "1,8–2,5 m",
-  "peso": "150–200 kg",
+  "tamaño": "2–2,5 m",
+  "peso": "62–104 kg",
   "habitat": "Desiertos y dunas de Asia",
   "lugarFosil": "Desierto del Gobi, Mongolia",
   "añoDescubrimiento": 1922,
@@ -703,6 +919,12 @@ const ANIMALES = [
     "Protoceratopsidae",
     "Dinosauria",
     "Herbívoro"
+  ],
+  "significado": "Primera cara con cuernos",
+  "datos": [
+    "Los jóvenes podían caminar a dos patas y los adultos iban sobre todo a cuatro.",
+    "Hay dos especies: una de Mongolia y otra, mayor, del norte de China.",
+    "La gola servía probablemente para exhibirse ante los demás."
   ]
 },
 {
@@ -726,6 +948,12 @@ const ANIMALES = [
     "Spinosauridae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Garra pesada",
+  "datos": [
+    "Lo encontró en 1983 un buscador de fósiles aficionado, William Walker.",
+    "Dentro del esqueleto había escamas de pez y huesos de un joven iguanodóntido.",
+    "El primer ejemplar quizá no había terminado de crecer."
   ]
 },
 {
@@ -735,7 +963,7 @@ const ANIMALES = [
   "wiki": "Coelophysis",
   "emoji": "🦖",
   "estado": "extinto",
-  "periodo": "Triásico tardío (216–203 Ma)",
+  "periodo": "Triásico tardío (215–201 Ma)",
   "dieta": "Carnívoro",
   "tamaño": "3 m",
   "peso": "15–25 kg",
@@ -749,6 +977,12 @@ const ANIMALES = [
     "Coelophysidae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Forma hueca",
+  "datos": [
+    "Es uno de los dinosaurios de los que más ejemplares se conocen.",
+    "Un cráneo viajó al espacio en 1998, a bordo del transbordador Endeavour.",
+    "Es el fósil oficial del estado de Nuevo México."
   ]
 },
 {
@@ -772,6 +1006,12 @@ const ANIMALES = [
     "Herrerasauridae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Lagarto de Herrera",
+  "datos": [
+    "En 1988 apareció un esqueleto casi completo con su cráneo.",
+    "Los científicos discutieron durante años si era un terópodo, otro tipo de dinosaurio o ni siquiera un dinosaurio.",
+    "Convivió con Eoraptor en el Valle de la Luna."
   ]
 },
 {
@@ -794,6 +1034,12 @@ const ANIMALES = [
     "Sauropodomorpha",
     "Dinosauria",
     "Omnívoro"
+  ],
+  "significado": "Ladrón del amanecer",
+  "datos": [
+    "Tenía dientes de distintas formas, por lo que se piensa que comía de todo.",
+    "Hoy se le considera pariente temprano de los saurópodos gigantes.",
+    "El nombre de la especie, lunensis, viene del Valle de la Luna."
   ]
 },
 {
@@ -817,6 +1063,12 @@ const ANIMALES = [
     "Archaeopterygidae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Ala antigua",
+  "datos": [
+    "Vivió cuando Europa era un archipiélago en un mar cálido y poco profundo.",
+    "En 2025 se describió el ejemplar número 14, muy completo, guardado en Chicago.",
+    "Ya no es el pariente de las aves más antiguo que se conoce."
   ]
 },
 {
@@ -840,6 +1092,12 @@ const ANIMALES = [
     "Dromaeosauridae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Pequeño ladrón",
+  "datos": [
+    "En el vientre de varios ejemplares hay restos de aves, peces, lagartos y mamíferos.",
+    "Se han nombrado tres especies, pero podrían ser una sola.",
+    "Es uno de los fósiles que mejor muestran la relación entre dinosaurios y aves."
   ]
 },
 {
@@ -863,6 +1121,12 @@ const ANIMALES = [
     "Hadrosauridae",
     "Dinosauria",
     "Herbívoro"
+  ],
+  "significado": "Buena madre lagarto",
+  "datos": [
+    "Llevaba comida a las crías mientras seguían en el nido.",
+    "En 1985 un trozo de hueso y otro de cáscara de huevo viajaron al espacio.",
+    "Es el fósil oficial del estado de Montana."
   ]
 },
 {
@@ -872,7 +1136,7 @@ const ANIMALES = [
   "wiki": "Albertosaurus",
   "emoji": "🦖",
   "estado": "extinto",
-  "periodo": "Cretácico tardío (~70 Ma)",
+  "periodo": "Cretácico tardío (~71 Ma)",
   "dieta": "Carnívoro",
   "tamaño": "8–9 m",
   "peso": "1.300–2.500 kg",
@@ -886,6 +1150,12 @@ const ANIMALES = [
     "Tyrannosauridae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Lagarto de Alberta",
+  "datos": [
+    "Tenía dos dedos en cada mano, buen olfato y visión frontal.",
+    "El yacimiento con muchos individuos juntos lo descubrió Barnum Brown en 1910.",
+    "Era bastante más pequeño que el T. rex."
   ]
 },
 {
@@ -909,6 +1179,12 @@ const ANIMALES = [
     "Tyrannosauridae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Lagarto alarmante",
+  "datos": [
+    "Al principio se clasificó como una especie de Tyrannosaurus.",
+    "Se conocen decenas de ejemplares, varios con el cráneo completo.",
+    "En 2013 Estados Unidos devolvió a Mongolia un esqueleto sacado de contrabando."
   ]
 },
 {
@@ -920,8 +1196,8 @@ const ANIMALES = [
   "estado": "extinto",
   "periodo": "Cretácico tardío (70 Ma)",
   "dieta": "Omnívoro",
-  "tamaño": "4–6 m",
-  "peso": "150–450 kg",
+  "tamaño": "~6 m",
+  "peso": "400–490 kg",
   "habitat": "Llanuras con ríos de Asia",
   "lugarFosil": "Desierto del Gobi, Mongolia",
   "añoDescubrimiento": 1964,
@@ -932,6 +1208,12 @@ const ANIMALES = [
     "Ornithomimidae",
     "Dinosauria",
     "Omnívoro"
+  ],
+  "significado": "Imitador de gallina",
+  "datos": [
+    "Es el mayor ornitomímido conocido: medía unos 6 m y casi 2 m de alto en la cadera.",
+    "Se han hallado ejemplares de distintas edades, así que se sabe cómo crecía.",
+    "Protagoniza una famosa estampida en «Parque Jurásico»."
   ]
 },
 {
@@ -941,9 +1223,9 @@ const ANIMALES = [
   "wiki": "Dilophosaurus",
   "emoji": "🦖",
   "estado": "extinto",
-  "periodo": "Jurásico temprano (193 Ma)",
+  "periodo": "Jurásico temprano (~186 Ma)",
   "dieta": "Carnívoro",
-  "tamaño": "6–7 m",
+  "tamaño": "~7 m",
   "peso": "~400 kg",
   "habitat": "Llanuras con ríos del oeste de Pangea",
   "lugarFosil": "Arizona, EE.UU.",
@@ -955,6 +1237,12 @@ const ANIMALES = [
     "Dilophosauridae",
     "Dinosauria",
     "Carnívoro"
+  ],
+  "significado": "Lagarto de dos crestas",
+  "datos": [
+    "Lo encontró en 1940 Jesse Williams, un navajo de Arizona.",
+    "Primero se llamó Megalosaurus; al ver sus crestas en otro ejemplar se le dio nombre propio en 1970.",
+    "Un estudio reciente le calcula unos 186 millones de años."
   ]
 },
 {
@@ -978,6 +1266,12 @@ const ANIMALES = [
     "Diplodocidae",
     "Dinosauria",
     "Herbívoro"
+  ],
+  "significado": "Lagarto engañoso",
+  "datos": [
+    "Sus vértebras del cuello eran más cortas y robustas que las de Diplodocus.",
+    "Durante décadas los museos le pusieron una cabeza equivocada, parecida a la de Camarasaurus.",
+    "Algunos ejemplares pudieron alcanzar las 33 toneladas."
   ]
 },
 {
@@ -1001,6 +1295,12 @@ const ANIMALES = [
     "Macronaria",
     "Dinosauria",
     "Herbívoro"
+  ],
+  "significado": "Lagarto de Europa",
+  "datos": [
+    "El norte de Alemania era entonces un grupo de islas.",
+    "El interior de sus huesos demuestra que eran adultos pequeños, no crías.",
+    "Aparecieron varios individuos de distintas edades en una misma cantera."
   ]
 },
 {
@@ -1010,10 +1310,10 @@ const ANIMALES = [
   "wiki": "Patagotitan",
   "emoji": "🦕",
   "estado": "extinto",
-  "periodo": "Cretácico tardío (101–95 Ma)",
+  "periodo": "Cretácico temprano (~101 Ma)",
   "dieta": "Herbívoro",
-  "tamaño": "37 m",
-  "peso": "57.000–77.000 kg (estimado)",
+  "tamaño": "~31 m",
+  "peso": "50.000–60.000 kg (estimado)",
   "habitat": "Bosques con ríos de la Patagonia",
   "lugarFosil": "Chubut, Argentina",
   "añoDescubrimiento": 2010,
@@ -1024,6 +1324,12 @@ const ANIMALES = [
     "Titanosauria",
     "Dinosauria",
     "Herbívoro"
+  ],
+  "significado": "Titán de la Patagonia",
+  "datos": [
+    "Se conoce por al menos seis individuos, todos adultos jóvenes.",
+    "Al principio se le calcularon 37 m; los estudios posteriores lo dejan en unos 31 m y 50–60 toneladas.",
+    "Su fémur mide casi 2,4 m."
   ]
 },
 {
@@ -1047,6 +1353,12 @@ const ANIMALES = [
     "Ornithomimosauria",
     "Dinosauria",
     "Omnívoro"
+  ],
+  "significado": "Mano horrible",
+  "datos": [
+    "Parte de los esqueletos nuevos habían sido robados y se devolvieron a Mongolia en 2014.",
+    "Dentro de uno había restos de peces y piedras para triturar la comida.",
+    "Muchos de sus huesos eran huecos, lo que aligeraba su enorme cuerpo."
   ]
 },
 {
@@ -1070,6 +1382,12 @@ const ANIMALES = [
     "Dimorphodontidae",
     "Reptilia",
     "Carnívoro"
+  ],
+  "significado": "Dos formas de diente",
+  "datos": [
+    "Los dientes de delante eran largos y los de atrás, muy pequeños.",
+    "Hoy se piensa que cazaba pequeños vertebrados e insectos, y no tanto peces.",
+    "Es uno de los primeros pterosaurios hallados fuera de Alemania."
   ]
 },
 {
@@ -1093,6 +1411,12 @@ const ANIMALES = [
     "Pliosauridae",
     "Reptilia",
     "Carnívoro"
+  ],
+  "significado": "Diente de lados lisos",
+  "datos": [
+    "La especie se nombró a partir de un solo diente.",
+    "Compartía el mar con Leedsichthys, uno de los mayores peces que han existido.",
+    "Nadaba moviendo cuatro aletas, como todos los plesiosaurios."
   ]
 },
 {
@@ -1116,6 +1440,12 @@ const ANIMALES = [
     "Elasmosauridae",
     "Reptilia",
     "Carnívoro"
+  ],
+  "significado": "Reptil de placas delgadas",
+  "datos": [
+    "Solo se conoce con seguridad un esqueleto incompleto.",
+    "Más de la mitad de su longitud era cuello.",
+    "Vivía en el mar interior que dividía Norteamérica en dos."
   ]
 },
 {
@@ -1139,6 +1469,12 @@ const ANIMALES = [
     "Pliosauridae",
     "Reptilia",
     "Carnívoro"
+  ],
+  "significado": "Lagarto de Cronos",
+  "datos": [
+    "El primer fósil, recibido en 1899, se confundió con el de un ictiosaurio.",
+    "El esqueleto de la Universidad de Harvard tiene tanto yeso que lo apodaron «Plasterosaurus».",
+    "Solo se acepta una especie, K. queenslandicus."
   ]
 },
 {
@@ -1162,6 +1498,12 @@ const ANIMALES = [
     "Dunkleosteidae",
     "Pisces",
     "Carnívoro"
+  ],
+  "significado": "Hueso de Dunkle",
+  "datos": [
+    "Como solo se conserva bien la parte acorazada de delante, su longitud es difícil de calcular. Antes se hablaba de 10 m; hoy, de menos de 5.",
+    "Abría la boca en unas dos centésimas de segundo y creaba succión.",
+    "Se han encontrado fósiles en América, Europa y Marruecos."
   ]
 },
 {
@@ -1185,6 +1527,12 @@ const ANIMALES = [
     "Tetrapodomorpha",
     "Pisces",
     "Carnívoro"
+  ],
+  "significado": "Gran pez de agua dulce, en inuktitut",
+  "datos": [
+    "Tenía escamas y branquias como un pez, pero también cuello y una cabeza plana como la de un cocodrilo.",
+    "Sus descubridores buscaron a propósito en rocas de la edad justa para encontrar un animal así.",
+    "Podía apoyarse sobre las aletas en aguas poco profundas."
   ]
 },
 {
@@ -1196,8 +1544,8 @@ const ANIMALES = [
   "estado": "extinto",
   "periodo": "Eoceno (41–33 Ma)",
   "dieta": "Carnívoro",
-  "tamaño": "15–20 m",
-  "peso": "5.000–6.000 kg",
+  "tamaño": "17–20 m",
+  "peso": "hasta 15.000 kg (estimado)",
   "habitat": "Mares cálidos del Eoceno",
   "lugarFosil": "EE.UU. y Egipto (Wadi Al-Hitan)",
   "añoDescubrimiento": 1834,
@@ -1208,6 +1556,12 @@ const ANIMALES = [
     "Cetacea",
     "Basilosauridae",
     "Carnívoro"
+  ],
+  "significado": "Lagarto rey",
+  "datos": [
+    "El nombre se debe a un error: se pensó que era un reptil, y las normas impiden cambiarlo.",
+    "Era el gran depredador de su mar y cazaba ballenas más pequeñas.",
+    "Sus patas traseras medían solo unas decenas de centímetros."
   ]
 },
 {
@@ -1217,7 +1571,7 @@ const ANIMALES = [
   "wiki": "Livyatan",
   "emoji": "🐋",
   "estado": "extinto",
-  "periodo": "Mioceno (13–12 Ma)",
+  "periodo": "Mioceno (9,9–8,9 Ma)",
   "dieta": "Carnívoro",
   "tamaño": "13,5–17,5 m",
   "peso": "~50.000 kg (estimado)",
@@ -1231,6 +1585,12 @@ const ANIMALES = [
     "Cetacea",
     "Physeteroidea",
     "Carnívoro"
+  ],
+  "significado": "Por Leviatán, el monstruo marino de la Biblia",
+  "datos": [
+    "Primero lo llamaron Leviathan, pero ese nombre ya estaba usado para un mastodonte.",
+    "Compartía el mar con el megalodón.",
+    "Se han hallado dientes parecidos en Chile, Argentina, Sudáfrica y Australia."
   ]
 },
 {
@@ -1243,7 +1603,7 @@ const ANIMALES = [
   "periodo": "Pleistoceno (2 Ma–8.000 años)",
   "dieta": "Herbívoro",
   "tamaño": "6 m",
-  "peso": "~4.000 kg",
+  "peso": "3.500–4.000 kg",
   "habitat": "Bosques y praderas de América del Sur",
   "lugarFosil": "Argentina, Bolivia y Perú",
   "añoDescubrimiento": 1787,
@@ -1254,6 +1614,12 @@ const ANIMALES = [
     "Pilosa",
     "Megatheriidae",
     "Herbívoro"
+  ],
+  "significado": "Bestia enorme",
+  "datos": [
+    "Podía levantarse sobre las patas traseras y apoyarse en la cola.",
+    "Fue uno de los primeros animales extintos en recibir nombre científico, en 1796.",
+    "Es pariente de los perezosos actuales, que apenas pesan unos kilos."
   ]
 },
 {
@@ -1263,7 +1629,7 @@ const ANIMALES = [
   "wiki": "Glyptodon",
   "emoji": "🐢",
   "estado": "extinto",
-  "periodo": "Pleistoceno (2,5 Ma–10.000 años)",
+  "periodo": "Plioceno–Pleistoceno (3,2 Ma – hace 11.000 años)",
   "dieta": "Herbívoro",
   "tamaño": "3,3 m",
   "peso": "~2.000 kg",
@@ -1277,6 +1643,12 @@ const ANIMALES = [
     "Cingulata",
     "Chlamyphoridae",
     "Herbívoro"
+  ],
+  "significado": "Diente tallado",
+  "datos": [
+    "Su caparazón estaba formado por más de mil placas óseas.",
+    "Al principio algunos de sus fósiles se atribuyeron por error a Megatherium.",
+    "Convivió con los primeros humanos de Sudamérica."
   ]
 },
 {
@@ -1294,12 +1666,18 @@ const ANIMALES = [
   "lugarFosil": "Siberia y Europa",
   "añoDescubrimiento": 1799,
   "cientifico2": "Johann Blumenbach",
-  "descripcion": "Rinoceronte de pelaje denso y dos cuernos, el mayor de ~1 m. En Starunia (Polonia) se halló en 1907 un ejemplar conservado en ozocerita, una cera natural.",
+  "descripcion": "Rinoceronte de pelaje denso y dos cuernos, el mayor de ~1 m. En Starunia (hoy Ucrania) se halló en 1907 un ejemplar conservado en ozocerita, una cera natural.",
   "clasificacion": [
     "Mammalia",
     "Perissodactyla",
     "Rhinocerotidae",
     "Herbívoro"
+  ],
+  "significado": "Diente hueco (Coelodonta)",
+  "datos": [
+    "Aparece en pinturas rupestres, como las de la cueva de Chauvet, en Francia.",
+    "Tenía una gran joroba sobre los hombros y comía sobre todo hierba.",
+    "Se han encontrado cuerpos momificados en el hielo de Siberia."
   ]
 },
 {
@@ -1323,6 +1701,12 @@ const ANIMALES = [
     "Artiodactyla",
     "Cervidae",
     "Herbívoro"
+  ],
+  "significado": "Cuerno grande (Megaloceros)",
+  "datos": [
+    "No era un alce: sus parientes vivos más cercanos son los gamos.",
+    "Los machos perdían la cornamenta y la volvían a formar cada año.",
+    "Los restos más recientes, de hace unos 7.700 años, son del oeste de Rusia."
   ]
 },
 {
@@ -1346,6 +1730,12 @@ const ANIMALES = [
     "Perissodactyla",
     "Hyracodontidae",
     "Herbívoro"
+  ],
+  "significado": "Cercano a la bestia sin cuernos",
+  "datos": [
+    "Medía unos 4,8 m de alto en los hombros, casi como una jirafa.",
+    "Su cráneo medía 1,3 m y quizá tenía un labio prensil o una pequeña trompa.",
+    "Se han hallado restos desde China hasta los Balcanes."
   ]
 },
 {
@@ -1363,12 +1753,18 @@ const ANIMALES = [
   "lugarFosil": "Tasmania, Australia",
   "añoDescubrimiento": 1808,
   "cientifico2": "George Harris",
-  "descripcion": "Marsupial depredador con rayas en el lomo, llamado «lobo de Tasmania». El último ejemplar conocido, Benjamin, murió en cautiverio en el zoo de Hobart en 1936.",
+  "descripcion": "Marsupial depredador con rayas en el lomo, llamado «lobo de Tasmania». El último ejemplar conocido murió en el zoo de Hobart el 7 de septiembre de 1936.",
   "clasificacion": [
     "Mammalia",
     "Dasyuromorphia",
     "Thylacinidae",
     "Carnívoro"
+  ],
+  "significado": "Animal con bolsa y cabeza de perro",
+  "datos": [
+    "También vivió en Australia continental y Nueva Guinea, donde desapareció hace más de 3.000 años.",
+    "El gobierno de Tasmania pagaba recompensas por matarlo.",
+    "Su pariente vivo más cercano no es el lobo, sino marsupiales como el demonio de Tasmania."
   ]
 },
 {
@@ -1380,7 +1776,7 @@ const ANIMALES = [
   "estado": "extinto",
   "periodo": "Holoceno (extinta en 1844)",
   "dieta": "Carnívoro",
-  "tamaño": "75–85 cm",
+  "tamaño": "75–85 cm de alto",
   "peso": "~5 kg",
   "habitat": "Costas e islas del Atlántico Norte",
   "lugarFosil": "Islandia, Terranova y norte de Europa",
@@ -1392,6 +1788,12 @@ const ANIMALES = [
     "Charadriiformes",
     "Alcidae",
     "Carnívoro"
+  ],
+  "significado": "Pinguinus impennis: «sin plumas de vuelo»",
+  "datos": [
+    "Los pingüinos del sur recibieron su nombre por parecerse a ella, aunque no son parientes.",
+    "Ponía un solo huevo al año.",
+    "Criaba en muy pocas islas rocosas, lo que facilitó su caza."
   ]
 },
 {
@@ -1415,6 +1817,12 @@ const ANIMALES = [
     "Sirenia",
     "Dugongidae",
     "Herbívoro"
+  ],
+  "significado": "Hydrodamalis gigas: «vaca de agua gigante»",
+  "datos": [
+    "Casi todo lo que se sabe de su comportamiento lo escribió Steller tras naufragar en la isla de Bering.",
+    "Desapareció unos 27 años después de que los europeos la descubrieran.",
+    "Era pariente del dugongo, que mide unos 3 m."
   ]
 },
 {
@@ -1438,6 +1846,12 @@ const ANIMALES = [
     "Dinornithiformes",
     "Dinornithidae",
     "Herbívoro"
+  ],
+  "significado": "Ave terrible (Dinornis)",
+  "datos": [
+    "Las hembras eran mucho más grandes que los machos.",
+    "No le quedaba ni rastro de alas.",
+    "Richard Owen dedujo en 1839 que existía un ave gigante a partir de un solo trozo de hueso."
   ]
 },
 {
@@ -1461,6 +1875,12 @@ const ANIMALES = [
     "Coelacanthiformes",
     "Pisces",
     "Carnívoro"
+  ],
+  "significado": "Espina hueca",
+  "datos": [
+    "Hay dos especies vivas: la del océano Índico occidental y la de Indonesia, reconocida en los años noventa.",
+    "Está más emparentado con nosotros que con una sardina: es un pez de aletas lobuladas.",
+    "Pare crías vivas y puede vivir alrededor de un siglo."
   ]
 },
 {
@@ -1473,7 +1893,7 @@ const ANIMALES = [
   "periodo": "Actual (Holoceno)",
   "dieta": "Carnívoro (krill)",
   "tamaño": "24–30 m",
-  "peso": "100.000–150.000 kg",
+  "peso": "100.000–190.000 kg",
   "habitat": "Todos los océanos",
   "lugarFosil": "Todos los océanos",
   "añoDescubrimiento": 1758,
@@ -1484,6 +1904,12 @@ const ANIMALES = [
     "Cetacea",
     "Balaenopteridae",
     "Carnívoro"
+  ],
+  "significado": "Balaenoptera musculus: «ballena con aleta»",
+  "datos": [
+    "El récord confirmado ronda los 30 m, y los mayores ejemplares se acercan a las 200 toneladas.",
+    "Una cría mide unos 7 m al nacer.",
+    "La caza del siglo XX casi acabó con ella."
   ]
 },
 {
@@ -1507,8 +1933,714 @@ const ANIMALES = [
     "Lamniformes",
     "Lamnidae",
     "Carnívoro"
+  ],
+  "significado": "Diente afilado (Carcharodon)",
+  "datos": [
+    "Tiene unos 300 dientes triangulares que se renuevan sin parar.",
+    "Mantiene parte del cuerpo más caliente que el agua, lo que le permite cazar en mares fríos.",
+    "Su hígado puede superar la cuarta parte de su peso."
   ]
-}
+},
+  {
+    id: 73,
+    nombre: "Ceratosaurus",
+    cientifico: "Ceratosaurus nasicornis",
+    wiki: "Ceratosaurus",
+    emoji: "🦖",
+    estado: "extinto",
+    periodo: "Jurásico tardío (153–148 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "5,3–7 m",
+    peso: "400–700 kg (estimado)",
+    habitat: "Llanuras con ríos de Norteamérica y Europa",
+    lugarFosil: "Garden Park, Colorado, EE.UU.",
+    añoDescubrimiento: 1883,
+    cientifico2: "Marshall Felch y Othniel Charles Marsh",
+    descripcion: "Terópodo con un cuerno sobre la nariz y dos crestas delante de los ojos. Convivió con Allosaurus, que era más abundante.",
+    clasificacion: ["Theropoda","Dinosauria","Carnívoro"],
+    significado: "Lagarto con cuerno",
+    datos: [
+      "El esqueleto con el que se nombró sigue siendo el más completo.",
+      "Tenía una fila de pequeños huesos a lo largo de la espalda.",
+      "En el año 2000 se nombraron dos especies más, pero hoy casi nadie las acepta."
+    ],
+    medidas: { largo: 6, alto: 2.2 }
+  },
+  {
+    id: 74,
+    nombre: "Camarasaurus",
+    cientifico: "Camarasaurus supremus",
+    wiki: "Camarasaurus",
+    emoji: "🦕",
+    estado: "extinto",
+    periodo: "Jurásico tardío (155–143 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "15–18 m",
+    peso: "8.000–17.000 kg",
+    habitat: "Llanuras con ríos del oeste de Norteamérica",
+    lugarFosil: "Formación Morrison, Colorado, EE.UU.",
+    añoDescubrimiento: 1877,
+    cientifico2: "Oramel Lucas y Edward Drinker Cope",
+    descripcion: "El dinosaurio más común de la Formación Morrison: se conocen más de 530 ejemplares. Tenía un cráneo corto y robusto y dientes en forma de cuchara.",
+    clasificacion: ["Sauropoda","Dinosauria","Herbívoro"],
+    significado: "Lagarto con cámaras",
+    datos: [
+      "El nombre se debe a los huecos de sus vértebras, que las hacían más ligeras.",
+      "Comía sobre todo plantas situadas entre 2 y 5 m de altura.",
+      "Se han hallado desde un posible embrión hasta un ejemplar de unos 40 años."
+    ],
+    medidas: { largo: 15.5, alto: 5 }
+  },
+  {
+    id: 75,
+    nombre: "Plateosaurus",
+    cientifico: "Plateosaurus trossingensis",
+    wiki: "Plateosaurus",
+    emoji: "🦕",
+    estado: "extinto",
+    periodo: "Triásico tardío (214–204 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "4,8–10 m",
+    peso: "600–4.000 kg",
+    habitat: "Llanuras semiáridas del centro de Europa",
+    lugarFosil: "Heroldsberg, Alemania",
+    añoDescubrimiento: 1834,
+    cientifico2: "Johann Friedrich Engelhardt",
+    descripcion: "Uno de los primeros grandes herbívoros, pariente de los saurópodos. Caminaba sobre las patas traseras.",
+    clasificacion: ["Sauropodomorpha","Dinosauria","Herbívoro"],
+    significado: "Probablemente «lagarto ancho»",
+    datos: [
+      "Los adultos tenían tamaños muy distintos: unos medían 5 m y otros 10.",
+      "Fue el quinto género de dinosaurio en recibir nombre, en 1837.",
+      "Se han encontrado muchos ejemplares atrapados en antiguo barro."
+    ],
+    medidas: { largo: 7.5, alto: 2.5 }
+  },
+  {
+    id: 76,
+    nombre: "Styracosaurus",
+    cientifico: "Styracosaurus albertensis",
+    wiki: "Styracosaurus",
+    emoji: "🦏",
+    estado: "extinto",
+    periodo: "Cretácico tardío (75 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "5–5,8 m",
+    peso: "1.800–2.700 kg",
+    habitat: "Llanuras costeras de Alberta",
+    lugarFosil: "Alberta, Canadá",
+    añoDescubrimiento: 1913,
+    cientifico2: "Lawrence Lambe",
+    descripcion: "Ceratopsio con un gran cuerno en la nariz y de cuatro a seis púas largas en la gola.",
+    clasificacion: ["Ceratopsia","Dinosauria","Herbívoro"],
+    significado: "Lagarto con púas",
+    datos: [
+      "El cuerno de la nariz pudo medir hasta 60 cm.",
+      "La forma de las púas cambiaba de un individuo a otro.",
+      "Sus dientes, dispuestos en filas, cortaban las plantas como tijeras."
+    ],
+    medidas: { largo: 5.4, alto: 1.8 }
+  },
+  {
+    id: 77,
+    nombre: "Edmontosaurus",
+    cientifico: "Edmontosaurus annectens",
+    wiki: "Edmontosaurus",
+    emoji: "🦕",
+    estado: "extinto",
+    periodo: "Cretácico tardío (73–66 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "9–12 m",
+    peso: "~5.600 kg",
+    habitat: "Llanuras costeras del oeste de Norteamérica",
+    lugarFosil: "Alberta, Canadá, y Wyoming, EE.UU.",
+    añoDescubrimiento: 1917,
+    cientifico2: "Lawrence Lambe",
+    descripcion: "Gran hadrosaurio de pico ancho que convivió con T. rex y Triceratops hasta el final del Cretácico.",
+    clasificacion: ["Hadrosauridae","Dinosauria","Herbívoro"],
+    significado: "Lagarto de Edmonton",
+    datos: [
+      "Se conocen varias «momias» con la forma de la piel.",
+      "Un estudio de 2026 mostró que tenía una cresta carnosa en el lomo y pezuñas en las patas traseras.",
+      "Algunos ejemplares excepcionales pudieron llegar a 15 m."
+    ],
+    medidas: { largo: 11.5, alto: 3.6 }
+  },
+  {
+    id: 78,
+    nombre: "Yutyrannus",
+    cientifico: "Yutyrannus huali",
+    wiki: "Yutyrannus",
+    emoji: "🦖",
+    estado: "extinto",
+    periodo: "Cretácico temprano (~125 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "~9–10 m",
+    peso: "~1.400 kg",
+    habitat: "Bosques frescos del noreste de China",
+    lugarFosil: "Liaoning, China",
+    añoDescubrimiento: 2012,
+    cientifico2: "Xu Xing y colegas",
+    descripcion: "Pariente de los tiranosaurios cubierto de plumas filamentosas. Es el mayor dinosaurio con pruebas directas de plumas.",
+    clasificacion: ["Theropoda","Tyrannosauroidea","Carnívoro"],
+    significado: "Tirano con plumas",
+    datos: [
+      "Se conocen tres ejemplares de distintas edades.",
+      "Sus plumas quizá le protegían del frío.",
+      "Tenía una cresta en el hocico y tres dedos en cada mano."
+    ],
+    medidas: { largo: 9.5, alto: 3 }
+  },
+  {
+    id: 79,
+    nombre: "Sinosauropteryx",
+    cientifico: "Sinosauropteryx prima",
+    wiki: "Sinosauropteryx",
+    emoji: "🦖",
+    estado: "extinto",
+    periodo: "Cretácico temprano (~125 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "0,7–1,07 m",
+    peso: "0,5–1 kg",
+    habitat: "Bosques del noreste de China",
+    lugarFosil: "Liaoning, China",
+    añoDescubrimiento: 1996,
+    cientifico2: "Ji Qiang y Ji Shu'an",
+    descripcion: "Fue el primer dinosaurio, sin contar las aves, en el que se encontraron plumas. Eran filamentos muy sencillos.",
+    clasificacion: ["Theropoda","Dinosauria","Carnívoro"],
+    significado: "Ala de reptil china",
+    datos: [
+      "Su cola, larguísima, tenía bandas claras y oscuras.",
+      "El lomo era oscuro y el vientre claro, un camuflaje frecuente en los animales actuales.",
+      "Es uno de los dinosaurios adultos más pequeños."
+    ],
+    medidas: { largo: 1, alto: 0.3 }
+  },
+  {
+    id: 80,
+    nombre: "Concavenator",
+    cientifico: "Concavenator corcovatus",
+    wiki: "Concavenator",
+    emoji: "🦖",
+    estado: "extinto",
+    periodo: "Cretácico temprano (~125 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "5–6 m",
+    peso: "320–400 kg",
+    habitat: "Humedales de la actual Cuenca",
+    lugarFosil: "Las Hoyas, Cuenca, España",
+    añoDescubrimiento: 2010,
+    cientifico2: "Francisco Ortega, Fernando Escaso y José Luis Sanz",
+    descripcion: "Terópodo español con una joroba o pequeña vela junto a la cadera, formada por dos vértebras muy altas.",
+    clasificacion: ["Theropoda","Carcharodontosauria","Carnívoro"],
+    significado: "Cazador de Cuenca con joroba",
+    datos: [
+      "El apodo de su esqueleto, casi completo, es «Pepito».",
+      "Conserva marcas de la piel de los pies.",
+      "En el antebrazo tiene unos bultos que podrían ser puntos de anclaje de plumas, aunque se discute."
+    ],
+    medidas: { largo: 5.8, alto: 2 }
+  },
+  {
+    id: 81,
+    nombre: "Turiasaurus",
+    cientifico: "Turiasaurus riodevensis",
+    wiki: "Turiasaurus",
+    emoji: "🦕",
+    estado: "extinto",
+    periodo: "Jurásico tardío (~150 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "25–30 m",
+    peso: "40.000–50.000 kg",
+    habitat: "Llanuras costeras del este de España",
+    lugarFosil: "Riodeva, Teruel, España",
+    añoDescubrimiento: 2003,
+    cientifico2: "Rafael Royo-Torres, Alberto Cobos y Luis Alcalá",
+    descripcion: "Uno de los mayores dinosaurios de Europa. Sus restos se exponen en Dinópolis, en Teruel.",
+    clasificacion: ["Sauropoda","Dinosauria","Herbívoro"],
+    significado: "Lagarto de Turia (Teruel)",
+    datos: [
+      "Su fémur medía unos 2,2 m.",
+      "Al principio se le calcularon más de 30 m; hoy se piensa que medía entre 25 y 30.",
+      "Se presentó en la revista Science en 2006."
+    ],
+    medidas: { largo: 27, alto: 9 }
+  },
+  {
+    id: 82,
+    nombre: "Psittacosaurus",
+    cientifico: "Psittacosaurus mongoliensis",
+    wiki: "Psittacosaurus",
+    emoji: "🦜",
+    estado: "extinto",
+    periodo: "Cretácico temprano (125–105 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "1–2 m",
+    peso: "~20 kg (estimado)",
+    habitat: "Bosques y zonas semiáridas de Asia",
+    lugarFosil: "Mongolia",
+    añoDescubrimiento: 1922,
+    cientifico2: "Expedición de Roy Chapman Andrews",
+    descripcion: "Pequeño pariente bípedo de Triceratops, con pico de loro y mejillas con cuernos cortos.",
+    clasificacion: ["Ceratopsia","Dinosauria","Herbívoro"],
+    significado: "Lagarto loro",
+    datos: [
+      "Es el dinosaurio no aviano con más especies: hasta 13.",
+      "Un ejemplar conserva largos filamentos en la cola.",
+      "Se conocen individuos de todas las edades, desde crías de menos de 13 cm."
+    ],
+    medidas: { largo: 1.9, alto: 0.8 }
+  },
+  {
+    id: 83,
+    nombre: "Amargasaurus",
+    cientifico: "Amargasaurus cazaui",
+    wiki: "Amargasaurus",
+    emoji: "🦕",
+    estado: "extinto",
+    periodo: "Cretácico temprano (130–120 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "9–13 m",
+    peso: "2.500–4.000 kg",
+    habitat: "Llanuras de la Patagonia",
+    lugarFosil: "La Amarga, Neuquén, Argentina",
+    añoDescubrimiento: 1984,
+    cientifico2: "José Bonaparte y Leonardo Salgado",
+    descripcion: "Saurópodo pequeño con dos filas de largas espinas a lo largo del cuello y la espalda.",
+    clasificacion: ["Sauropoda","Dinosauria","Herbívoro"],
+    significado: "Lagarto de La Amarga",
+    datos: [
+      "Solo se conoce un esqueleto, casi completo.",
+      "No está claro si las espinas iban sueltas o sostenían una vela de piel.",
+      "Su cuello medía unos 2,4 m, corto para un saurópodo."
+    ],
+    medidas: { largo: 10, alto: 3 }
+  },
+  {
+    id: 84,
+    nombre: "Nigersaurus",
+    cientifico: "Nigersaurus taqueti",
+    wiki: "Nigersaurus",
+    emoji: "🦕",
+    estado: "extinto",
+    periodo: "Cretácico temprano (115–105 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "9–14 m",
+    peso: "1.900–4.000 kg",
+    habitat: "Llanuras con ríos del actual Sáhara",
+    lugarFosil: "Gadoufaoua, Níger",
+    añoDescubrimiento: 1999,
+    cientifico2: "Philippe Taquet y Paul Sereno",
+    descripcion: "Saurópodo de cuello corto y hocico muy ancho, con más de 500 dientes para comer plantas a ras de suelo.",
+    clasificacion: ["Sauropoda","Dinosauria","Herbívoro"],
+    significado: "Reptil de Níger",
+    datos: [
+      "Cambiaba cada diente más o menos cada 14 días.",
+      "Los huesos del cráneo eran finísimos.",
+      "Vivió en el mismo lugar que el cocodrilo gigante Sarcosuchus."
+    ],
+    medidas: { largo: 10, alto: 2.4 }
+  },
+  {
+    id: 85,
+    nombre: "Borealopelta",
+    cientifico: "Borealopelta markmitchelli",
+    wiki: "Borealopelta",
+    emoji: "🦎",
+    estado: "extinto",
+    periodo: "Cretácico temprano (~110 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "5,5 m",
+    peso: "~1.300 kg",
+    habitat: "Bosques costeros de Alberta",
+    lugarFosil: "Fort McMurray, Alberta, Canadá",
+    añoDescubrimiento: 2011,
+    cientifico2: "Shawn Funk",
+    descripcion: "Dinosaurio acorazado que parece dormido: se conservan la armadura en su sitio, la piel y hasta su última comida.",
+    clasificacion: ["Ankylosauria","Dinosauria","Herbívoro"],
+    significado: "Escudo del norte",
+    datos: [
+      "Lo encontró el operador de una excavadora en una mina.",
+      "Era de tono rojizo, según los pigmentos conservados.",
+      "Su última comida fueron sobre todo helechos."
+    ],
+    medidas: { largo: 5.5, alto: 1.6 }
+  },
+  {
+    id: 86,
+    nombre: "Pterodactylus",
+    cientifico: "Pterodactylus antiquus",
+    wiki: "Pterodactylus",
+    emoji: "🦅",
+    estado: "extinto",
+    periodo: "Jurásico tardío (151–148 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "Envergadura de ~1 m",
+    peso: "~1 kg (estimado)",
+    habitat: "Islas y lagunas del sur de Alemania",
+    lugarFosil: "Solnhofen, Alemania",
+    añoDescubrimiento: 1784,
+    cientifico2: "Cosimo Collini",
+    descripcion: "El primer pterosaurio conocido por la ciencia. De su nombre viene la palabra «pterodáctilo».",
+    clasificacion: ["Pterosauria","Reptil volador","Carnívoro"],
+    significado: "Dedo alado",
+    datos: [
+      "El ala se sostenía en un cuarto dedo larguísimo.",
+      "Collini no sabía qué era y pensó que quizá nadaba; Cuvier comprendió que volaba.",
+      "No era un dinosaurio."
+    ],
+    medidas: { largo: 1, alto: 0.3 }
+  },
+  {
+    id: 87,
+    nombre: "Shonisaurus",
+    cientifico: "Shonisaurus popularis",
+    wiki: "Shonisaurus",
+    emoji: "🐋",
+    estado: "extinto",
+    periodo: "Triásico tardío (~227 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "13–15 m",
+    peso: "~20.000–30.000 kg (estimado)",
+    habitat: "Océano que cubría Nevada",
+    lugarFosil: "Formación Luning, Nevada, EE.UU.",
+    añoDescubrimiento: 1928,
+    cientifico2: "Siemon Muller y Charles Camp",
+    descripcion: "Ictiosaurio gigante del Triásico. En Nevada aparecieron restos de al menos 37 individuos.",
+    clasificacion: ["Ichthyosauria","Reptil marino","Carnívoro"],
+    significado: "Lagarto de los montes Shoshone",
+    datos: [
+      "Sus fósiles pueden verse en el parque Berlin–Ichthyosaur.",
+      "Es el fósil oficial del estado de Nevada.",
+      "Vivió mucho antes que las ballenas, pero alcanzó un tamaño parecido."
+    ],
+    medidas: { largo: 14, alto: 3 }
+  },
+  {
+    id: 88,
+    nombre: "Archelon",
+    cientifico: "Archelon ischyros",
+    wiki: "Archelon",
+    emoji: "🐢",
+    estado: "extinto",
+    periodo: "Cretácico tardío (~75 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "4,6 m",
+    peso: "2.200–3.200 kg",
+    habitat: "Mar interior de Norteamérica",
+    lugarFosil: "Dakota del Sur, EE.UU.",
+    añoDescubrimiento: 1895,
+    cientifico2: "George Wieland",
+    descripcion: "La mayor tortuga que se conoce. En lugar de un caparazón rígido tenía una cubierta parecida al cuero.",
+    clasificacion: ["Testudines","Archelon","Carnívoro"],
+    significado: "Tortuga dominante",
+    datos: [
+      "Su pico ganchudo le servía para cazar presas en el mar.",
+      "Se conoce solo de unas rocas de Norteamérica llamadas Pierre Shale.",
+      "Se creía cercana a la tortuga laúd, pero hoy se considera de otra rama."
+    ],
+    medidas: { largo: 4.6, alto: 1.4 }
+  },
+  {
+    id: 89,
+    nombre: "Sarcosuchus",
+    cientifico: "Sarcosuchus imperator",
+    wiki: "Sarcosuchus",
+    emoji: "🐊",
+    estado: "extinto",
+    periodo: "Cretácico temprano (133–101 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "9–9,5 m",
+    peso: "~3.500–4.300 kg (estimado)",
+    habitat: "Ríos del norte de África y Brasil",
+    lugarFosil: "Gadoufaoua, Níger",
+    añoDescubrimiento: 1966,
+    cientifico2: "France de Broin y Philippe Taquet",
+    descripcion: "Pariente gigante de los cocodrilos, el doble de largo que un cocodrilo del Nilo.",
+    clasificacion: ["Crocodylomorpha","Reptil semiacuático","Carnívoro"],
+    significado: "Cocodrilo de la carne",
+    datos: [
+      "Tenía un bulto hueco en la punta del hocico.",
+      "También vivió en Brasil, cuando África y Sudamérica estaban casi unidas.",
+      "No era un antepasado directo de los cocodrilos actuales."
+    ],
+    medidas: { largo: 9.3, alto: 1.4 }
+  },
+  {
+    id: 90,
+    nombre: "Titanoboa",
+    cientifico: "Titanoboa cerrejonensis",
+    wiki: "Titanoboa",
+    emoji: "🐍",
+    estado: "extinto",
+    periodo: "Paleoceno (60–58 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "~13 m",
+    peso: "730–1.135 kg",
+    habitat: "Selva tropical con ríos",
+    lugarFosil: "Cerrejón, La Guajira, Colombia",
+    añoDescubrimiento: 2009,
+    cientifico2: "Jason Head y colegas",
+    descripcion: "La mayor boa conocida, de más de una tonelada. Vivió en una de las primeras selvas tropicales de América.",
+    clasificacion: ["Serpentes","Reptilia","Carnívoro"],
+    significado: "Boa titánica",
+    datos: [
+      "Sus restos aparecieron en una mina de carbón a cielo abierto.",
+      "Se recogieron 186 fósiles del animal.",
+      "Pudo alimentarse en buena parte de peces."
+    ],
+    medidas: { largo: 13, alto: 0.8 }
+  },
+  {
+    id: 91,
+    nombre: "Lystrosaurus",
+    cientifico: "Lystrosaurus murrayi",
+    wiki: "Lystrosaurus",
+    emoji: "🐖",
+    estado: "extinto",
+    periodo: "Pérmico tardío–Triásico temprano (~255–248 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "1–2,5 m",
+    peso: "~50–100 kg (estimado)",
+    habitat: "Llanuras de Pangea",
+    lugarFosil: "Karoo, Sudáfrica",
+    añoDescubrimiento: 1870,
+    cientifico2: "Edward Drinker Cope",
+    descripcion: "Pariente lejano de los mamíferos que sobrevivió a la mayor extinción de la historia y se volvió abundantísimo.",
+    clasificacion: ["Synapsida","Therapsida","Herbívoro"],
+    significado: "Lagarto pala",
+    datos: [
+      "Se ha encontrado en Sudáfrica, India, China, Rusia y la Antártida: una prueba de que los continentes estuvieron unidos.",
+      "Solo tenía dos dientes, en forma de colmillo, y un pico.",
+      "Probablemente excavaba madrigueras."
+    ],
+    medidas: { largo: 1.5, alto: 0.7 }
+  },
+  {
+    id: 92,
+    nombre: "Inostrancevia",
+    cientifico: "Inostrancevia alexandri",
+    wiki: "Inostrancevia",
+    emoji: "🐺",
+    estado: "extinto",
+    periodo: "Pérmico tardío (~259–252 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "3–3,5 m",
+    peso: "~300 kg (estimado)",
+    habitat: "Llanuras de Pangea",
+    lugarFosil: "Río Dviná Septentrional, Rusia",
+    añoDescubrimiento: 1899,
+    cientifico2: "Vladimir Amalitski",
+    descripcion: "El gran depredador de antes de los dinosaurios, con colmillos de sable. Era pariente lejano de los mamíferos.",
+    clasificacion: ["Synapsida","Therapsida","Carnívoro"],
+    significado: "Por el geólogo Aleksandr Inostrántsev",
+    datos: [
+      "En 2023 se presentaron restos suyos hallados en Sudáfrica, muy lejos de Rusia.",
+      "Pertenece a los gorgonopsios, los primeros animales con dientes de sable.",
+      "Su grupo desapareció con la gran extinción del Pérmico."
+    ],
+    medidas: { largo: 3.2, alto: 1.1 }
+  },
+  {
+    id: 93,
+    nombre: "Meganeura",
+    cientifico: "Meganeura monyi",
+    wiki: "Meganeura",
+    emoji: "🦟",
+    estado: "extinto",
+    periodo: "Carbonífero tardío (~300 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "Envergadura de 65–70 cm",
+    peso: "Desconocido",
+    habitat: "Bosques húmedos y riberas",
+    lugarFosil: "Commentry, Francia",
+    añoDescubrimiento: 1880,
+    cientifico2: "Charles Brongniart",
+    descripcion: "Insecto parecido a una libélula y grande como una gaviota. Cazaba otros insectos al vuelo.",
+    clasificacion: ["Insecta","Meganisoptera","Carnívoro"],
+    significado: "Grandes nervios, por los de sus alas",
+    datos: [
+      "No era una libélula auténtica, sino de un grupo cercano ya extinto.",
+      "Se creía que era tan grande por el oxígeno del aire, pero un estudio de 2026 lo pone en duda.",
+      "Los fósiles aparecieron en unas minas de carbón."
+    ],
+    medidas: { largo: 0.7, alto: 0.2 }
+  },
+  {
+    id: 94,
+    nombre: "Arthropleura",
+    cientifico: "Arthropleura armata",
+    wiki: "Arthropleura",
+    emoji: "🐛",
+    estado: "extinto",
+    periodo: "Carbonífero–Pérmico temprano (344–292 Ma)",
+    dieta: "Herbívoro",
+    tamaño: "2–2,6 m",
+    peso: "~50 kg (estimado)",
+    habitat: "Zonas abiertas con pocos árboles cerca del agua",
+    lugarFosil: "Sarre, Alemania",
+    añoDescubrimiento: 1854,
+    cientifico2: "Hermann Jordan y Hermann von Meyer",
+    descripcion: "Milpiés gigante, el mayor artrópodo terrestre conocido.",
+    clasificacion: ["Arthropoda","Myriapoda","Herbívoro"],
+    significado: "Costilla articulada",
+    datos: [
+      "Dejó huellas de hasta 50 cm de ancho.",
+      "Vivió en Europa y Norteamérica.",
+      "En 2024 se describió por fin su cabeza, a partir de ejemplares jóvenes."
+    ],
+    medidas: { largo: 2.3, alto: 0.3 }
+  },
+  {
+    id: 95,
+    nombre: "Jaekelopterus",
+    cientifico: "Jaekelopterus rhenaniae",
+    wiki: "Jaekelopterus",
+    emoji: "🦂",
+    estado: "extinto",
+    periodo: "Silúrico–Devónico temprano (~430–400 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "2,3–2,6 m",
+    peso: "Desconocido",
+    habitat: "Aguas dulces y salobres",
+    lugarFosil: "Renania, Alemania",
+    añoDescubrimiento: 1914,
+    cientifico2: "Otto Jaekel",
+    descripcion: "Escorpión marino gigante, el mayor artrópodo que se conoce.",
+    clasificacion: ["Arthropoda","Eurypterida","Carnívoro"],
+    significado: "Ala de Jaekel",
+    datos: [
+      "Su tamaño se calculó a partir de una sola pinza de unos 46 cm.",
+      "A pesar del apodo, no era un escorpión.",
+      "Hay especies en Alemania y Estados Unidos."
+    ],
+    medidas: { largo: 2.5, alto: 0.4 }
+  },
+  {
+    id: 96,
+    nombre: "Anomalocaris",
+    cientifico: "Anomalocaris canadensis",
+    wiki: "Anomalocaris",
+    emoji: "🦐",
+    estado: "extinto",
+    periodo: "Cámbrico (~515–505 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "34–38 cm",
+    peso: "Desconocido",
+    habitat: "Mares poco profundos",
+    lugarFosil: "Columbia Británica, Canadá",
+    añoDescubrimiento: 1892,
+    cientifico2: "Joseph Whiteaves",
+    descripcion: "Uno de los mayores animales del Cámbrico y de los primeros grandes depredadores.",
+    clasificacion: ["Arthropoda","Radiodonta","Carnívoro"],
+    significado: "Gamba extraña",
+    datos: [
+      "Sus partes se describieron por separado: los brazos como una gamba, la boca como una medusa y el cuerpo como una esponja o un gusano.",
+      "Tenía ojos compuestos con miles de lentes.",
+      "Nadaba ondulando unas aletas a los lados del cuerpo."
+    ],
+    medidas: { largo: 0.38, alto: 0.12 }
+  },
+  {
+    id: 97,
+    nombre: "Helicoprion",
+    cientifico: "Helicoprion bessonowi",
+    wiki: "Helicoprion",
+    emoji: "🦈",
+    estado: "extinto",
+    periodo: "Pérmico (290–270 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "~5–8 m (estimado)",
+    peso: "Desconocido",
+    habitat: "Mares de todo el mundo",
+    lugarFosil: "Montes Urales, Rusia",
+    añoDescubrimiento: 1899,
+    cientifico2: "Aleksandr Karpinski",
+    descripcion: "Pez cartilaginoso con los dientes en espiral, como una sierra circular en la mandíbula inferior.",
+    clasificacion: ["Chondrichthyes","Holocephali","Carnívoro"],
+    significado: "Sierra en espiral",
+    datos: [
+      "Durante un siglo no se supo dónde iba la espiral: se dibujó en el hocico, en la cola y en el lomo.",
+      "No era un tiburón: está más cerca de las quimeras.",
+      "Comía probablemente animales blandos, como calamares."
+    ],
+    medidas: { largo: 6.5, alto: 1.3 }
+  },
+  {
+    id: 98,
+    nombre: "Argentavis",
+    cientifico: "Argentavis magnificens",
+    wiki: "Argentavis",
+    emoji: "🦅",
+    estado: "extinto",
+    periodo: "Mioceno tardío (9–6,8 Ma)",
+    dieta: "Carnívoro",
+    tamaño: "Envergadura de 5–6 m",
+    peso: "70–72 kg",
+    habitat: "Llanuras y laderas de los Andes",
+    lugarFosil: "La Pampa, Argentina",
+    añoDescubrimiento: 1980,
+    cientifico2: "Kenneth Campbell y Eduardo Tonni",
+    descripcion: "El ave voladora más pesada que se conoce, pariente lejana de los cóndores.",
+    clasificacion: ["Aves","Teratornithidae","Carnívoro"],
+    significado: "Ave de Argentina",
+    datos: [
+      "Solo la supera en envergadura Pelagornis sandersi, un ave marina.",
+      "Planeaba aprovechando las corrientes de aire.",
+      "Pesaba unas cinco veces más que un cóndor actual."
+    ],
+    medidas: { largo: 1.5, alto: 1.7 }
+  },
+  {
+    id: 99,
+    nombre: "Neandertal",
+    cientifico: "Homo neanderthalensis",
+    wiki: "Neanderthal;La Ferrassie 1;La Chapelle-aux-Saints 1;Neanderthal 1",
+    emoji: "🦴",
+    estado: "extinto",
+    periodo: "Pleistoceno (~400.000–40.000 años)",
+    dieta: "Omnívoro",
+    tamaño: "1,55–1,68 m de alto",
+    peso: "60–80 kg",
+    habitat: "Europa y Asia occidental y central",
+    lugarFosil: "Valle de Neander, Alemania",
+    añoDescubrimiento: 1856,
+    cientifico2: "Johann Carl Fuhlrott",
+    descripcion: "Especie humana muy próxima a la nuestra. Fabricaba herramientas, usaba el fuego y enterraba a algunos de sus muertos.",
+    clasificacion: ["Mammalia","Hominidae","Omnívoro"],
+    significado: "Humano del valle de Neander",
+    datos: [
+      "Las personas con antepasados de fuera de África tienen alrededor de un 2 % de ADN neandertal.",
+      "Su cerebro era tan grande como el nuestro.",
+      "La península ibérica fue uno de sus últimos refugios."
+    ],
+    medidas: { largo: 0.6, alto: 1.65 }
+  },
+  {
+    id: 100,
+    nombre: "Lucy (Australopithecus)",
+    cientifico: "Australopithecus afarensis",
+    wiki: "Australopithecus afarensis",
+    emoji: "🦴",
+    estado: "extinto",
+    periodo: "Plioceno (3,9–2,9 Ma)",
+    dieta: "Omnívoro",
+    tamaño: "1,05–1,5 m de alto",
+    peso: "29–45 kg",
+    habitat: "Sabanas y bosques del este de África",
+    lugarFosil: "Hadar, Etiopía",
+    añoDescubrimiento: 1974,
+    cientifico2: "Donald Johanson y colegas",
+    descripcion: "Antepasado o pariente cercano de los humanos. Caminaba erguido, pero tenía un cerebro pequeño. Lucy es su esqueleto más famoso.",
+    clasificacion: ["Mammalia","Hominidae","Omnívoro"],
+    significado: "Simio del sur de Afar",
+    datos: [
+      "Lucy debe su nombre a una canción de los Beatles que sonaba en el campamento.",
+      "Las huellas de Laetoli (Tanzania) demuestran que ya andaba sobre dos piernas hace 3,6 millones de años.",
+      "De Lucy se conserva alrededor del 40 % del esqueleto."
+    ],
+    medidas: { largo: 0.5, alto: 1.1 }
+  }
 ];
 
 // ============================================
@@ -1516,6 +2648,26 @@ const ANIMALES = [
 // ============================================
 
 const NOTICIAS = [
+  {
+    id: 35,
+    titulo: "Una cáscara de huevo blanda del Jurásico ayuda a entender los primeros huevos de dinosaurio",
+    wiki: "Dinosaur egg",
+    fecha: "Octubre 2026",
+    fuente: "Nature Communications",
+    url: "https://doi.org/10.1038/s41467-026-78709-0",
+    categoria: "descubrimiento",
+    resumen: "El huevo es de un pariente temprano de los saurópodos y tenía una cáscara blanda, con una capa de mineral muy fina y una membrana gruesa. Encaja entre los huevos blandos sin mineral y los de cáscara más rígida que vinieron después."
+  },
+  {
+    id: 36,
+    titulo: "Norellraptor: el vuelo pudo aparecer más de una vez entre los dinosaurios",
+    wiki: "Microraptor",
+    fecha: "Septiembre 2026",
+    fuente: "Nature Communications",
+    url: "https://doi.org/10.1038/s41467-026-77804-6",
+    categoria: "descubrimiento",
+    resumen: "Este nuevo pariente de Microraptor, muy bien conservado, tiene adaptaciones para el vuelo que surgieron en otro orden que en las aves. Los autores concluyen que los dos grupos las desarrollaron por separado."
+  },
   {
     id: 12,
     titulo: "El regreso del mamut lanudo se retrasa a la década de 2030",
@@ -1525,6 +2677,36 @@ const NOTICIAS = [
     url: "https://time.com/article/2026/08/24/woolly-mammoth-de-extinct-colossal-biosciences/",
     categoria: "ciencia",
     resumen: "La empresa Colossal Biosciences quería que naciera en 2028 una cría de elefante modificada con rasgos de mamut. Su director reconoce ahora que será a principios de la década de 2030 y que no hay una fecha fija."
+  },
+  {
+    id: 37,
+    titulo: "Eoceras, un diminuto pariente antiguo de los calamares y los nautilos",
+    wiki: "Cephalopod",
+    fecha: "Julio 2026",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-026-10868-y",
+    categoria: "descubrimiento",
+    resumen: "Es una concha recta de tamaño milimétrico, hallada en rocas del Cámbrico temprano del sur de China. Tiene cámaras y un tubo que las une, como el que usan los nautilos para flotar. Adelanta el origen conocido de los cefalópodos."
+  },
+  {
+    id: 38,
+    titulo: "Los briozoos también nacieron en la explosión cámbrica",
+    wiki: "Bryozoa",
+    fecha: "Junio 2026",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-026-10590-9",
+    categoria: "ciencia",
+    resumen: "Los briozoos son animales diminutos que viven en colonias y eran el gran grupo que faltaba en el Cámbrico. Unos fósiles de China con tejidos blandos conservados confirman que ya existían entonces."
+  },
+  {
+    id: 39,
+    titulo: "Megachelicerax: un pariente de arañas y escorpiones de hace unos 500 millones de años",
+    wiki: "Chelicerata",
+    fecha: "Abril 2026",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-026-10284-2",
+    categoria: "descubrimiento",
+    resumen: "Este gran artrópodo de cuerpo blando, hallado en Utah, tenía ya quelíceros: las pinzas que las arañas y los escorpiones usan para comer. Es la prueba más clara de que el grupo surgió en el Cámbrico."
   },
   {
     id: 17,
@@ -1547,6 +2729,46 @@ const NOTICIAS = [
     resumen: "Hallado en Níger, lejos de cualquier costa antigua, vivía junto a ríos hace unos 95 millones de años. Una cresta ósea curva sobresalía muy por encima de su cráneo."
   },
   {
+    id: 40,
+    titulo: "Alnashetri, un pequeño dinosaurio argentino que cambia la historia de su grupo",
+    wiki: "Alvarezsauroidea",
+    fecha: "Febrero 2026",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-026-10194-3",
+    categoria: "descubrimiento",
+    resumen: "Es el alvarezsaurio más completo y pequeño de Sudamérica. El estudio propone que el grupo ya estaba repartido por Pangea antes de que se separaran los continentes, y no apoya la idea de que se fue haciendo cada vez más pequeño."
+  },
+  {
+    id: 41,
+    titulo: "Huayuan: 153 especies de un mar de hace 512 millones de años",
+    wiki: "Radiodonta",
+    fecha: "Enero 2026",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-025-10030-0",
+    categoria: "descubrimiento",
+    resumen: "Un yacimiento de Hunan (China) conserva animales de cuerpo blando con detalle celular, y el 59 % de las especies son nuevas. Vivieron poco después de la primera extinción masiva del Cámbrico, en aguas profundas."
+  },
+  {
+    id: 42,
+    titulo: "Paranthropus vivió mucho más al norte de lo que se sabía",
+    wiki: "Paranthropus",
+    fecha: "Enero 2026",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-025-09826-x",
+    categoria: "descubrimiento",
+    resumen: "Un trozo de mandíbula hallado en la región de Afar (Etiopía), de entre 2,5 y 2,9 millones de años, es de los restos más antiguos de este pariente de los humanos. Demuestra que se adaptaba a ambientes muy variados."
+  },
+  {
+    id: 43,
+    titulo: "Dos «momias» de Edmontosaurus revelan una cresta carnosa y pezuñas",
+    wiki: "Edmontosaurus mummy AMNH 5060;Edmontosaurus",
+    fecha: "Enero 2026",
+    fuente: "Science",
+    url: "https://doi.org/10.1126/science.adw3536",
+    categoria: "descubrimiento",
+    resumen: "Los fósiles muestran una cresta en el cuello y el lomo, una fila de púas en la cola y pezuñas en las patas traseras. La piel no se conservó: lo que queda es un molde de arcilla de menos de 1 mm de grosor."
+  },
+  {
     id: 23,
     titulo: "Nanotyrannus era una especie real, no un T. rex joven",
     wiki: "Nanotyrannus",
@@ -1557,6 +2779,66 @@ const NOTICIAS = [
     resumen: "Tras unos 40 años de debate, este estudio aporta la prueba más sólida hasta ahora de que Nanotyrannus y Tyrannosaurus eran dinosaurios distintos y convivieron al final del Cretácico."
   },
   {
+    id: 44,
+    titulo: "Zavacephale, el dinosaurio de cabeza abovedada más antiguo",
+    wiki: "Zavacephale;Pachycephalosauria",
+    fecha: "Septiembre 2025",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-025-09213-6",
+    categoria: "descubrimiento",
+    resumen: "Procede de Mongolia y es el paquicefalosaurio más completo que se conoce. Adelanta al menos 14 millones de años la aparición de la cúpula del cráneo, que ya estaba desarrollada antes de que el animal terminara de crecer."
+  },
+  {
+    id: 45,
+    titulo: "Spicomellus: el anquilosaurio más antiguo llevaba una armadura única",
+    wiki: "Spicomellus",
+    fecha: "Agosto 2025",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-025-09453-6",
+    categoria: "descubrimiento",
+    resumen: "Un ejemplar mucho más completo, hallado en Marruecos, muestra una armadura distinta de la de cualquier otro vertebrado. Su cola indica que ya tenía un arma en el Jurásico medio, mucho antes de lo que se creía."
+  },
+  {
+    id: 46,
+    titulo: "Khankhuuluu, un antepasado cercano de los grandes tiranosaurios",
+    wiki: "Khankhuuluu;Tyrannosauroidea",
+    fecha: "Junio 2025",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-025-08964-6",
+    categoria: "descubrimiento",
+    resumen: "Este tiranosauroide de Mongolia era ligero y de hocico bajo. Según el estudio, parientes suyos pasaron de Asia a Norteamérica y allí dieron origen a los grandes tiranosaurios. Más tarde, algunos volvieron a Asia."
+  },
+  {
+    id: 47,
+    titulo: "La última comida de un saurópodo: hojas, frutos y ramas de coníferas",
+    wiki: "Diamantinasaurus",
+    fecha: "Junio 2025",
+    fuente: "Current Biology",
+    url: "https://doi.org/10.1016/j.cub.2025.04.053",
+    categoria: "descubrimiento",
+    resumen: "Es el primer contenido intestinal fósil de un saurópodo. Perteneció a un Diamantinasaurus de Australia y confirma que comía plantas muy distintas, a diferentes alturas y casi sin masticar."
+  },
+  {
+    id: 48,
+    titulo: "Unas huellas australianas adelantan el origen de los animales terrestres",
+    wiki: "Amniote",
+    fecha: "Mayo 2025",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-025-08884-5",
+    categoria: "descubrimiento",
+    resumen: "Son pisadas con garras de un animal parecido a un reptil, de principios del Carbonífero. Atrasan en el tiempo entre 35 y 40 millones de años el origen del grupo que incluye a reptiles, aves y mamíferos."
+  },
+  {
+    id: 49,
+    titulo: "El Archaeopteryx de Chicago enseña detalles nunca vistos",
+    wiki: "Archaeopteryx",
+    fecha: "Mayo 2025",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-025-08912-4",
+    categoria: "descubrimiento",
+    resumen: "Es el ejemplar número 14 y está casi completo y sin aplastar. Conserva unas plumas junto al cuerpo que completan la superficie del ala, algo que no tienen los dinosaurios cercanos a las aves y que sugiere que servían para volar."
+  },
+  {
     id: 22,
     titulo: "Chadititan calvoi: un nuevo titanosaurio de hace 78 millones de años",
     wiki: "Chadititan;Titanosauria",
@@ -1565,6 +2847,16 @@ const NOTICIAS = [
     url: "https://www.nationalgeographic.com/science/article/new-titanosaur-dinosaur-fossils-patagonia",
     categoria: "descubrimiento",
     resumen: "Medía unos 7 metros y apareció cerca de General Roca, en el norte de la Patagonia argentina. En la misma cantera había más de 400 fósiles, sobre todo de tortugas, además de peces, caracoles y parientes de los cocodrilos."
+  },
+  {
+    id: 50,
+    titulo: "Duonychus, un terizinosaurio con solo dos dedos",
+    wiki: "Duonychus;Therizinosauridae",
+    fecha: "Marzo 2025",
+    fuente: "iScience",
+    url: "https://doi.org/10.1016/j.isci.2025.112141",
+    categoria: "descubrimiento",
+    resumen: "Sus parientes tenían tres dedos en cada mano y él, solo dos. Hallado en el desierto del Gobi, conserva la funda de queratina de una garra grande y curva, con la que probablemente agarraba ramas."
   },
   {
     id: 20,
@@ -1837,7 +3129,7 @@ const YACIMIENTOS = [
       { e: "👁️", t: "Opabinia: 5 ojos y garra frontal" },
       { e: "🦀", t: "Marrella splendens: el fósil más abundante del sitio" }
     ],
-    link: "https://www.pc.gc.ca/en/lhn-nhs/bc/burgess",
+    link: "https://burgess-shale.rom.on.ca/",
     linkText: "Parks Canada"
   },
   {
@@ -2109,7 +3401,7 @@ const YACIMIENTOS = [
   {
     id: 18,
     nombre: "Riversleigh",
-    wiki: "Riversleigh",
+    wiki: "Riversleigh World Heritage Area",
     pais: "Queensland, Australia",
     era: "Cenozoico",
     color: "#5a8aaa",
@@ -2393,7 +3685,7 @@ const YACIMIENTOS = [
   "lat": 42.35,
   "lng": -3.52,
   "emoji": "🧑",
-  "wiki": "Atapuerca Mountains",
+  "wiki": "Archaeological site of Atapuerca",
   "desc": "Sierra con cuevas y simas que guarda la mayor colección de fósiles humanos de Europa; es Patrimonio de la Humanidad desde 2000.",
   "hallazgos": [
     {
@@ -2557,7 +3849,7 @@ const YACIMIENTOS = [
   "lat": 11.1,
   "lng": 40.6,
   "emoji": "🧑",
-  "wiki": "Hadar, Ethiopia",
+  "wiki": "Lucy (Australopithecus)",
   "desc": "Aquí, el 24 de noviembre de 1974, Donald Johanson y Tom Gray hallaron a «Lucy», un esqueleto parcial de Australopithecus afarensis de unos 3,2 millones de años.",
   "hallazgos": [
     {
@@ -2631,7 +3923,237 @@ const YACIMIENTOS = [
   ],
   "link": "https://en.wikipedia.org/wiki/Dinosaur_Cove",
   "linkText": "Wikipedia"
-}
+},
+  {
+    id: 39,
+    nombre: "Wadi Al-Hitan (Valle de las Ballenas)",
+    wiki: "Wadi al Hitan",
+    pais: "Fayún, Egipto",
+    era: "Cenozoico",
+    color: "#5a8aaa",
+    lat: 29.333,
+    lng: 30.183,
+    emoji: "🐋",
+    desc: "Patrimonio Mundial desde 2005. En pleno desierto hay cientos de fósiles de ballenas del Eoceno con patas traseras diminutas: enseñan cómo un mamífero terrestre se convirtió en animal marino.",
+    hallazgos: [
+      { e: "🐋", t: "Basilosaurus isis" },
+      { e: "🐋", t: "Dorudon atrox" },
+      { e: "🐢", t: "Tortugas y vacas marinas" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Wadi_al_Hitan",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 40,
+    nombre: "Formación Pisco",
+    wiki: "Pisco Formation",
+    pais: "Ica, Perú",
+    era: "Cenozoico",
+    color: "#5a8aaa",
+    lat: -14.6,
+    lng: -75.6,
+    emoji: "🦈",
+    desc: "Antiguo fondo marino de hace entre 9,6 y 4,5 millones de años, hoy en el desierto. Conserva esqueletos de animales marinos con un detalle excepcional.",
+    hallazgos: [
+      { e: "🐋", t: "Livyatan melvillei: cachalote depredador" },
+      { e: "🦈", t: "Megalodón" },
+      { e: "🦥", t: "Thalassocnus: perezoso marino" },
+      { e: "🐦", t: "Pingüinos fósiles" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Pisco_Formation",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 41,
+    nombre: "Cerrejón",
+    wiki: "Cerrejón Formation",
+    pais: "La Guajira, Colombia",
+    era: "Cenozoico",
+    color: "#5a8aaa",
+    lat: 11.089,
+    lng: -72.675,
+    emoji: "🐍",
+    desc: "Una mina de carbón guarda la selva tropical americana más antigua que se conoce, del Paleoceno, pocos millones de años después de la extinción de los dinosaurios.",
+    hallazgos: [
+      { e: "🐍", t: "Titanoboa cerrejonensis" },
+      { e: "🐢", t: "Carbonemys: tortuga gigante" },
+      { e: "🌿", t: "Hojas de una selva tropical" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Cerrej%C3%B3n_Formation",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 42,
+    nombre: "Gadoufaoua (Formación Elrhaz)",
+    wiki: "Elrhaz Formation",
+    pais: "Agadez, Níger",
+    era: "Cretácico",
+    color: "#3aaa30",
+    lat: 16.8,
+    lng: 9.5,
+    emoji: "🐊",
+    desc: "Hoy es el desierto del Teneré, pero hace entre 125 y 112 millones de años lo cruzaban grandes ríos llenos de cocodrilos.",
+    hallazgos: [
+      { e: "🐊", t: "Sarcosuchus imperator" },
+      { e: "🦕", t: "Nigersaurus taqueti" },
+      { e: "🦖", t: "Suchomimus tenerensis" },
+      { e: "🦕", t: "Ouranosaurus nigeriensis" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Elrhaz_Formation",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 43,
+    nombre: "Kem Kem",
+    wiki: "Kem Kem Group",
+    pais: "Sureste de Marruecos",
+    era: "Cretácico",
+    color: "#3aaa30",
+    lat: 31.3,
+    lng: -4.2,
+    emoji: "🦖",
+    desc: "Rocas de hace unos 95 millones de años con una cantidad asombrosa de depredadores: dinosaurios, cocodrilos, pterosaurios y peces gigantes. Puede que no todos vivieran juntos.",
+    hallazgos: [
+      { e: "🦖", t: "Spinosaurus aegyptiacus" },
+      { e: "🦖", t: "Carcharodontosaurus saharicus" },
+      { e: "🐟", t: "Onchopristis: pez sierra gigante" },
+      { e: "🦅", t: "Alanqa saharica" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Kem_Kem_Group",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 44,
+    nombre: "Cuenca de Araripe",
+    wiki: "Santana Group",
+    pais: "Ceará, Brasil",
+    era: "Cretácico",
+    color: "#3aaa30",
+    lat: -7.2,
+    lng: -39.4,
+    emoji: "🦅",
+    desc: "Geoparque de la UNESCO. Sus rocas del Cretácico temprano guardan peces en tres dimensiones, insectos y algunos de los pterosaurios mejor conservados.",
+    hallazgos: [
+      { e: "🦅", t: "Thalassodromeus: pterosaurio de gran cresta" },
+      { e: "🦖", t: "Irritator challengeri" },
+      { e: "🐟", t: "Peces fósiles en 3D" },
+      { e: "🦟", t: "Miles de insectos" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Santana_Group",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 45,
+    nombre: "Lourinhã",
+    wiki: "Lourinhã Formation",
+    pais: "Distrito de Lisboa, Portugal",
+    era: "Jurásico",
+    color: "#2a9a40",
+    lat: 39.24,
+    lng: -9.31,
+    emoji: "🥚",
+    desc: "Acantilados del Jurásico tardío con una fauna muy parecida a la de Norteamérica. Es famoso por sus huevos y huellas de dinosaurio.",
+    hallazgos: [
+      { e: "🦖", t: "Torvosaurus gurneyi" },
+      { e: "🦖", t: "Lourinhanosaurus: nido con huevos y embriones" },
+      { e: "🦕", t: "Miragaia longicollum" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Lourinh%C3%A3_Formation",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 46,
+    nombre: "Winton",
+    wiki: "Winton Formation",
+    pais: "Queensland, Australia",
+    era: "Cretácico",
+    color: "#3aaa30",
+    lat: -22.3,
+    lng: 143.1,
+    emoji: "🦕",
+    desc: "Llanuras con ríos de hace entre 103 y 94 millones de años. Es el mejor lugar para conocer los grandes dinosaurios australianos.",
+    hallazgos: [
+      { e: "🦕", t: "Diamantinasaurus matildae: con su última comida conservada" },
+      { e: "🦖", t: "Australovenator wintonensis" },
+      { e: "🦕", t: "Savannasaurus elliottorum" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Winton_Formation",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 47,
+    nombre: "Mazon Creek",
+    wiki: "Tullimonstrum",
+    pais: "Illinois, EE.UU.",
+    era: "Paleozoico",
+    color: "#c8a030",
+    lat: 41.321,
+    lng: -88.346,
+    emoji: "🦐",
+    desc: "Nódulos de hierro de hace unos 309 millones de años. Al abrirlos aparecen plantas y animales de cuerpo blando que casi nunca fosilizan.",
+    hallazgos: [
+      { e: "🐙", t: "Tullimonstrum: el misterioso «monstruo de Tully»" },
+      { e: "🌿", t: "Helechos del Carbonífero" },
+      { e: "🫧", t: "Medusas" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Mazon_Creek_fossil_beds",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 48,
+    nombre: "Rhynie",
+    wiki: "Rhynie chert",
+    pais: "Aberdeenshire, Escocia",
+    era: "Paleozoico",
+    color: "#c8a030",
+    lat: 57.337,
+    lng: -2.841,
+    emoji: "🌿",
+    desc: "Un manantial volcánico petrificó un ecosistema entero hace unos 410 millones de años. Se ven hasta las células de algunas de las primeras plantas terrestres.",
+    hallazgos: [
+      { e: "🌿", t: "Rhynia y Aglaophyton: plantas sin hojas" },
+      { e: "🍄", t: "Hongos y líquenes" },
+      { e: "🕷️", t: "Arácnidos primitivos" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Rhynie_chert",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 49,
+    nombre: "Cal Orcko",
+    wiki: "Cal Orck'o",
+    pais: "Sucre, Bolivia",
+    era: "Cretácico",
+    color: "#3aaa30",
+    lat: -19.003,
+    lng: -65.237,
+    emoji: "👣",
+    desc: "Una pared casi vertical con 12.092 huellas de dinosaurio repartidas en 465 rastros. Era la orilla de un lago; los movimientos de la corteza terrestre la levantaron.",
+    hallazgos: [
+      { e: "🦕", t: "Rastros de saurópodos" },
+      { e: "🦖", t: "Rastros de terópodos" },
+      { e: "🦴", t: "Huellas de anquilosaurios y ornitópodos" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Cal_Orck%27o",
+    linkText: "Wikipedia"
+  },
+  {
+    id: 50,
+    nombre: "Berlin–Ichthyosaur",
+    wiki: "Berlin–Ichthyosaur State Park",
+    pais: "Nevada, EE.UU.",
+    era: "Triásico",
+    color: "#c85030",
+    lat: 38.875,
+    lng: -117.59,
+    emoji: "🐋",
+    desc: "En estas montañas, a 2.100 m de altura, hubo un océano hace unos 227 millones de años. Los ictiosaurios gigantes se conservan donde aparecieron.",
+    hallazgos: [
+      { e: "🐋", t: "Shonisaurus popularis: al menos 37 ejemplares" }
+    ],
+    link: "https://en.wikipedia.org/wiki/Berlin%E2%80%93Ichthyosaur_State_Park",
+    linkText: "Wikipedia"
+  }
 ];
 
 // ============================================
@@ -2955,7 +4477,7 @@ const TRADUCCIONES = {
     home_card_timeline_titulo:   "Timeline Geológico",
     home_card_timeline_desc:     "Explora los 17 períodos de la historia de la Tierra en un globo 3D interactivo.",
     home_card_fossilmap_titulo:  "Mapa de Yacimientos",
-    home_card_fossilmap_desc:    "Localiza los 38 yacimientos paleontológicos más importantes del mundo.",
+    home_card_fossilmap_desc:    "Localiza los 50 yacimientos paleontológicos más importantes del mundo.",
 
     explorer_label:       "Animal Explorer",
     explorer_titulo:      "Buscador de Animales",
@@ -3091,7 +4613,7 @@ const TRADUCCIONES = {
     home_card_timeline_titulo:   "Chronologie Géologique",
     home_card_timeline_desc:     "Explore les 17 périodes de l'histoire de la Terre sur un globe 3D interactif.",
     home_card_fossilmap_titulo:  "Carte des Sites Fossiles",
-    home_card_fossilmap_desc:    "Localise les 38 sites paléontologiques les plus importants du monde.",
+    home_card_fossilmap_desc:    "Localise les 50 sites paléontologiques les plus importants du monde.",
     
     explorer_label:       "Explorateur d'Animaux",
     explorer_titulo:      "Recherche d'Animaux",
