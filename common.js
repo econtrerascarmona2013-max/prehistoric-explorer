@@ -153,7 +153,7 @@ window.compartir = function (titulo) {
       [dos('Animales', 'Animaux'), ANIMALES.filter(function (a) { return coincideAnimal(a, q); }).map(function (a) { return [trAnimal(a).nombre, a.cientifico, r + 'explorer/index.html?id=' + a.id, iconoAnimal(a)]; })],
       [dos('Yacimientos', 'Sites fossiles'), YACIMIENTOS.filter(function (y) { var f = trYacimiento(y); return coincide(q, y.nombre) || coincide(q, f.nombre + ' · ' + f.pais); }).map(function (y) { y = trYacimiento(y); return [y.nombre, y.pais, r + 'fossilmap/index.html?id=' + y.id, 'map-pin']; })],
       [dos('Noticias', 'Actualités'), NOTICIAS.map(trNoticia).filter(function (n) { return coincide(q, n.titulo); }).map(function (n) { return [n.titulo, n.fecha, r + 'news/index.html?q=' + encodeURIComponent(n.titulo), 'newspaper']; })],
-      [dos('Libros', 'Livres'), LIBROS_DATA.filter(function (l) { return coincide(q, l.titulo + ' · ' + l.autor); }).map(function (l) { return [l.titulo, l.autor, r + 'books/index.html?id=' + l.id, 'book-open']; })]
+      [dos('Libros', 'Livres'), LIBROS_DATA.filter(function (l) { return coincide(q, l.titulo + ' · ' + l.autor); }).map(function (l) { return [l.titulo, getLang() === 'fr' ? trLibro(l).autor : l.autor, r + 'books/index.html?id=' + l.id, 'book-open']; })]
     ].filter(function (g) { return g[1].length; });
     if (!q.trim()) return '<p class="global-vacio">' + dos('Escribe el nombre de un animal, un lugar, una noticia o un libro.', "Écris le nom d'un animal, d'un lieu, d'une actualité ou d'un livre.") + '</p>';
     if (!grupos.length) return '<p class="global-vacio">' + dos('No hay nada con ese nombre.', 'Aucun résultat pour ce nom.') + '</p>';

@@ -26,7 +26,7 @@ const ANIMALES = [
     tamaño: "12–13 m",
     peso: "8.000–14.000 kg",
     habitat: "Bosques y llanuras de América del Norte",
-    lugarFosil: "Wyoming, EE.UU.",
+    lugarFosil: "Wyoming, EE. UU.",
     añoDescubrimiento: 1902,
     cientifico2: "Barnum Brown",
     descripcion: "El depredador terrestre más icónico. Tenía la mordida más potente de cualquier animal terrestre conocido: hasta 57.000 N.",
@@ -93,12 +93,12 @@ const ANIMALES = [
     wiki: "Triceratops horridus",
     emoji: "🦕",
     estado: "extinto",
-    periodo: "Cretácico tardío (68-66 Ma)",
+    periodo: "Cretácico tardío (68–66 Ma)",
     dieta: "Herbívoro",
     tamaño: "9 m de largo",
-    peso: "6.000-12.000 kg",
+    peso: "6.000–12.000 kg",
     habitat: "Llanuras forestales de América del Norte",
-    lugarFosil: "Colorado, EE.UU.",
+    lugarFosil: "Colorado, EE. UU.",
     añoDescubrimiento: 1889,
     cientifico2: "Othniel Charles Marsh",
     descripcion: "Ceratopsio con tres cuernos y gran gola ósea. Coexistió con T. rex y es uno de los dinosaurios más reconocibles.",
@@ -117,15 +117,15 @@ const ANIMALES = [
     wiki: "Quetzalcoatlus northropi",
     emoji: "🦅",
     estado: "extinto",
-    periodo: "Cretácico tardío (68-66 Ma)",
+    periodo: "Cretácico tardío (68–66 Ma)",
     dieta: "Carnívoro/Piscívoro",
     tamaño: "Envergadura alar de 10–12 m",
     peso: "~200–250 kg (estimado)",
     habitat: "Zonas interiores, humedales y llanuras semiáridas de América del Norte",
-    lugarFosil: "Texas, EE.UU.",
+    lugarFosil: "Texas, EE. UU.",
     añoDescubrimiento: 1971,
     cientifico2: "Douglas A. Lawson",
-    descripcion: "El animal volador más grande conocido, un pterosaurio azdárquido con cuello largo y pico sin dientes, que probablemente se alimentaba en tierra firme similar a las cigüeñas modernas.",
+    descripcion: "El animal volador más grande conocido, un pterosaurio azdárquido con cuello largo y pico sin dientes, que probablemente buscaba comida andando, como las cigüeñas.",
     clasificacion: ["Pterosauria", "Azhdarchidae", "Carnívoro"],
     significado: "Por Quetzalcóatl, el dios serpiente emplumada de los aztecas",
     datos: [
@@ -170,7 +170,7 @@ const ANIMALES = [
     tamaño: "9 m de largo",
     peso: "5.000 kg",
     habitat: "Llanuras y bosques abiertos",
-    lugarFosil: "Colorado, EE.UU.",
+    lugarFosil: "Colorado, EE. UU.",
     añoDescubrimiento: 1877,
     cientifico2: "Othniel Charles Marsh",
     descripcion: "Dinosaurio herbívoro con grandes placas óseas en la espalda y una cola con cuatro espinas defensivas llamadas thagomizer.",
@@ -194,7 +194,7 @@ const ANIMALES = [
     tamaño: "18–22 m de largo",
     peso: "28.000–47.000 kg",
     habitat: "Bosques y llanuras cercanas a ríos",
-    lugarFosil: "Colorado, EE.UU.",
+    lugarFosil: "Colorado, EE. UU.",
     añoDescubrimiento: 1903,
     cientifico2: "Elmer Riggs",
     descripcion: "Gran dinosaurio saurópodo con cuello muy largo y patas delanteras más largas que las traseras, lo que le daba una postura inclinada hacia arriba.",
@@ -202,7 +202,7 @@ const ANIMALES = [
     significado: "Lagarto con brazos",
     datos: [
       "Muchas imágenes famosas de Brachiosaurus muestran en realidad a Giraffatitan, un pariente africano separado como género propio en 2009.",
-      "Sus patas delanteras eran más largas que las traseras, al revés que en casi todos los saurópodos.",
+      "En casi todos los demás saurópodos ocurre al revés: las patas largas son las de atrás.",
       "El ejemplar con el que se nombró la especie aún no había terminado de crecer."
     ]
   },
@@ -237,12 +237,12 @@ const ANIMALES = [
     wiki: "Ankylosaurus magniventris",
     emoji: "🦕",
     estado: "extinto",
-    periodo: "Cretácico tardío (68-66 Ma)",
+    periodo: "Cretácico tardío (68–66 Ma)",
     dieta: "Herbívoro",
     tamaño: "7 m de largo",
     peso: "6.000 kg",
     habitat: "Llanuras y bosques",
-    lugarFosil: "Montana, EE.UU.",
+    lugarFosil: "Montana, EE. UU.",
     añoDescubrimiento: 1906,
     cientifico2: "Barnum Brown",
     descripcion: "Dinosaurio herbívoro fuertemente acorazado con placas óseas por todo el cuerpo y una gran maza en la cola para defenderse de depredadores.",
@@ -266,7 +266,7 @@ const ANIMALES = [
     tamaño: "25,5 m de largo",
     peso: "15.000 kg",
     habitat: "Llanuras con vegetación abundante",
-    lugarFosil: "Colorado, EE.UU.",
+    lugarFosil: "Colorado, EE. UU.",
     añoDescubrimiento: 1877,
     cientifico2: "Othniel Charles Marsh",
     descripcion: "Saurópodo de cuello largo y cola extremadamente larga, utilizado posiblemente como látigo defensivo.",
@@ -288,9 +288,9 @@ const ANIMALES = [
     periodo: "Jurásico tardío (156–143 Ma)",
     dieta: "Carnívoro",
     tamaño: "7,5–9 m de largo",
-    peso: "2.000-3.000 kg",
+    peso: "2.000–3.000 kg",
     habitat: "Llanuras y bosques abiertos",
-    lugarFosil: "Utah, EE.UU.",
+    lugarFosil: "Utah, EE. UU.",
     añoDescubrimiento: 1877,
     cientifico2: "Othniel Charles Marsh",
     descripcion: "Gran dinosaurio terópodo depredador con fuertes mandíbulas y brazos relativamente largos con tres garras.",
@@ -309,12 +309,12 @@ const ANIMALES = [
     wiki: "Pachycephalosaurus wyomingensis",
     emoji: "🦕",
     estado: "extinto",
-    periodo: "Cretácico tardío (70-66 Ma)",
+    periodo: "Cretácico tardío (70–66 Ma)",
     dieta: "Herbívoro",
     tamaño: "4,5 m de largo",
     peso: "450 kg",
     habitat: "Bosques y llanuras",
-    lugarFosil: "Wyoming, EE.UU.",
+    lugarFosil: "Wyoming, EE. UU.",
     añoDescubrimiento: 1931,
     cientifico2: "Charles W. Gilmore",
     descripcion: "Dinosaurio herbívoro conocido por su cráneo extremadamente grueso y abombado, posiblemente utilizado en combates entre individuos.",
@@ -381,7 +381,7 @@ const ANIMALES = [
     wiki: "Compsognathus longipes",
     emoji: "🦖",
     estado: "extinto",
-    periodo: "Jurásico tardío (155-150 Ma)",
+    periodo: "Jurásico tardío (155–150 Ma)",
     dieta: "Carnívoro",
     tamaño: "1,05 m de largo",
     peso: "3 kg",
@@ -458,10 +458,10 @@ const ANIMALES = [
     tamaño: "3,4 m de largo",
     peso: "70–100 kg",
     habitat: "Bosques y llanuras",
-    lugarFosil: "Montana, EE.UU.",
+    lugarFosil: "Montana, EE. UU.",
     añoDescubrimiento: 1964,
     cientifico2: "John Ostrom",
-    descripcion: "Dinosaurio terópodo ágil con una gran garra curva en el pie utilizada para cazar. Su descubrimiento revolucionó la visión de los dinosaurios como animales lentos.",
+    descripcion: "Dinosaurio terópodo ágil con una gran garra curva en el pie utilizada para cazar. Pesaba más o menos como una persona.",
     clasificacion: ["Theropoda", "Dromaeosauridae", "Dinosauria", "Carnívoro"],
     significado: "Garra terrible",
     datos: [
@@ -506,7 +506,7 @@ const ANIMALES = [
     tamaño: "3 m de largo",
     peso: "250 kg",
     habitat: "Zonas pantanosas",
-    lugarFosil: "Texas, EE.UU.",
+    lugarFosil: "Texas, EE. UU.",
     añoDescubrimiento: 1878,
     cientifico2: "Edward Drinker Cope",
     descripcion: "Animal con una gran vela dorsal formada por espinas vertebrales, probablemente usada para regular la temperatura corporal. No era un dinosaurio sino un sinápsido, más emparentado con los mamíferos.",
@@ -725,7 +725,7 @@ const ANIMALES = [
     lugarFosil: "Dorset, Inglaterra",
     añoDescubrimiento: 1821,
     cientifico2: "Mary Anning",
-    descripcion: "Reptil marino con forma similar a un delfín moderno, resultado de la evolución convergente. Mary Anning y su hermano Joseph hallaron un célebre esqueleto de ictiosaurio en Lyme Regis hacia 1811-1812, cuando ella tenía unos 12 años.",
+    descripcion: "Reptil marino con forma similar a un delfín moderno, resultado de la evolución convergente. Mary Anning y su hermano Joseph hallaron un célebre esqueleto de ictiosaurio en Lyme Regis hacia 1811–1812, cuando ella tenía unos 12 años.",
     clasificacion: ["Reptilia", "Ichthyosauria", "Carnívoro"],
     significado: "Lagarto pez",
     datos: [
@@ -746,10 +746,10 @@ const ANIMALES = [
     tamaño: "Envergadura de 6–7 m",
     peso: "20–25 kg",
     habitat: "Costas y mares interiores de América del Norte",
-    lugarFosil: "Kansas, EE.UU.",
+    lugarFosil: "Kansas, EE. UU.",
     añoDescubrimiento: 1876,
     cientifico2: "Othniel Charles Marsh",
-    descripcion: "El pterosaurio más conocido, con una gran cresta ósea en la cabeza y sin dientes. Planeaba sobre el Mar de Niobrara cazando peces, similar a las fragatas actuales.",
+    descripcion: "El pterosaurio más conocido, con una gran cresta ósea en la cabeza y sin dientes. Planeaba sobre el Mar de Niobrara en busca de peces, como hacen hoy los albatros.",
     clasificacion: ["Pterosauria", "Pteranodontidae", "Piscívoro"],
     significado: "Ala sin dientes",
     datos: [
@@ -770,9 +770,9 @@ const ANIMALES = [
     tamaño: "1,7–2,5 m de largo",
     peso: "160–280 kg",
     habitat: "Praderas y bosques de América",
-    lugarFosil: "La Brea, California, EE.UU.",
-    añoDescubrimiento: 1842,
-    cientifico2: "Peter Wilhelm Lund",
+    lugarFosil: "La Brea, California, EE. UU.",
+    añoDescubrimiento: 1868,
+    cientifico2: "Joseph Leidy",
     descripcion: "El felino dientes de sable más famoso. Sus caninos superiores medían hasta 28 cm. Miles de especímenes han sido recuperados de los pozos de alquitrán de La Brea en Los Ángeles.",
     clasificacion: ["Mammalia", "Carnivora", "Felidae", "Carnívoro"],
     significado: "Diente cuchillo",
@@ -823,7 +823,7 @@ const ANIMALES = [
   "tamaño": "12–13 m",
   "peso": "6.000–8.000 kg (estimado)",
   "habitat": "Manglares y ríos del norte de África",
-  "lugarFosil": "Marruecos, Argelia y Egipto",
+  "lugarFosil": "Marruecos y Argelia",
   "añoDescubrimiento": 1925,
   "cientifico2": "Charles Depéret y Justin Savornin",
   "descripcion": "Su nombre significa «lagarto de dientes de tiburón». Tenía un cráneo de más de 1,5 m y dientes afilados como cuchillas.",
@@ -852,10 +852,10 @@ const ANIMALES = [
   "tamaño": "6–7 m",
   "peso": "~500 kg",
   "habitat": "Llanuras con ríos del oeste de Norteamérica",
-  "lugarFosil": "Utah, EE.UU.",
+  "lugarFosil": "Utah, EE. UU.",
   "añoDescubrimiento": 1991,
   "cientifico2": "James Kirkland",
-  "descripcion": "Uno de los mayores dromeosáuridos conocidos. Su garra en forma de hoz medía unos 24 cm y confirmó que los «raptores» podían ser enormes.",
+  "descripcion": "El mayor dromeosáurido conocido, la familia de Velociraptor. Su garra en forma de hoz medía unos 24 cm y confirmó que los «raptores» podían ser enormes.",
   "clasificacion": [
     "Theropoda",
     "Dromaeosauridae",
@@ -864,7 +864,7 @@ const ANIMALES = [
   ],
   "significado": "Depredador de Utah",
   "datos": [
-    "Es el mayor dromeosáurido conocido.",
+    "Su nombre rinde homenaje, entre otros, a John Ostrom, que estudió a Deinonychus.",
     "Se han encontrado restos de individuos de distintas edades.",
     "Vivió decenas de millones de años antes que Velociraptor."
   ]
@@ -968,10 +968,10 @@ const ANIMALES = [
   "tamaño": "3 m",
   "peso": "15–25 kg",
   "habitat": "Llanuras con ríos del oeste de Pangea",
-  "lugarFosil": "Nuevo México, EE.UU.",
+  "lugarFosil": "Nuevo México, EE. UU.",
   "añoDescubrimiento": 1881,
   "cientifico2": "David Baldwin",
-  "descripcion": "Dinosaurio ligero y ágil, de huesos huecos. En Ghost Ranch se halló un depósito con cientos de esqueletos juntos.",
+  "descripcion": "Dinosaurio ligero y ágil, de huesos huecos. En Ghost Ranch se halló un depósito con quizá más de mil individuos juntos.",
   "clasificacion": [
     "Theropoda",
     "Coelophysidae",
@@ -1112,7 +1112,7 @@ const ANIMALES = [
   "tamaño": "9 m",
   "peso": "3.000–4.000 kg",
   "habitat": "Llanuras de América del Norte",
-  "lugarFosil": "Montana, EE.UU.",
+  "lugarFosil": "Montana, EE. UU.",
   "añoDescubrimiento": 1978,
   "cientifico2": "Jack Horner y Bob Makela",
   "descripcion": "Su nombre significa «buena madre lagarto». Sus nidos con crías demostraron que algunos dinosaurios cuidaban de sus pequeños.",
@@ -1155,7 +1155,7 @@ const ANIMALES = [
   "datos": [
     "Tenía dos dedos en cada mano, buen olfato y visión frontal.",
     "El yacimiento con muchos individuos juntos lo descubrió Barnum Brown en 1910.",
-    "Era bastante más pequeño que el T. rex."
+    "Vivió unos pocos millones de años antes que el T. rex."
   ]
 },
 {
@@ -1228,7 +1228,7 @@ const ANIMALES = [
   "tamaño": "~7 m",
   "peso": "~400 kg",
   "habitat": "Llanuras con ríos del oeste de Pangea",
-  "lugarFosil": "Arizona, EE.UU.",
+  "lugarFosil": "Arizona, EE. UU.",
   "añoDescubrimiento": 1940,
   "cientifico2": "Jesse Williams y Samuel Welles",
   "descripcion": "Tenía dos crestas finas sobre el cráneo. La gola y el veneno que muestra «Parque Jurásico» son invención de la película.",
@@ -1257,7 +1257,7 @@ const ANIMALES = [
   "tamaño": "21–23 m",
   "peso": "16.000–22.000 kg",
   "habitat": "Llanuras con ríos de América del Norte",
-  "lugarFosil": "Colorado, Utah y Wyoming, EE.UU.",
+  "lugarFosil": "Colorado, Utah y Wyoming, EE. UU.",
   "añoDescubrimiento": 1877,
   "cientifico2": "Othniel Charles Marsh",
   "descripcion": "Su nombre significa «lagarto engañoso». Marsh bautizó también «Brontosaurus»; durante un siglo se consideró un nombre sobrante y un estudio de 2015 lo rescató como género distinto.",
@@ -1394,7 +1394,7 @@ const ANIMALES = [
   "id": 54,
   "nombre": "Liopleurodon",
   "cientifico": "Liopleurodon ferox",
-  "wiki": "Liopleurodon",
+  "wiki": "Liopleurodon;File:Liopleurodon ferox 2.jpg",
   "emoji": "🦎",
   "estado": "extinto",
   "periodo": "Jurásico medio-tardío (166–155 Ma)",
@@ -1431,7 +1431,7 @@ const ANIMALES = [
   "tamaño": "10 m",
   "peso": "~2.000 kg (estimado)",
   "habitat": "Mar interior occidental de Norteamérica",
-  "lugarFosil": "Kansas, EE.UU.",
+  "lugarFosil": "Kansas, EE. UU.",
   "añoDescubrimiento": 1867,
   "cientifico2": "Theophilus Turner y Edward Cope",
   "descripcion": "Plesiosaurio con unas 72 vértebras en el cuello. Cope lo reconstruyó con la cabeza en el extremo de la cola, un error que alimentó su rivalidad con Marsh.",
@@ -1489,7 +1489,7 @@ const ANIMALES = [
   "tamaño": "3,4–6 m",
   "peso": "~1.000 kg (estimado)",
   "habitat": "Mares someros del Devónico",
-  "lugarFosil": "Ohio, EE.UU.",
+  "lugarFosil": "Ohio, EE. UU.",
   "añoDescubrimiento": 1873,
   "cientifico2": "John Strong Newberry",
   "descripcion": "Pez acorazado sin dientes: en su lugar tenía placas óseas afiladas en las mandíbulas que cortaban como tijeras.",
@@ -1547,7 +1547,7 @@ const ANIMALES = [
   "tamaño": "17–20 m",
   "peso": "hasta 15.000 kg (estimado)",
   "habitat": "Mares cálidos del Eoceno",
-  "lugarFosil": "EE.UU. y Egipto (Wadi Al-Hitan)",
+  "lugarFosil": "EE. UU. y Egipto (Wadi Al-Hitan)",
   "añoDescubrimiento": 1834,
   "cientifico2": "Richard Harlan",
   "descripcion": "Ballena primitiva de cuerpo alargado como una serpiente y con diminutas patas traseras. Se creyó un reptil marino, de ahí su nombre «lagarto rey».",
@@ -1821,7 +1821,7 @@ const ANIMALES = [
   "significado": "Hydrodamalis gigas: «vaca de agua gigante»",
   "datos": [
     "Casi todo lo que se sabe de su comportamiento lo escribió Steller tras naufragar en la isla de Bering.",
-    "Desapareció unos 27 años después de que los europeos la descubrieran.",
+    "Vivía en grupos cerca de la orilla y era muy lenta, lo que facilitó su caza.",
     "Era pariente del dugongo, que mide unos 3 m."
   ]
 },
@@ -1953,7 +1953,7 @@ const ANIMALES = [
     tamaño: "5,3–7 m",
     peso: "400–700 kg (estimado)",
     habitat: "Llanuras con ríos de Norteamérica y Europa",
-    lugarFosil: "Garden Park, Colorado, EE.UU.",
+    lugarFosil: "Garden Park, Colorado, EE. UU.",
     añoDescubrimiento: 1883,
     cientifico2: "Marshall Felch y Othniel Charles Marsh",
     descripcion: "Terópodo con un cuerno sobre la nariz y dos crestas delante de los ojos. Convivió con Allosaurus, que era más abundante.",
@@ -1978,7 +1978,7 @@ const ANIMALES = [
     tamaño: "15–18 m",
     peso: "8.000–17.000 kg",
     habitat: "Llanuras con ríos del oeste de Norteamérica",
-    lugarFosil: "Formación Morrison, Colorado, EE.UU.",
+    lugarFosil: "Formación Morrison, Colorado, EE. UU.",
     añoDescubrimiento: 1877,
     cientifico2: "Oramel Lucas y Edward Drinker Cope",
     descripcion: "El dinosaurio más común de la Formación Morrison: se conocen más de 530 ejemplares. Tenía un cráneo corto y robusto y dientes en forma de cuchara.",
@@ -2053,7 +2053,7 @@ const ANIMALES = [
     tamaño: "9–12 m",
     peso: "~5.600 kg",
     habitat: "Llanuras costeras del oeste de Norteamérica",
-    lugarFosil: "Alberta, Canadá, y Wyoming, EE.UU.",
+    lugarFosil: "Alberta, Canadá, y Wyoming, EE. UU.",
     añoDescubrimiento: 1917,
     cientifico2: "Lawrence Lambe",
     descripcion: "Gran hadrosaurio de pico ancho que convivió con T. rex y Triceratops hasta el final del Cretácico.",
@@ -2303,7 +2303,7 @@ const ANIMALES = [
     tamaño: "13–15 m",
     peso: "~20.000–30.000 kg (estimado)",
     habitat: "Océano que cubría Nevada",
-    lugarFosil: "Formación Luning, Nevada, EE.UU.",
+    lugarFosil: "Formación Luning, Nevada, EE. UU.",
     añoDescubrimiento: 1928,
     cientifico2: "Siemon Muller y Charles Camp",
     descripcion: "Ictiosaurio gigante del Triásico. En Nevada aparecieron restos de al menos 37 individuos.",
@@ -2328,7 +2328,7 @@ const ANIMALES = [
     tamaño: "4,6 m",
     peso: "2.200–3.200 kg",
     habitat: "Mar interior de Norteamérica",
-    lugarFosil: "Dakota del Sur, EE.UU.",
+    lugarFosil: "Dakota del Sur, EE. UU.",
     añoDescubrimiento: 1895,
     cientifico2: "George Wieland",
     descripcion: "La mayor tortuga que se conoce. En lugar de un caparazón rígido tenía una cubierta parecida al cuero.",
@@ -3637,13 +3637,13 @@ const NOTICIAS = [
   },
   {
     id: 48,
-    titulo: "Unas huellas australianas adelantan el origen de los animales terrestres",
+    titulo: "Unas huellas australianas: el grupo de reptiles y mamíferos es más antiguo de lo que se creía",
     wiki: "Amniote",
     fecha: "Mayo 2025",
     fuente: "Nature",
     url: "https://doi.org/10.1038/s41586-025-08884-5",
     categoria: "descubrimiento",
-    resumen: "Son pisadas con garras de un animal parecido a un reptil, de principios del Carbonífero. Atrasan en el tiempo entre 35 y 40 millones de años el origen del grupo que incluye a reptiles, aves y mamíferos."
+    resumen: "Son pisadas con garras de un animal parecido a un reptil, de principios del Carbonífero. Indican que el grupo que incluye a reptiles, aves y mamíferos surgió entre 35 y 40 millones de años antes de lo que se pensaba."
   },
   {
     id: 49,
@@ -3894,40 +3894,40 @@ const NOTICIAS = [
 const YACIMIENTOS = [
   {
     id: 1,
-    nombre: "Hell Creek Formation",
+    nombre: "Formación Hell Creek",
     wiki: "Hell Creek Formation",
-    pais: "Montana, EE.UU.",
+    pais: "Montana, EE. UU.",
     era: "Cretácico",
     color: "#3aaa30",
     lat: 47.3, lng: -106.5,
     emoji: "🦖",
-    desc: "Uno de los yacimientos más famosos del mundo. Datado en 66-68 Ma, preserva la fauna del final del Cretácico justo antes del impacto del asteroide.",
+    desc: "Uno de los yacimientos más famosos del mundo. Datado en 66–68 Ma, conserva la fauna del final del Cretácico justo antes del impacto del asteroide.",
     hallazgos: [
-      { e: "🦖", t: "Tyrannosaurus rex: múltiples especímenes completos" },
-      { e: "🦕", t: "Triceratops horridus: cráneo y esqueleto completo" },
-      { e: "🦕", t: "Edmontosaurus: hadrosauro gigante" },
+      { e: "🦖", t: "Tyrannosaurus rex: varios ejemplares muy completos" },
+      { e: "🦕", t: "Triceratops horridus: cráneos y esqueletos" },
+      { e: "🦕", t: "Edmontosaurus: hadrosaurio gigante" },
       { e: "🦴", t: "Ankylosaurus magniventris" }
     ],
-    link: "https://en.wikipedia.org/wiki/Hell_Creek_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_Hell_Creek",
     linkText: "Wikipedia"
   },
   {
     id: 2,
-    nombre: "Solnhofen Limestone",
+    nombre: "Calizas de Solnhofen",
     wiki: "Solnhofen Limestone",
     pais: "Baviera, Alemania",
     era: "Jurásico",
     color: "#2a9a40",
     lat: 48.9, lng: 11.0,
     emoji: "🐦",
-    desc: "Calizas de aguas poco profundas del Jurásico tardío (~150 Ma). La excepcional preservación permite ver impresiones de plumas y tejidos blandos.",
+    desc: "Calizas de aguas poco profundas del Jurásico tardío (~150 Ma). Se conservan tan bien que se ven impresiones de plumas y tejidos blandos.",
     hallazgos: [
-      { e: "🐦", t: "Archaeopteryx lithographica: el fósil más famoso del mundo" },
-      { e: "🦅", t: "Rhamphorhynchus: pterosaurio con cola larga" },
-      { e: "🐟", t: "Peces y medusas preservados en detalle" },
+      { e: "🐦", t: "Archaeopteryx lithographica: uno de los fósiles más famosos del mundo" },
+      { e: "🦅", t: "Rhamphorhynchus: pterosaurio de cola larga" },
+      { e: "🐟", t: "Peces y medusas conservados con todo detalle" },
       { e: "🦎", t: "Compsognathus longipes: dinosaurio pequeño" }
     ],
-    link: "https://en.wikipedia.org/wiki/Solnhofen_Limestone",
+    link: "https://es.wikipedia.org/wiki/Caliza_de_Solnhofen",
     linkText: "Wikipedia"
   },
   {
@@ -3939,33 +3939,33 @@ const YACIMIENTOS = [
     color: "#c8a030",
     lat: 51.4, lng: -116.5,
     emoji: "🦐",
-    desc: "Patrimonio Mundial UNESCO. Pizarras del Cámbrico Medio (~508 Ma) con preservación extraordinaria de tejidos blandos. Ventana única a la Explosión Cámbrica.",
+    desc: "Patrimonio Mundial de la UNESCO. Pizarras del Cámbrico medio (~508 Ma) que conservan los tejidos blandos. Es una de las mejores ventanas a la explosión cámbrica.",
     hallazgos: [
-      { e: "🦑", t: "Anomalocaris: mayor depredador del Cámbrico" },
-      { e: "🐌", t: "Hallucigenia: criatura con espinas en la espalda" },
-      { e: "👁️", t: "Opabinia: 5 ojos y garra frontal" },
+      { e: "🦑", t: "Anomalocaris: gran depredador del Cámbrico" },
+      { e: "🐌", t: "Hallucigenia: animal con espinas en la espalda" },
+      { e: "👁️", t: "Opabinia: cinco ojos y una trompa con pinza" },
       { e: "🦀", t: "Marrella splendens: el fósil más abundante del sitio" }
     ],
     link: "https://burgess-shale.rom.on.ca/",
-    linkText: "Parks Canada"
+    linkText: "Royal Ontario Museum"
   },
   {
     id: 4,
-    nombre: "Gobi Desert: Flaming Cliffs",
+    nombre: "Desierto del Gobi: Acantilados Llameantes",
     wiki: "Flaming Cliffs",
     pais: "Ömnögovi, Mongolia",
     era: "Cretácico",
     color: "#3aaa30",
-    lat: 44.1, lng: 100.5,
+    lat: 44.1, lng: 103.73,
     emoji: "🥚",
-    desc: "Bayanzag: los Acantilados en Llamas. Roy Chapman Andrews descubrió aquí los primeros nidos de huevos de dinosaurio en 1923. Formación Djadokhta, 75 Ma.",
+    desc: "Los mongoles lo llaman Bayanzag. En 1923, el equipo de Roy Chapman Andrews encontró aquí los primeros nidos reconocidos como de dinosaurio. Sus rocas tienen unos 75 millones de años.",
     hallazgos: [
-      { e: "🥚", t: "Primeros nidos de huevos de dinosaurio descubiertos" },
-      { e: "🦖", t: "Velociraptor mongoliensis: espécimen original" },
-      { e: "🦕", t: "Protoceratops: ceratópsido primitivo abundante" },
+      { e: "🥚", t: "Primeros nidos reconocidos como de dinosaurio" },
+      { e: "🦖", t: "Velociraptor mongoliensis: el primer ejemplar" },
+      { e: "🦕", t: "Protoceratops: pequeño ceratopsio muy abundante" },
       { e: "🦴", t: "Oviraptor philoceratops" }
     ],
-    link: "https://en.wikipedia.org/wiki/Flaming_Cliffs",
+    link: "https://es.wikipedia.org/wiki/Acantilados_Llameantes",
     linkText: "Wikipedia"
   },
   {
@@ -3977,33 +3977,33 @@ const YACIMIENTOS = [
     color: "#3aaa30",
     lat: 41.5, lng: 120.8,
     emoji: "🐦",
-    desc: "Yacimientos del Cretácico inferior (~130 Ma) con preservación excepcional de plumas. Revolucionó la comprensión de la evolución de las aves desde los dinosaurios.",
+    desc: "Yacimientos del Cretácico inferior (~130–120 Ma) donde las plumas se conservaron muy bien. Cambiaron lo que se sabía del paso de los dinosaurios a las aves.",
     hallazgos: [
-      { e: "🐦", t: "Microraptor gui: dinosaurio con 4 alas emplumadas" },
-      { e: "🦖", t: "Sinosauropteryx: primer dinosaurio con plumas confirmadas" },
-      { e: "🌸", t: "Archaefructus: primera planta con flores" },
-      { e: "🦎", t: "Psittacosaurus: ceratópsido primitivo" }
+      { e: "🐦", t: "Microraptor gui: dinosaurio con cuatro alas emplumadas" },
+      { e: "🦖", t: "Sinosauropteryx: el primer dinosaurio no aviano en el que se vieron plumas" },
+      { e: "🌸", t: "Archaefructus: una de las primeras plantas con flores" },
+      { e: "🦎", t: "Psittacosaurus: pariente antiguo de Triceratops" }
     ],
-    link: "https://en.wikipedia.org/wiki/Yixian_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_de_Yixian",
     linkText: "Wikipedia"
   },
   {
     id: 6,
-    nombre: "Morrison Formation",
+    nombre: "Formación Morrison",
     wiki: "Morrison Formation",
-    pais: "Wyoming/Colorado, EE.UU.",
+    pais: "Wyoming/Colorado, EE. UU.",
     era: "Jurásico",
     color: "#2a9a40",
     lat: 41.8, lng: -108.5,
     emoji: "🦕",
-    desc: "La formación jurásica más productiva de Norteamérica. 150 Ma, se extiende por 13 estados. Fue el epicentro de la Bone Wars entre Cope y Marsh en el siglo XIX.",
+    desc: "Las rocas jurásicas con más dinosaurios de Norteamérica: tienen unos 150 Ma y se extienden por 13 estados. Aquí se libró gran parte de la «Guerra de los Huesos» entre Cope y Marsh en el siglo XIX.",
     hallazgos: [
-      { e: "🦕", t: "Diplodocus longus: saurópodo de 27m" },
-      { e: "🦕", t: "Brachiosaurus altithorax: cuello de 9m de altura" },
-      { e: "🦖", t: "Allosaurus fragilis: mayor depredador del Jurásico" },
-      { e: "🦕", t: "Stegosaurus armatus" }
+      { e: "🦕", t: "Diplodocus: saurópodo de unos 25 m" },
+      { e: "🦕", t: "Brachiosaurus altithorax: saurópodo de patas delanteras muy altas" },
+      { e: "🦖", t: "Allosaurus fragilis: el gran carnívoro más común de la zona" },
+      { e: "🦕", t: "Stegosaurus stenops" }
     ],
-    link: "https://en.wikipedia.org/wiki/Morrison_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_Morrison",
     linkText: "Wikipedia"
   },
   {
@@ -4013,16 +4013,16 @@ const YACIMIENTOS = [
     pais: "Lindi, Tanzania",
     era: "Jurásico",
     color: "#2a9a40",
-    lat: -10.0, lng: 39.0,
+    lat: -9.7, lng: 39.2,
     emoji: "🦕",
-    desc: "El yacimiento jurásico más importante de África. Expediciones alemanas (1909-1913) extrajeron 225 toneladas de fósiles. El Giraffatitan del Museo de Berlín proviene de aquí.",
+    desc: "El yacimiento jurásico más importante de África. Expediciones alemanas (1909–1913) extrajeron 225 toneladas de fósiles. El Giraffatitan del Museo de Berlín proviene de aquí.",
     hallazgos: [
       { e: "🦕", t: "Giraffatitan brancai: esqueleto completo en el Museum für Naturkunde" },
       { e: "🦕", t: "Dicraeosaurus hansemanni: saurópodo con espinas" },
       { e: "🦖", t: "Elaphrosaurus bambergi: terópodo esbelto" },
       { e: "🦴", t: "Kentrosaurus aethiopicus: estegosáurido africano" }
     ],
-    link: "https://en.wikipedia.org/wiki/Tendaguru_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_Tendaguru",
     linkText: "Wikipedia"
   },
   {
@@ -4032,9 +4032,9 @@ const YACIMIENTOS = [
     pais: "San Juan, Argentina",
     era: "Triásico",
     color: "#c85030",
-    lat: -29.9, lng: -67.9,
+    lat: -30.1, lng: -67.9,
     emoji: "🦖",
-    desc: "Patrimonio Mundial UNESCO. Formación del Triásico tardío (~231 Ma) con algunos de los dinosaurios más primitivos conocidos. El yacimiento triásico más completo del mundo.",
+    desc: "Patrimonio Mundial de la UNESCO. Formación del Triásico tardío (~231 Ma) con algunos de los dinosaurios más primitivos conocidos.",
     hallazgos: [
       { e: "🦖", t: "Eoraptor lunensis: uno de los primeros dinosaurios conocidos" },
       { e: "🦖", t: "Herrerasaurus ischigualastensis: dinosaurio carnívoro primitivo" },
@@ -4046,14 +4046,14 @@ const YACIMIENTOS = [
   },
   {
     id: 9,
-    nombre: "Messel Pit",
+    nombre: "Messel",
     wiki: "Messel Pit",
     pais: "Hesse, Alemania",
     era: "Cenozoico",
     color: "#5a8aaa",
     lat: 49.9, lng: 8.75,
     emoji: "🐴",
-    desc: "Patrimonio Mundial UNESCO. Antiguo lago volcánico del Eoceno (~47 Ma) con preservación excepcional. El contenido estomacal, piel y pelo de los animales están preservados.",
+    desc: "Patrimonio Mundial de la UNESCO. Antiguo lago volcánico del Eoceno (~47 Ma) donde los animales se conservan con piel, pelo y hasta la comida en el estómago.",
     hallazgos: [
       { e: "🐴", t: "Propalaeotherium: caballo primitivo del tamaño de un zorro" },
       { e: "🐍", t: "Eoconstrictor: serpiente que detectaba el calor" },
@@ -4065,38 +4065,38 @@ const YACIMIENTOS = [
   },
   {
     id: 10,
-    nombre: "Ediacara Hills",
+    nombre: "Colinas de Ediacara",
     wiki: "Ediacara Hills",
     pais: "Australia del Sur, Australia",
-    era: "Paleozoico",
-    color: "#c8a030",
-    lat: -31.2, lng: 138.6,
+    era: "Precámbrico",
+    color: "#9a78c0",
+    lat: -30.82, lng: 138.14,
     emoji: "🫧",
-    desc: "El yacimiento que dio nombre al período Ediacárico (~550 Ma). Aquí se descubrieron los primeros organismos multicelulares complejos conocidos, la Biota de Ediacara.",
+    desc: "El lugar que dio nombre al período Ediacárico (~550 Ma). Aquí se encontraron algunos de los primeros seres vivos grandes y complejos que se conocen, la biota de Ediacara.",
     hallazgos: [
-      { e: "🫧", t: "Dickinsonia costata: organismo enigmático de hasta 1m" },
+      { e: "🫧", t: "Dickinsonia costata: organismo enigmático de más de 1 m" },
       { e: "🫧", t: "Charniodiscus: organismo similar a una hoja" },
-      { e: "🫧", t: "Spriggina floundersi: posible ancestro de los artrópodos" },
+      { e: "🫧", t: "Spriggina floundersi: posible pariente de los artrópodos" },
       { e: "🫧", t: "Tribrachidium: organismo con simetría triple" }
     ],
-    link: "https://en.wikipedia.org/wiki/Ediacara_Hills",
+    link: "https://es.wikipedia.org/wiki/Yacimiento_de_Ediacara",
     linkText: "Wikipedia"
   },
   {
     id: 11,
     nombre: "La Brea Tar Pits",
     wiki: "La Brea Tar Pits",
-    pais: "California, EE.UU.",
+    pais: "California, EE. UU.",
     era: "Cenozoico",
     color: "#5a8aaa",
     lat: 34.06, lng: -118.36,
     emoji: "🐆",
-    desc: "Depósitos de alquitrán del Pleistoceno (10.000-50.000 años) en pleno Los Ángeles. Más de 3,5 millones de fósiles extraídos, incluida la mayor colección de megafauna del Pleistoceno.",
+    desc: "Pozos de asfalto del Pleistoceno (10.000–50.000 años) en pleno Los Ángeles. Se han sacado más de 3,5 millones de fósiles, entre ellos una enorme colección de grandes mamíferos.",
     hallazgos: [
-      { e: "🐆", t: "Smilodon fatalis: diente de sable más completo del mundo" },
+      { e: "🐆", t: "Smilodon fatalis: miles de ejemplares de este dientes de sable" },
       { e: "🦁", t: "Panthera atrox: león americano extinto" },
       { e: "🦣", t: "Mammuthus columbi: mamut colombino" },
-      { e: "🦅", t: "Teratornis merriami: ave voladora de 3,5m de envergadura" }
+      { e: "🦅", t: "Teratornis merriami: ave voladora de 3,5 m de envergadura" }
     ],
     link: "https://tarpits.org",
     linkText: "La Brea Tar Pits"
@@ -4110,9 +4110,9 @@ const YACIMIENTOS = [
     color: "#3aaa30",
     lat: 50.75, lng: -111.5,
     emoji: "🦕",
-    desc: "Patrimonio Mundial UNESCO. Badlands de Alberta con la mayor concentración de fósiles del Cretácico tardío (~75 Ma). Más de 40 especies de dinosaurios identificadas.",
+    desc: "Patrimonio Mundial de la UNESCO. Uno de los lugares con más fósiles del Cretácico tardío (~75 Ma): se han identificado más de 40 especies de dinosaurios.",
     hallazgos: [
-      { e: "🦕", t: "Centrosaurus apertus: ceratópsido en manada" },
+      { e: "🦕", t: "Centrosaurus apertus: ceratopsio que vivía en manadas" },
       { e: "🦖", t: "Gorgosaurus libratus: tiranosáurido" },
       { e: "🦴", t: "Corythosaurus casuarius: hadrosáurido con cresta" },
       { e: "🦕", t: "Styracosaurus albertensis" }
@@ -4129,31 +4129,31 @@ const YACIMIENTOS = [
     color: "#c8a030",
     lat: 24.7, lng: 102.9,
     emoji: "🦑",
-    desc: "Patrimonio Mundial UNESCO. Pizarras del Cámbrico Inferior (~520 Ma), 10 Ma más antiguo que Burgess Shale. Preserva la diversificación animal más temprana conocida.",
+    desc: "Patrimonio Mundial de la UNESCO. Rocas del Cámbrico temprano (~518 Ma), unos 10 millones de años más antiguas que Burgess Shale. Enseñan los comienzos de la variedad animal.",
     hallazgos: [
-      { e: "🐟", t: "Myllokunmingia: posible pez más primitivo conocido" },
+      { e: "🐟", t: "Myllokunmingia: uno de los peces más antiguos" },
       { e: "🦑", t: "Amplectobelua: pariente de Anomalocaris" },
-      { e: "👁️", t: "Fuxianhuia: artrópodo primitivo con cerebro preservado" },
-      { e: "🦴", t: "Haikouichthys: vertebrado más antiguo conocido" }
+      { e: "👁️", t: "Fuxianhuia: artrópodo primitivo que conserva restos del cerebro" },
+      { e: "🦴", t: "Haikouichthys: uno de los vertebrados más antiguos que se conocen" }
     ],
     link: "https://whc.unesco.org/en/list/1388",
     linkText: "UNESCO"
   },
   {
     id: 14,
-    nombre: "Joggins Fossil Cliffs",
+    nombre: "Acantilados de Joggins",
     wiki: "Joggins Fossil Cliffs",
     pais: "Nova Scotia, Canadá",
     era: "Paleozoico",
     color: "#c8a030",
     lat: 45.7, lng: -64.4,
     emoji: "🌳",
-    desc: "Patrimonio Mundial UNESCO. Acantilados del Carbonífero (~310 Ma), con troncos fósiles todavía de pie. El geólogo Charles Lyell los puso como el mejor ejemplo del mundo de rocas de esta época, y Darwin los citó en «El origen de las especies».",
+    desc: "Patrimonio Mundial de la UNESCO. Acantilados del Carbonífero (~310 Ma), con troncos fósiles todavía de pie. El geólogo Charles Lyell los puso como el mejor ejemplo del mundo de rocas de esta época, y Darwin los citó en «El origen de las especies».",
     hallazgos: [
       { e: "🌳", t: "Lepidodendron: troncos conservados en posición vertical" },
       { e: "🦎", t: "Hylonomus lyelli: uno de los reptiles más antiguos conocidos" },
       { e: "🦟", t: "Arthropleura: rastros de un milpiés gigante" },
-      { e: "🌿", t: "Bosque carbonífero completo in situ" }
+      { e: "🌿", t: "Un bosque del Carbonífero en su sitio original" }
     ],
     link: "https://whc.unesco.org/en/list/1285",
     linkText: "UNESCO"
@@ -4167,52 +4167,52 @@ const YACIMIENTOS = [
     color: "#3aaa30",
     lat: -38.5, lng: -68.0,
     emoji: "🦕",
-    desc: "La región con mayor concentración de saurópodos gigantes del mundo. El Cretácico de Neuquén ha producido los animales más grandes que jamás caminaron sobre la Tierra.",
+    desc: "Una de las regiones del mundo con más saurópodos gigantes. Aquí aparecieron algunos de los mayores animales que han caminado sobre la Tierra.",
     hallazgos: [
-      { e: "🦕", t: "Argentinosaurus huinculensis: posiblemente el animal más grande de la historia" },
+      { e: "🦕", t: "Argentinosaurus huinculensis: uno de los mayores animales terrestres" },
       { e: "🦖", t: "Giganotosaurus carolinii: uno de los mayores carnívoros terrestres" },
       { e: "🦕", t: "Neuquensaurus: titanosaurio acorazado" },
       { e: "🥚", t: "Auca Mahuevo: miles de huevos de saurópodo, algunos con embriones" }
     ],
-    link: "https://en.wikipedia.org/wiki/Neuqu%C3%A9n_Group",
+    link: "https://es.wikipedia.org/wiki/Grupo_Neuqu%C3%A9n",
     linkText: "Wikipedia"
   },
   {
     id: 16,
-    nombre: "Olduvai Gorge",
+    nombre: "Garganta de Olduvai",
     wiki: "Olduvai Gorge",
     pais: "Arusha, Tanzania",
     era: "Cenozoico",
     color: "#5a8aaa",
     lat: -2.99, lng: 35.35,
     emoji: "🧑",
-    desc: "La 'Cuna de la Humanidad'. Los Leakey descubrieron aquí fósiles de homininos de 1,8 Ma. Cambió para siempre la comprensión de la evolución humana.",
+    desc: "Los Leakey descubrieron aquí fósiles de homininos de unos 1,8 Ma que cambiaron lo que se sabía de la evolución humana.",
     hallazgos: [
-      { e: "🧑", t: "Homo habilis: primera especie del género Homo" },
-      { e: "🦴", t: "Paranthropus boisei: robusto australopitecino" },
-      { e: "🪨", t: "Industria lítica Olduvayense: herramientas de 1,8 Ma" },
-      { e: "🧑", t: "Homo erectus: múltiples especímenes" }
+      { e: "🧑", t: "Homo habilis: una de las primeras especies del género Homo" },
+      { e: "🦴", t: "Paranthropus boisei: pariente nuestro de mandíbula y muelas enormes" },
+      { e: "🪨", t: "Herramientas de piedra de 1,8 Ma" },
+      { e: "🧑", t: "Homo erectus: varios ejemplares" }
     ],
-    link: "https://en.wikipedia.org/wiki/Olduvai_Gorge",
+    link: "https://es.wikipedia.org/wiki/Garganta_de_Olduvai",
     linkText: "Wikipedia"
   },
   {
     id: 17,
     nombre: "Ghost Ranch",
     wiki: "Ghost Ranch",
-    pais: "Nuevo México, EE.UU.",
+    pais: "Nuevo México, EE. UU.",
     era: "Triásico",
     color: "#c85030",
     lat: 36.32, lng: -106.48,
     emoji: "🦖",
-    desc: "Formación Chinle del Triásico tardío (~210 Ma). En 1947 se descubrió una acumulación masiva de miles de esqueletos de Coelophysis.",
+    desc: "Formación Chinle del Triásico tardío (~210 Ma). En 1947 se descubrió una enorme acumulación de esqueletos de Coelophysis.",
     hallazgos: [
-      { e: "🦖", t: "Coelophysis bauri: miles de esqueletos en un solo depósito" },
+      { e: "🦖", t: "Coelophysis bauri: quizá más de mil individuos en un solo depósito" },
       { e: "🦎", t: "Hesperosuchus agilis: cocodrilomorfo primitivo" },
-      { e: "🦴", t: "Chindesaurus bryansmalli: dinosaurio saurísquio primitivo" },
-      { e: "🌿", t: "Flora del Triásico tardío preservada" }
+      { e: "🦴", t: "Chindesaurus bryansmalli: dinosaurio primitivo" },
+      { e: "🌿", t: "Plantas del Triásico tardío" }
     ],
-    link: "https://en.wikipedia.org/wiki/Ghost_Ranch",
+    link: "https://es.wikipedia.org/wiki/Ghost_Ranch",
     linkText: "Wikipedia"
   },
   {
@@ -4224,7 +4224,7 @@ const YACIMIENTOS = [
     color: "#5a8aaa",
     lat: -19.1, lng: 138.7,
     emoji: "🦘",
-    desc: "Patrimonio Mundial UNESCO. Registro fósil del Oligoceno al Pleistoceno (~25-0 Ma) de la fauna australiana. Documenta la evolución de los marsupiales australianos.",
+    desc: "Patrimonio Mundial de la UNESCO. Fósiles de los últimos 25 millones de años, que cuentan la evolución de los marsupiales australianos.",
     hallazgos: [
       { e: "🦘", t: "Ekaltadeta: canguro que comía carne" },
       { e: "🦁", t: "Wakaleo: león marsupial del tamaño de un perro" },
@@ -4251,45 +4251,45 @@ const YACIMIENTOS = [
       { e: "🦕", t: "Scelidosaurus: dinosaurio temprano" },
       { e: "🐚", t: "Ammonites: fósiles marinos abundantes" }
     ],
-    link: "https://en.wikipedia.org/wiki/Lyme_Regis",
+    link: "https://es.wikipedia.org/wiki/Lyme_Regis",
     linkText: "Wikipedia"
   },
   {
     id: 24,
-    nombre: "Bahariya Formation",
+    nombre: "Formación Bahariya",
     wiki: "Bahariya Oasis;Spinosaurus",
     pais: "Oasis de Bahariya, Egipto",
     era: "Cretácico",
     color: "#3aaa30",
     lat: 28.3, lng: 28.8,
     emoji: "🦖",
-    desc: "Formación del Cretácico medio (~95 Ma) en el desierto del Sáhara. Stromer descubrió aquí los primeros restos de Spinosaurus en 1912, destruidos en la Segunda Guerra Mundial.",
+    desc: "Formación del Cretácico medio (~95 Ma) en el desierto del Sáhara. Aquí aparecieron en 1912 los primeros restos de Spinosaurus, que estudió Ernst Stromer y se destruyeron en la Segunda Guerra Mundial.",
     hallazgos: [
-      { e: "🦖", t: "Spinosaurus aegyptiacus: descubierto aquí originalmente" },
-      { e: "🦖", t: "Carcharodontosaurus saharicus: rival del T. rex" },
+      { e: "🦖", t: "Spinosaurus aegyptiacus: se descubrió aquí" },
+      { e: "🦖", t: "Tameryraptor: gran carnívoro que se confundió con Carcharodontosaurus" },
       { e: "🦕", t: "Paralititan stromeri: saurópodo gigante" },
-      { e: "🐊", t: "Stomatosuchus inermis: cocodrilo de 10m" }
+      { e: "🐊", t: "Stomatosuchus inermis: pariente de los cocodrilos, de unos 10 m" }
     ],
-    link: "https://en.wikipedia.org/wiki/Bahariya_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_Baharija",
     linkText: "Wikipedia"
   },
   {
     id: 20,
-    nombre: "Nemegt Formation",
+    nombre: "Formación Nemegt",
     wiki: "Nemegt Formation;Tarbosaurus",
     pais: "Ömnögovi, Mongolia",
     era: "Cretácico",
     color: "#3aaa30",
     lat: 43.5, lng: 100.8,
     emoji: "🦖",
-    desc: "Formación del Cretácico tardío (~75-70 Ma) en el Gobi. Considerada la más rica de Asia, con depredadores gigantes y saurópodos enormes.",
+    desc: "Formación del Cretácico tardío (~72–66 Ma) en el Gobi. Es una de las más ricas de Asia, con depredadores gigantes y enormes herbívoros.",
     hallazgos: [
       { e: "🦖", t: "Tarbosaurus bataar: el T. rex asiático" },
       { e: "🦕", t: "Therizinosaurus cheloniformis: garras de más de 50 cm" },
       { e: "🦕", t: "Nemegtosaurus mongoliensis: saurópodo conocido por su cráneo" },
-      { e: "🦆", t: "Deinocheirus mirificus: brazos de 2,4m" }
+      { e: "🦆", t: "Deinocheirus mirificus: brazos de 2,4 m" }
     ],
-    link: "https://en.wikipedia.org/wiki/Nemegt_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_Nemegt",
     linkText: "Wikipedia"
   },
   {
@@ -4309,14 +4309,14 @@ const YACIMIENTOS = [
       { e: "🦖", t: "Gasosaurus constructus: hallado por una empresa de gas" },
       { e: "🐟", t: "Peces y tortugas jurásicas preservados" }
     ],
-    link: "https://en.wikipedia.org/wiki/Shaximiao_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_Dashanpu",
     linkText: "Wikipedia"
   },
   {
     id: 22,
     nombre: "Dinosaur Ridge",
     wiki: "Dinosaur Ridge",
-    pais: "Colorado, EE.UU.",
+    pais: "Colorado, EE. UU.",
     era: "Cretácico",
     color: "#3aaa30",
     lat: 39.7, lng: -105.2,
@@ -4329,31 +4329,31 @@ const YACIMIENTOS = [
       { e: "🦴", t: "Los primeros huesos de Stegosaurus, hallados cerca en 1877" }
     ],
     link: "https://en.wikipedia.org/wiki/Dinosaur_Ridge",
-    linkText: "Wikipedia"
+    linkText: "Wikipedia (en inglés)"
   },
   {
     id: 23,
-    nombre: "Karoo Basin",
+    nombre: "Cuenca del Karoo",
     wiki: "Karoo Supergroup;Lystrosaurus",
     pais: "Cabo Occidental, Sudáfrica",
     era: "Paleozoico",
     color: "#c8a030",
     lat: -32.5, lng: 22.0,
     emoji: "🦎",
-    desc: "Cuenca sedimentaria del Pérmico-Triásico (~260-240 Ma). Registra la mayor extinción de la historia y la recuperación posterior. La fauna de sinápsidos más completa del mundo.",
+    desc: "Cuenca sedimentaria del Pérmico y el Triásico (~260–240 Ma). Registra la mayor extinción de la historia y la recuperación posterior. Tiene una colección excepcional de sinápsidos, los parientes antiguos de los mamíferos.",
     hallazgos: [
-      { e: "🦎", t: "Lystrosaurus: el animal que sobrevivió la Gran Extinción" },
-      { e: "🦎", t: "Gorgonops: depredador sinápsido de colmillos" },
+      { e: "🦎", t: "Lystrosaurus: sobrevivió a la gran extinción" },
+      { e: "🦎", t: "Gorgonops: depredador de largos colmillos" },
       { e: "🦎", t: "Dicynodon: herbívoro dominante del Pérmico" },
-      { e: "🦴", t: "Registro completo de la extinción Pérmico-Triásico" }
+      { e: "🦴", t: "Rocas de antes y después de la gran extinción" }
     ],
-    link: "https://en.wikipedia.org/wiki/Karoo_Supergroup",
+    link: "https://es.wikipedia.org/wiki/Supergrupo_Karoo",
     linkText: "Wikipedia"
   },
 {
   "id": 25,
   "nombre": "Dinosaur National Monument",
-  "pais": "Utah y Colorado, EE.UU.",
+  "pais": "Utah y Colorado, EE. UU.",
   "era": "Jurásico",
   "color": "#2a9a40",
   "lat": 40.44,
@@ -4379,13 +4379,13 @@ const YACIMIENTOS = [
       "t": "Stegosaurus"
     }
   ],
-  "link": "https://en.wikipedia.org/wiki/Dinosaur_National_Monument",
+  "link": "https://es.wikipedia.org/wiki/Monumento_nacional_Dinosaurio",
   "linkText": "Wikipedia"
 },
 {
   "id": 26,
   "nombre": "Cleveland-Lloyd Dinosaur Quarry",
-  "pais": "Utah, EE.UU.",
+  "pais": "Utah, EE. UU.",
   "era": "Jurásico",
   "color": "#2a9a40",
   "lat": 39.32,
@@ -4408,7 +4408,7 @@ const YACIMIENTOS = [
     }
   ],
   "link": "https://en.wikipedia.org/wiki/Cleveland-Lloyd_Dinosaur_Quarry",
-  "linkText": "Wikipedia"
+  "linkText": "Wikipedia (en inglés)"
 },
 {
   "id": 27,
@@ -4440,7 +4440,7 @@ const YACIMIENTOS = [
     }
   ],
   "link": "https://en.wikipedia.org/wiki/Las_Hoyas",
-  "linkText": "Wikipedia"
+  "linkText": "Wikipedia (en inglés)"
 },
 {
   "id": 28,
@@ -4463,7 +4463,7 @@ const YACIMIENTOS = [
       "t": "Huesos de otros saurópodos y de terópodos"
     }
   ],
-  "link": "https://en.wikipedia.org/wiki/Turiasaurus",
+  "link": "https://es.wikipedia.org/wiki/Turiasaurus_riodevensis",
   "linkText": "Wikipedia"
 },
 {
@@ -4491,7 +4491,7 @@ const YACIMIENTOS = [
       "t": "Miles de huesos de saurópodos"
     }
   ],
-  "link": "https://en.wikipedia.org/wiki/Titanosauria",
+  "link": "https://es.wikipedia.org/wiki/Lohuecotitan_pandafilandi",
   "linkText": "Wikipedia"
 },
 {
@@ -4519,7 +4519,7 @@ const YACIMIENTOS = [
       "t": "Herramientas de piedra y restos de fauna"
     }
   ],
-  "link": "https://en.wikipedia.org/wiki/Atapuerca_Mountains",
+  "link": "https://es.wikipedia.org/wiki/Sierra_de_Atapuerca",
   "linkText": "Wikipedia"
 },
 {
@@ -4540,14 +4540,14 @@ const YACIMIENTOS = [
     },
     {
       "e": "🦖",
-      "t": "Balaur bondoc: dromeosáurido robusto"
+      "t": "Balaur bondoc: terópodo robusto cercano a las aves"
     },
     {
       "e": "🦅",
       "t": "Hatzegopteryx: pterosaurio gigante de ~10 m de envergadura"
     }
   ],
-  "link": "https://en.wikipedia.org/wiki/Hațeg_Island",
+  "link": "https://es.wikipedia.org/wiki/Isla_de_Ha%C8%9Beg",
   "linkText": "Wikipedia"
 },
 {
@@ -4571,7 +4571,7 @@ const YACIMIENTOS = [
       "t": "Cocodrilos, peces y plantas del Cretácico temprano"
     }
   ],
-  "link": "https://en.wikipedia.org/wiki/Bernissart",
+  "link": "https://es.wikipedia.org/wiki/Bernissart",
   "linkText": "Wikipedia"
 },
 {
@@ -4603,20 +4603,20 @@ const YACIMIENTOS = [
       "t": "Huellas de dinosaurio en la playa"
     }
   ],
-  "link": "https://en.wikipedia.org/wiki/Wessex_Formation",
+  "link": "https://es.wikipedia.org/wiki/Formaci%C3%B3n_de_Wessex",
   "linkText": "Wikipedia"
 },
 {
   "id": 34,
   "nombre": "Mistaken Point",
   "pais": "Terranova, Canadá",
-  "era": "Paleozoico",
-  "color": "#c8a030",
+  "era": "Precámbrico",
+  "color": "#9a78c0",
   "lat": 46.63,
   "lng": -53.17,
   "emoji": "🫧",
   "wiki": "Mistaken Point",
-  "desc": "Costa con las rocas fosilíferas más antiguas y grandes del Ediacárico (~565 Ma), con organismos sepultados por cenizas volcánicas. Patrimonio Mundial desde 2016.",
+  "desc": "Costa con algunos de los seres vivos grandes más antiguos que se conocen (~565 Ma), enterrados por cenizas volcánicas. Patrimonio Mundial desde 2016.",
   "hallazgos": [
     {
       "e": "🫧",
@@ -4627,7 +4627,7 @@ const YACIMIENTOS = [
       "t": "Fractofusus: organismo en forma de huso"
     }
   ],
-  "link": "https://en.wikipedia.org/wiki/Mistaken_Point",
+  "link": "https://es.wikipedia.org/wiki/Reserva_ecol%C3%B3gica_de_Mistaken_Point",
   "linkText": "Wikipedia"
 },
 {
@@ -4655,7 +4655,7 @@ const YACIMIENTOS = [
       "t": "Herramientas de piedra antiguas"
     }
   ],
-  "link": "https://en.wikipedia.org/wiki/Sterkfontein",
+  "link": "https://es.wikipedia.org/wiki/Sterkfontein",
   "linkText": "Wikipedia"
 },
 {
@@ -4679,13 +4679,13 @@ const YACIMIENTOS = [
       "t": "La «Primera Familia» (AL 333), 1975"
     }
   ],
-  "link": "https://en.wikipedia.org/wiki/Hadar,_Ethiopia",
+  "link": "https://es.wikipedia.org/wiki/Hadar_(Etiop%C3%ADa)",
   "linkText": "Wikipedia"
 },
 {
   "id": 37,
   "nombre": "Fossil Butte",
-  "pais": "Wyoming, EE.UU.",
+  "pais": "Wyoming, EE. UU.",
   "era": "Cenozoico",
   "color": "#5a8aaa",
   "lat": 41.85,
@@ -4712,7 +4712,7 @@ const YACIMIENTOS = [
     }
   ],
   "link": "https://en.wikipedia.org/wiki/Fossil_Butte_National_Monument",
-  "linkText": "Wikipedia"
+  "linkText": "Wikipedia (en inglés)"
 },
 {
   "id": 38,
@@ -4732,7 +4732,7 @@ const YACIMIENTOS = [
     },
     {
       "e": "🦕",
-      "t": "Qantassaurus intrepidus"
+      "t": "Timimus hermani"
     },
     {
       "e": "🦕",
@@ -4740,7 +4740,7 @@ const YACIMIENTOS = [
     }
   ],
   "link": "https://en.wikipedia.org/wiki/Dinosaur_Cove",
-  "linkText": "Wikipedia"
+  "linkText": "Wikipedia (en inglés)"
 },
   {
     id: 39,
@@ -4758,7 +4758,7 @@ const YACIMIENTOS = [
       { e: "🐋", t: "Dorudon atrox" },
       { e: "🐢", t: "Tortugas y vacas marinas" }
     ],
-    link: "https://en.wikipedia.org/wiki/Wadi_al_Hitan",
+    link: "https://es.wikipedia.org/wiki/Wadi_Al-Hitan",
     linkText: "Wikipedia"
   },
   {
@@ -4778,7 +4778,7 @@ const YACIMIENTOS = [
       { e: "🦥", t: "Thalassocnus: perezoso marino" },
       { e: "🐦", t: "Pingüinos fósiles" }
     ],
-    link: "https://en.wikipedia.org/wiki/Pisco_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_Pisco",
     linkText: "Wikipedia"
   },
   {
@@ -4797,7 +4797,7 @@ const YACIMIENTOS = [
       { e: "🐢", t: "Carbonemys: tortuga gigante" },
       { e: "🌿", t: "Hojas de una selva tropical" }
     ],
-    link: "https://en.wikipedia.org/wiki/Cerrej%C3%B3n_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_Cerrej%C3%B3n",
     linkText: "Wikipedia"
   },
   {
@@ -4818,7 +4818,7 @@ const YACIMIENTOS = [
       { e: "🦕", t: "Ouranosaurus nigeriensis" }
     ],
     link: "https://en.wikipedia.org/wiki/Elrhaz_Formation",
-    linkText: "Wikipedia"
+    linkText: "Wikipedia (en inglés)"
   },
   {
     id: 43,
@@ -4838,7 +4838,7 @@ const YACIMIENTOS = [
       { e: "🦅", t: "Alanqa saharica" }
     ],
     link: "https://en.wikipedia.org/wiki/Kem_Kem_Group",
-    linkText: "Wikipedia"
+    linkText: "Wikipedia (en inglés)"
   },
   {
     id: 44,
@@ -4858,7 +4858,7 @@ const YACIMIENTOS = [
       { e: "🦟", t: "Miles de insectos" }
     ],
     link: "https://en.wikipedia.org/wiki/Santana_Group",
-    linkText: "Wikipedia"
+    linkText: "Wikipedia (en inglés)"
   },
   {
     id: 45,
@@ -4876,7 +4876,7 @@ const YACIMIENTOS = [
       { e: "🦖", t: "Lourinhanosaurus: nido con huevos y embriones" },
       { e: "🦕", t: "Miragaia longicollum" }
     ],
-    link: "https://en.wikipedia.org/wiki/Lourinh%C3%A3_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_Lourinh%C3%A3",
     linkText: "Wikipedia"
   },
   {
@@ -4895,14 +4895,14 @@ const YACIMIENTOS = [
       { e: "🦖", t: "Australovenator wintonensis" },
       { e: "🦕", t: "Savannasaurus elliottorum" }
     ],
-    link: "https://en.wikipedia.org/wiki/Winton_Formation",
+    link: "https://es.wikipedia.org/wiki/Formaci%C3%B3n_Winton",
     linkText: "Wikipedia"
   },
   {
     id: 47,
     nombre: "Mazon Creek",
     wiki: "Tullimonstrum",
-    pais: "Illinois, EE.UU.",
+    pais: "Illinois, EE. UU.",
     era: "Paleozoico",
     color: "#c8a030",
     lat: 41.321,
@@ -4915,7 +4915,7 @@ const YACIMIENTOS = [
       { e: "🫧", t: "Medusas" }
     ],
     link: "https://en.wikipedia.org/wiki/Mazon_Creek_fossil_beds",
-    linkText: "Wikipedia"
+    linkText: "Wikipedia (en inglés)"
   },
   {
     id: 48,
@@ -4933,7 +4933,7 @@ const YACIMIENTOS = [
       { e: "🍄", t: "Hongos y líquenes" },
       { e: "🕷️", t: "Arácnidos primitivos" }
     ],
-    link: "https://en.wikipedia.org/wiki/Rhynie_chert",
+    link: "https://es.wikipedia.org/wiki/Rhynie_Chert",
     linkText: "Wikipedia"
   },
   {
@@ -4952,14 +4952,14 @@ const YACIMIENTOS = [
       { e: "🦖", t: "Rastros de terópodos" },
       { e: "🦴", t: "Huellas de anquilosaurios y ornitópodos" }
     ],
-    link: "https://en.wikipedia.org/wiki/Cal_Orck%27o",
+    link: "https://es.wikipedia.org/wiki/Cal_Orcko",
     linkText: "Wikipedia"
   },
   {
     id: 50,
     nombre: "Berlin–Ichthyosaur",
     wiki: "Berlin–Ichthyosaur State Park",
-    pais: "Nevada, EE.UU.",
+    pais: "Nevada, EE. UU.",
     era: "Triásico",
     color: "#c85030",
     lat: 38.875,
@@ -4970,7 +4970,7 @@ const YACIMIENTOS = [
       { e: "🐋", t: "Shonisaurus popularis: al menos 37 ejemplares" }
     ],
     link: "https://en.wikipedia.org/wiki/Berlin%E2%80%93Ichthyosaur_State_Park",
-    linkText: "Wikipedia"
+    linkText: "Wikipedia (en inglés)"
   }
 ];
 
@@ -4981,67 +4981,62 @@ const YACIMIENTOS = [
 const LIBROS_DATA = [
   {
     id: 1, titulo: "The Rise and Fall of the Dinosaurs", autor: "Steve Brusatte", tipo: "recomendado",
-    descripcion: "La historia definitiva del ascenso y caída de los dinosaurios, narrada por uno de los paleontólogos más importantes del mundo.",
+    descripcion: "La historia de los dinosaurios, de sus orígenes a su extinción, contada por uno de los paleontólogos más conocidos.",
     categoria: "Paleontología", emoji: "🦖",
     portada: "https://covers.openlibrary.org/b/id/8797646-L.jpg?default=false",
     googleBooks: "https://www.google.com/search?q=The+Rise+and+Fall+of+the+Dinosaurs+Steve+Brusatte",
     paginas: [
-      { titulo: "Prólogo: El mundo de los dinosaurios", contenido: "<p class='drop-cap'>Durante más de 130 millones de años, los dinosaurios dominaron la tierra firme. Eran los animales más grandes, más veloces y más fascinantes que jamás han pisado este planeta. Y luego, en un instante geológico, desaparecieron.</p><p>Pero la historia de los dinosaurios no es solo una historia de extinción. Es una historia de origen, de evolución, de supervivencia contra todo pronóstico. Es la historia de cómo un grupo de reptiles poco prometedores del Triásico se convirtieron en los amos del mundo.</p>" },
-      { titulo: "Capítulo 1: Los orígenes", contenido: "<h3>El mundo del Triásico</h3><p class='drop-cap'>Hace 250 millones de años, la vida en la Tierra estuvo a punto de desaparecer. La gran extinción del Pérmico eliminó cerca del 81 % de las especies marinas y del 70 % de los vertebrados terrestres.</p><p>Fue en este mundo devastado donde surgieron los dinosaurios. No de golpe, no como los gigantes que conocemos, sino como criaturas pequeñas y ágiles que corrían sobre dos patas por los márgenes del supercontinente Pangea.</p>" },
-      { titulo: "Capítulo 2: La conquista del mundo", contenido: "<h3>La revolución jurásica</h3><p class='drop-cap'>El Jurásico fue el período de los gigantes. Los saurópodos alcanzaron tamaños que desafían la imaginación. El Brachiosaurus podía elevar su cabeza a 13 metros de altura.</p>" }
+      { titulo: "Sobre este libro", contenido: "<p class='drop-cap'>Steve Brusatte cuenta la historia completa de los dinosaurios: cómo pasaron de ser animales pequeños del Triásico a dominar la tierra firme, y cómo desaparecieron casi todos hace 66 millones de años.</p><p>Mezcla la ciencia con sus propias expediciones y con retratos de otros buscadores de fósiles.</p>" }
     ]
   },
   {
     id: 2, titulo: "Prehistoric Life", autor: "DK Publishing", tipo: "recomendado",
-    descripcion: "Enciclopedia visual definitiva de la evolución de la vida en la Tierra, desde los primeros microbios hasta los humanos modernos.",
+    descripcion: "Enciclopedia ilustrada de la vida en la Tierra, desde los primeros microbios hasta los humanos modernos.",
     categoria: "Enciclopedia", emoji: "🌍",
     portada: "https://covers.openlibrary.org/b/id/9405311-L.jpg?default=false",
     googleBooks: "https://www.google.com/search?q=Prehistoric+Life+DK+Publishing+book",
     paginas: [
-      { titulo: "Introducción: 4.000 millones de años de vida", contenido: "<p class='drop-cap'>La historia de la vida en la Tierra es la historia más larga y más extraordinaria que existe. Comenzó hace aproximadamente 3.800 millones de años con organismos unicelulares invisibles al ojo humano.</p><p>Esta enciclopedia es una ventana a ese pasado profundo. A través de fósiles, reconstrucciones científicas y el trabajo de generaciones de paleontólogos, podemos ver cómo fue cambiando la vida a lo largo del tiempo geológico.</p>" },
-      { titulo: "Era Paleozoica: El amanecer de los animales", contenido: "<h3>La explosión cámbrica</h3><p class='drop-cap'>Hace 541 millones de años ocurrió algo extraordinario: en un período de apenas 20 millones de años, aparecieron casi todos los grandes grupos de animales que conocemos hoy.</p><p>Los mares del Cámbrico eran un mundo alien. Trilobites, anomalócaris, crinoídeos… formas de vida que no se parecen a nada que exista hoy.</p>" }
+      { titulo: "Sobre este libro", contenido: "<p class='drop-cap'>Repasa la vida en la Tierra período a período, con fotos de fósiles y reconstrucciones de animales y plantas.</p><p>Es un libro para hojear y consultar, más que para leer de principio a fin.</p>" }
     ]
   },
   {
     id: 3, titulo: "T. rex and the Crater of Doom", autor: "Walter Alvarez", tipo: "recomendado",
-    descripcion: "El geólogo que descubrió la evidencia del asteroide de Chicxulub cuenta la historia de ese hallazgo que cambió la paleontología.",
+    descripcion: "El geólogo que encontró las pruebas del gran impacto cuenta un hallazgo que cambió la paleontología.",
     categoria: "Ciencia", emoji: "☄️",
     portada: "https://covers.openlibrary.org/b/id/440126-L.jpg?default=false",
     googleBooks: "https://www.google.com/search?q=T+rex+Crater+of+Doom+Walter+Alvarez",
     paginas: [
-      { titulo: "El día que cambió el mundo", contenido: "<p class='drop-cap'>Hace 66 millones de años, un asteroide de 10 kilómetros de diámetro impactó en lo que hoy es la Península de Yucatán. En cuestión de horas, el mundo que conocían los dinosaurios dejó de existir.</p><p>Este libro cuenta cómo un geólogo y su padre, premio Nobel de física, encontraron la evidencia de ese impacto en una delgada capa de arcilla en los Apeninos italianos.</p>" },
-      { titulo: "La capa de iridio", contenido: "<h3>Una pista en la roca</h3><p class='drop-cap'>El iridio es un elemento extremadamente raro en la corteza terrestre, pero abundante en los meteoritos. Cuando Walter Alvarez encontró concentraciones anómalas de iridio exactamente en el límite Cretácico-Paleógeno en todo el mundo, la conclusión era inevitable.</p>" }
+      { titulo: "Sobre este libro", contenido: "<p class='drop-cap'>Walter Alvarez cuenta cómo él, su padre Luis (premio Nobel de Física) y sus colegas encontraron demasiado iridio en una fina capa de arcilla de Italia, justo del final del Cretácico.</p><p>El iridio es raro en la corteza terrestre y más común en los asteroides. El libro sigue la búsqueda de pruebas hasta el cráter de Chicxulub, en México.</p>" }
     ]
   },
   {
     id: 4, titulo: "The Dinosaur Artist", autor: "Paige Williams", tipo: "recomendado",
-    descripcion: "La increíble historia del tráfico ilegal de fósiles y la batalla por preservar el patrimonio paleontológico del Gobi.",
+    descripcion: "La historia real de un esqueleto sacado de Mongolia ilegalmente y del comercio de fósiles.",
     categoria: "Historia", emoji: "🦴",
     portada: "https://covers.openlibrary.org/b/id/10861301-L.jpg?default=false",
     googleBooks: "https://www.google.com/search?q=The+Dinosaur+Artist+Paige+Williams",
     paginas: [
-      { titulo: "El mercado negro de fósiles", contenido: "<p class='drop-cap'>En 2012, un esqueleto casi completo de Tarbosaurus bataar apareció en una subasta en Nueva York con un precio inicial de un millón de dólares. El problema: era ilegal. Mongolia prohibió la exportación de fósiles en 1924.</p><p>Este libro sigue el caso de Eric Prokopi, el paleontólogo comercial que excavó, preparó y vendió el esqueleto, y la batalla diplomática y legal que desencadenó.</p>" },
-      { titulo: "Mongolia recupera su patrimonio", contenido: "<h3>El regreso del depredador</h3><p class='drop-cap'>Cuando el esqueleto del Tarbosaurus aterrizó en el aeropuerto de Ulán Bator en 2013, miles de mongoles salieron a recibirlo. Para ellos no era solo un fósil: era parte de su identidad nacional.</p>" }
+      { titulo: "Sobre este libro", contenido: "<p class='drop-cap'>Sigue el caso de Eric Prokopi, un vendedor de fósiles de Florida, y de un esqueleto de Tarbosaurus subastado en Nueva York en 2012 por alrededor de un millón de dólares.</p><p>El fósil había salido de Mongolia ilegalmente. El libro cuenta cómo volvió a su país en 2013 y cómo funciona ese mercado.</p>" }
     ]
   },
   {
     id: 5, titulo: "Jurassic West", autor: "John Foster", tipo: "recomendado",
-    descripcion: "Guía científica completa de la fauna de la Formación Morrison, la más productiva del Jurásico norteamericano.",
+    descripcion: "Guía de los animales de la Formación Morrison, las rocas jurásicas con más dinosaurios de Norteamérica.",
     categoria: "Técnico", emoji: "🗺️",
     portada: "https://covers.openlibrary.org/b/id/1153413-L.jpg?default=false",
     googleBooks: "https://www.google.com/search?q=Jurassic+West+John+Foster+book",
     paginas: [
-      { titulo: "La Formación Morrison", contenido: "<p class='drop-cap'>Hace 150 millones de años, el oeste de Norteamérica era un paisaje de llanuras inundables, ríos meandriformes y bosques de coníferas. Era el hogar de los dinosaurios más grandes que jamás pisaron el continente.</p><p>La Formación Morrison se extiende por más de un millón de kilómetros cuadrados en 13 estados, y es la fuente de más esqueletos de dinosaurios jurásicos que cualquier otra formación del mundo.</p>" }
+      { titulo: "Sobre este libro", contenido: "<p class='drop-cap'>John Foster describe los animales y plantas de la Formación Morrison, donde aparecieron Diplodocus, Allosaurus o Stegosaurus.</p><p>Es un libro técnico: repasa los yacimientos, las especies y cómo era aquel ecosistema hace unos 150 millones de años.</p>" }
     ]
   },
   {
     id: 6, titulo: "Wonderful Life", autor: "Stephen Jay Gould", tipo: "recomendado",
-    descripcion: "El clásico de Gould sobre el Burgess Shale y lo que los animales del Cámbrico nos dicen sobre la contingencia de la evolución.",
+    descripcion: "El clásico de Gould sobre Burgess Shale y el papel del azar en la evolución.",
     categoria: "Evolución", emoji: "🦐",
     portada: "https://covers.openlibrary.org/b/isbn/9780393027051-L.jpg?default=false",
     googleBooks: "https://www.google.com/search?q=Wonderful+Life+Stephen+Jay+Gould",
     paginas: [
-      { titulo: "El Burgess Shale", contenido: "<p class='drop-cap'>En 1909, Charles Doolittle Walcott descubrió en las Montañas Rocosas canadienses una roca que cambiaría para siempre nuestra comprensión de la vida. Las pizarras de Burgess contenían animales del Cámbrico medio preservados con una fidelidad extraordinaria.</p><p>Gould usó estos fósiles para argumentar algo radical: la evolución no progresa hacia la complejidad de manera inevitable. Es contingente, dependiente del azar.</p>" }
+      { titulo: "Sobre este libro", contenido: "<p class='drop-cap'>Stephen Jay Gould cuenta el descubrimiento de Burgess Shale en 1909 y cómo, décadas después, otros científicos volvieron a estudiar sus fósiles y vieron lo raros que eran.</p><p>Su idea principal es que la evolución depende mucho del azar. Se publicó en 1989, y desde entonces han cambiado varias de sus interpretaciones.</p>" }
     ]
   },
   {
@@ -5056,13 +5051,12 @@ const LIBROS_DATA = [
   },
   {
     id: 8, titulo: "Your Inner Fish", autor: "Neil Shubin", tipo: "recomendado",
-    descripcion: "Cómo el cuerpo humano guarda vestigios evolutivos de peces, reptiles y mamíferos primitivos.",
+    descripcion: "Qué partes de nuestro cuerpo vienen de los peces y de otros antepasados muy antiguos.",
     categoria: "Evolución", emoji: "🐟",
     portada: "https://covers.openlibrary.org/b/isbn/9780307277459-L.jpg?default=false",
     googleBooks: "https://www.google.com/search?q=Your+Inner+Fish+Neil+Shubin",
     paginas: [
-      { titulo: "Capítulo 1: Encontrando tu pez interior", contenido: "<p class='drop-cap'>Mira tu mano. Cinco dedos, una palma, una muñeca. Ahora mira la aleta de un pez. Parece completamente diferente. Sin embargo, bajo la piel, los huesos cuentan una historia sorprendente: tú y ese pez compartís el mismo plano estructural básico, heredado de un ancestro común que vivió hace 375 millones de años.</p><p>En 2004, el equipo del autor encontró en el Ártico canadiense un fósil que cambió lo que se sabía de cómo los vertebrados conquistaron la tierra: Tiktaalik roseae.</p>" },
-      { titulo: "Capítulo 2: Los genes que compartimos", contenido: "<h3>Construyendo cabezas</h3><p class='drop-cap'>Uno de los descubrimientos más sorprendentes de la biología moderna es que todos los animales con cabeza, desde los tiburones hasta los humanos, construyen esa cabeza usando prácticamente los mismos genes.</p>" }
+      { titulo: "Sobre este libro", contenido: "<p class='drop-cap'>Neil Shubin, uno de los descubridores de Tiktaalik, explica qué partes de nuestro cuerpo vienen de peces y otros animales antiguos: las manos, la cabeza, los dientes o el oído.</p><p>Une los fósiles con la genética, y está escrito para todos los públicos.</p>" }
     ]
   },
   {
@@ -5077,32 +5071,32 @@ const LIBROS_DATA = [
   },
   {
     id: 10, titulo: "Paleoart: Visions of the Prehistoric Past", autor: "Zoë Lescaze", tipo: "recomendado",
-    descripcion: "El libro más completo sobre arte paleontológico histórico, desde las primeras reconstrucciones del siglo XIX hasta las ilustraciones científicas modernas.",
+    descripcion: "La historia del arte paleontológico, desde las primeras reconstrucciones de 1830 hasta 1990.",
     categoria: "Arte", emoji: "🎨",
     portada: "https://covers.openlibrary.org/b/id/13283141-L.jpg?default=false",
     googleBooks: "https://www.google.com/search?q=Paleoart+Visions+Prehistoric+Past+Lescaze",
     paginas: [
-      { titulo: "El arte de reconstruir el pasado", contenido: "<p class='drop-cap'>Antes de que existieran las películas, antes de los museos modernos, los artistas del siglo XIX se enfrentaron a un reto imposible: dar vida a criaturas que nadie había visto jamás, basándose únicamente en huesos fragmentados y la imaginación.</p><p>Este libro reúne más de 200 años de arte paleontológico, desde las primeras reconstrucciones especulativas de Duria Antiquior hasta las ilustraciones hiperrealistas de los artistas contemporáneos.</p>" }
+      { titulo: "Sobre este libro", contenido: "<p class='drop-cap'>Zoë Lescaze reúne pinturas, grabados y murales de animales prehistóricos hechos entre 1830 y 1990.</p><p>Enseña cómo cambió la imagen de los dinosaurios con cada época, y cuánto dependía de la imaginación cuando solo había unos pocos huesos.</p>" }
     ]
   },
   {
     id: 11, titulo: "Dinosaur Odyssey", autor: "Scott Sampson", tipo: "recomendado",
-    descripcion: "Una visión ecosistémica de los dinosaurios como parte de ecosistemas complejos, no como monstruos aislados.",
+    descripcion: "Los dinosaurios como parte de ecosistemas completos, no como monstruos aislados.",
     categoria: "Paleontología", emoji: "🌿",
     portada: "https://covers.openlibrary.org/b/id/7236135-L.jpg?default=false",
     googleBooks: "https://www.google.com/search?q=Dinosaur+Odyssey+Scott+Sampson",
     paginas: [
-      { titulo: "Los dinosaurios en su ecosistema", contenido: "<p class='drop-cap'>Durante demasiado tiempo hemos pensado en los dinosaurios como criaturas aisladas: el T. rex aquí, el Triceratops allá. Pero los animales no existen en el vacío. Viven en ecosistemas, interactúan con plantas, con insectos, con el clima.</p><p>Este libro reconstruye los ecosistemas completos del Mesozoico, situando a los dinosaurios en su contexto ecológico real.</p>" }
+      { titulo: "Sobre este libro", contenido: "<p class='drop-cap'>Scott Sampson explica los dinosaurios como parte de un ecosistema: qué comían, quién se los comía y cómo influían las plantas, el clima y el movimiento de los continentes.</p><p>Ayuda a entender cómo funcionaba su mundo, y no solo cómo era cada animal.</p>" }
     ]
   },
   {
     id: 12, titulo: "The Princeton Field Guide to Dinosaurs", autor: "Gregory S. Paul", tipo: "recomendado",
-    descripcion: "La guía de campo más completa de todos los dinosaurios conocidos, con siluetas y datos de más de 700 especies.",
+    descripcion: "Guía ilustrada de los dinosaurios, con dibujos de esqueletos y datos de más de 700 especies.",
     categoria: "Referencia", emoji: "📋",
     portada: "https://covers.openlibrary.org/b/id/6918742-L.jpg?default=false",
     googleBooks: "https://www.google.com/search?q=Princeton+Field+Guide+Dinosaurs+Gregory+Paul",
     paginas: [
-      { titulo: "La guía de referencia definitiva", contenido: "<p class='drop-cap'>Gregory S. Paul lleva décadas produciendo las reconstrucciones esqueléticas más precisas de dinosaurios del mundo. Sus siluetas en escala son la referencia estándar que usan los paleontólogos para comparar tamaños.</p><p>Esta guía cubre más de 700 especies con datos de tamaño, peso, período y localización geográfica. Es el libro que todo amante de los dinosaurios debería tener.</p>" }
+      { titulo: "Sobre este libro", contenido: "<p class='drop-cap'>Gregory S. Paul es conocido por sus dibujos de esqueletos de dinosaurios, hechos con mucho detalle.</p><p>La guía da el tamaño, el peso, la época y el lugar de más de 700 especies. Algunos de los nombres y clasificaciones que usa se discuten.</p>" }
     ]
   },
   {
@@ -5122,7 +5116,7 @@ const LIBROS_DATA = [
     portada: "",
     googleBooks: "https://www.biodiversitylibrary.org",
     paginas: [
-      { titulo: "Sobre esta biblioteca", contenido: "<p class='drop-cap'>La Biodiversity Heritage Library es el mayor archivo digital de literatura científica sobre biodiversidad del mundo. Contiene más de 60 millones de páginas de libros, revistas y manuscritos sobre historia natural, paleontología y biología.</p><p>Todo el contenido es de acceso libre y gratuito. Visita biodiversitylibrary.org para explorar la colección completa.</p>" }
+      { titulo: "Sobre esta biblioteca", contenido: "<p class='drop-cap'>La Biodiversity Heritage Library es uno de los mayores archivos digitales del mundo sobre biodiversidad. Contiene más de 60 millones de páginas de libros, revistas y manuscritos sobre historia natural, paleontología y biología.</p><p>Todo el contenido es de acceso libre y gratuito. Visita biodiversitylibrary.org para explorar la colección completa.</p>" }
     ]
   },
   {

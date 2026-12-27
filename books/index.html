@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Books & Resources | Edu's Prehistoric Explorer</title>
+  <title>Libros y recursos | Edu's Prehistoric Explorer</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <style>
@@ -53,7 +53,7 @@
     .kindle-pagina p { margin-bottom: 1.2rem; }
     .kindle-pagina .drop-cap::first-letter { font-size: 3.5rem; font-family: 'Playfair Display', serif; font-weight: 900; float: left; line-height: 0.8; margin-right: 0.1rem; margin-top: 0.2rem; color: #d4a855; }
     .kindle-pagina .nota { font-size: 0.82rem; color: #6a5a3a; font-style: italic; border-top: 1px solid #3a3020; padding-top: 1rem; margin-top: 2rem; }
-    .kindle-footer { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1.5rem; border-top: 1px solid #3a3020; background: #141210; gap: 1rem; }
+    .kindle-footer { display: flex; align-items: center; justify-content: flex-end; padding: 0.8rem 1.5rem; border-top: 1px solid #3a3020; background: #141210; gap: 1rem; }
     .kindle-progreso { flex: 1; height: 3px; background: #3a3020; border-radius: 2px; overflow: hidden; }
     .kindle-progreso-fill { height: 100%; background: #d4a855; border-radius: 2px; transition: width 0.3s; }
     .kindle-nav { display: flex; gap: 0.5rem; }
@@ -103,7 +103,7 @@
         </div>
         <div class="kindle-progreso"><div class="kindle-progreso-fill" id="kindleProgreso"></div></div>
         <div class="kindle-pagina-num" id="kindlePaginaNum"></div>
-        <button class="kindle-abrir" onclick="abrirGoogleBooks()">Leer completo <i data-i="external-link" data-s="14"></i></button>
+        <button class="kindle-abrir" onclick="abrirGoogleBooks()">Buscar el libro <i data-i="external-link" data-s="14"></i></button>
       </div>
     </div>
   </div>
@@ -229,6 +229,8 @@
       document.getElementById("kindleProgreso").style.width  = ((paginaActual + 1) / paginas.length * 100) + "%";
       document.getElementById("btnAnterior").disabled  = paginaActual === 0;
       document.getElementById("btnSiguiente").disabled = paginaActual === paginas.length - 1;
+      // Con una sola página no hacen falta los botones ni la barra
+      document.querySelectorAll(".kindle-nav, .kindle-progreso, .kindle-pagina-num").forEach(e => e.style.display = paginas.length > 1 ? "" : "none");
       document.getElementById("kindlePagina").scrollTop = 0;
     }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fossil Map | Edu's Prehistoric Explorer</title>
+  <title>Mapa de fósiles | Edu's Prehistoric Explorer</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -288,6 +288,7 @@
 <script>
 
 const ERA_COLORES = {
+  "Precámbrico": "#9a78c0",
   "Triásico":   "#c85030",
   "Jurásico":   "#2a9a40",
   "Cretácico":  "#3aaa30",
@@ -365,7 +366,7 @@ function filtrar(era) {
   pintarFiltros();
   renderMarcadores();
 }
-const ERAS = ['Paleozoico', 'Triásico', 'Jurásico', 'Cretácico', 'Cenozoico'];
+const ERAS = ['Precámbrico', 'Paleozoico', 'Triásico', 'Jurásico', 'Cretácico', 'Cenozoico'];
 function pintarFiltros() {
   document.getElementById('filtros').innerHTML = ['todos', ...ERAS].map(e =>
     `<button class="filtro-btn ${e === filtroActivo ? 'activo' : ''}" aria-pressed="${e === filtroActivo}" onclick="filtrar('${e}')">${e === 'todos' ? dos('Todos', 'Tous') : trCorto(e)}</button>`).join('');

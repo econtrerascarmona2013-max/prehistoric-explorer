@@ -13,7 +13,7 @@ var TIPOS_QUIZ = {
   grande: { sirve: mayorDe, distinto: function (a, b) { return mayorDe(a) > mayorDe(b) * 1.4; } },
   antiguo: { sirve: edadDe, distinto: function (a, b) { return edadDe(a) > edadDe(b) * 1.3; } },
   descripcion: { sirve: descripcionSinNombre, distinto: function () { return true; } },
-  foto: { sirve: function (a) { return a.id !== 54; }   /* Wikipedia no tiene foto de Liopleurodon */, distinto: function (a, b) { return iconoAnimal(a) === iconoAnimal(b); } }
+  foto: { sirve: function () { return true; }, distinto: function (a, b) { return iconoAnimal(a) === iconoAnimal(b); } }
 };
 // tipos: lista de tipos permitidos; usados: ids que no deben repetirse
 function crearPregunta(tipos, usados) {
