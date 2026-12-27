@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Books & Resources — Edu's Prehistoric Explorer</title>
+  <title>Books & Resources | Edu's Prehistoric Explorer</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <style>
@@ -18,13 +18,13 @@
     .card-libro:hover { border-color: var(--acento); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
     .libro-portada { aspect-ratio: 2/3; background: var(--surface2); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
     .libro-portada img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .portada-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; background: linear-gradient(135deg, var(--surface2), var(--surface)); }
-    .portada-emoji { font-size: 3.5rem; }
-    .portada-titulo-mini { font-family: 'Playfair Display', serif; font-size: 0.7rem; font-weight: 700; text-align: center; padding: 0 0.5rem; color: var(--texto-apagado); line-height: 1.3; }
+    .portada-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; background: var(--surface2); }
+    .portada-emoji { color: var(--texto-dim); }
+    .portada-titulo-mini { font-family: 'Playfair Display', serif; font-size: 0.78rem; font-weight: 700; text-align: center; padding: 0 0.5rem; color: var(--texto-apagado); line-height: 1.3; }
     .libro-info { padding: 1rem; flex: 1; display: flex; flex-direction: column; }
     .libro-titulo { font-family: 'Playfair Display', serif; font-size: 0.92rem; font-weight: 700; margin-bottom: 0.3rem; line-height: 1.3; }
     .libro-autor { font-size: 0.78rem; color: var(--texto-apagado); font-style: italic; margin-bottom: 0.5rem; }
-    .libro-categoria { margin-top: auto; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acento2); padding-top: 0.6rem; border-top: 1px solid var(--borde); }
+    .libro-categoria { margin-top: auto; font-size: 0.78rem; color: var(--acento2); padding-top: 0.6rem; border-top: 1px solid var(--borde); }
     .grid-recursos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
     .card-recurso { background: var(--surface); border: 1px solid var(--borde); border-radius: 6px; padding: 1.5rem; transition: border-color 0.2s; }
     .card-recurso:hover { border-color: var(--acento2); }
@@ -32,7 +32,7 @@
     .recurso-titulo { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
     .recurso-url { font-size: 0.75rem; color: var(--acento); margin-bottom: 0.7rem; font-style: italic; }
     .recurso-desc { font-size: 0.85rem; color: var(--texto-apagado); line-height: 1.6; }
-    .recurso-tipo { display: inline-block; margin-top: 0.8rem; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.12rem 0.5rem; border-radius: 2px; background: rgba(125,191,168,0.1); color: var(--acento2); border: 1px solid rgba(125,191,168,0.2); }
+    .recurso-tipo { display: inline-block; margin-top: 0.8rem; font-size: 0.78rem; padding: 0.12rem 0.5rem; border-radius: 2px; background: rgba(125,191,168,0.1); color: var(--acento2); border: 1px solid rgba(125,191,168,0.2); }
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
     .modal-overlay.visible { opacity: 1; pointer-events: all; }
     .modal-kindle { background: #1a1612; border: 1px solid #3a3020; border-radius: 12px; max-width: 600px; width: 100%; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; transform: scale(0.95); transition: transform 0.3s; box-shadow: 0 30px 80px rgba(0,0,0,0.8); }
@@ -63,28 +63,9 @@
     .kindle-abrir:hover { opacity: 0.85; }
   </style>
 </head>
-<body>
+<body data-page="books">
 
-  <nav>
-    <a class="nav-logo" href="../index.html"><span>🦕</span> Edu's Prehistoric Explorer</a>
-    <ul class="nav-links">
-      <li><a href="../explorer/index.html"   id="nav-explorer"></a></li>
-      <li><a href="../landscapes/index.html" id="nav-landscapes"></a></li>
-      <li><a href="../fossil/index.html"     id="nav-fossil"></a></li>
-      <li><a href="../gallery/index.html"    id="nav-gallery"></a></li>
-      <li><a href="../news/index.html"       id="nav-news"></a></li>
-      <li><a href="index.html" class="activo" id="nav-books"></a></li>
-      <li><a href="../updates/index.html"    id="nav-updates"></a></li>
-      <li><a href="../comparator/index.html" id="nav-comparator"></a></li>
-      <li><a href="../timeline/index.html" id="nav-timeline"></a></li>
-      <li><a href="../fossilmap/index.html" id="nav-fossilmap"></a></li>
-    </ul>
-    <div class="selector-idioma">
-      <button class="btn-idioma" onclick="setLang('es')">ES</button>
-      <button class="btn-idioma" onclick="setLang('fr')">FR</button>
-    </div>
-    <button class="btn-modo" id="btn-modo" onclick="toggleModo()" title="Cambiar modo"></button>
-  </nav>
+  <nav id="nav"></nav>
 
   <div class="contenedor">
     <p class="seccion-label" id="seccion-label"></p>
@@ -110,27 +91,25 @@
           <div class="kindle-titulo" id="kindleTitulo"></div>
           <div class="kindle-autor" id="kindleAutor"></div>
         </div>
-        <button class="kindle-cerrar" onclick="cerrarModal()">✕</button>
+        <button class="kindle-cerrar" onclick="cerrarModal()"><i data-i="x" data-s="18"></i></button>
       </div>
       <div class="kindle-pagina" id="kindlePagina"></div>
       <div class="kindle-footer">
         <div class="kindle-nav">
-          <button class="kindle-btn" id="btnAnterior" onclick="cambiarPagina(-1)">← Anterior</button>
-          <button class="kindle-btn" id="btnSiguiente" onclick="cambiarPagina(1)">Siguiente →</button>
+          <button class="kindle-btn" id="btnAnterior" onclick="cambiarPagina(-1)"><i data-i="chevron-left" data-s="16"></i> Anterior</button>
+          <button class="kindle-btn" id="btnSiguiente" onclick="cambiarPagina(1)">Siguiente <i data-i="chevron-right" data-s="16"></i></button>
         </div>
         <div class="kindle-progreso"><div class="kindle-progreso-fill" id="kindleProgreso"></div></div>
         <div class="kindle-pagina-num" id="kindlePaginaNum"></div>
-        <button class="kindle-abrir" onclick="abrirGoogleBooks()">Leer completo ↗</button>
+        <button class="kindle-abrir" onclick="abrirGoogleBooks()">Leer completo <i data-i="external-link" data-s="14"></i></button>
       </div>
     </div>
   </div>
 
-  <footer>
-    <div class="footer-logo">🦕 Edu's Prehistoric Explorer</div>
-    <p id="footer-copy"></p>
-  </footer>
+  <footer id="footer"></footer>
 
   <script src="../data.js"></script>
+<script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
   <script>
     
     const RECURSOS = [
@@ -149,24 +128,10 @@
 
     function renderPagina() {
       const lang = getLang();
-      document.getElementById("nav-explorer").textContent   = t("nav_explorer");
-      document.getElementById("nav-landscapes").textContent = t("nav_landscapes");
-      document.getElementById("nav-fossil").textContent     = t("nav_fossil");
-      document.getElementById("nav-gallery").textContent    = t("nav_gallery");
-      document.getElementById("nav-news").textContent       = t("nav_news");
-      document.getElementById("nav-books").textContent      = t("nav_books");
-      document.getElementById("nav-updates").textContent    = t("nav_updates");
-      document.getElementById("nav-comparator").textContent = t("nav_comparator");
-      document.getElementById('nav-timeline').textContent = getLang() === 'fr' ? 'Chronologie' : 'Timeline';
-      document.getElementById('nav-fossilmap').textContent = getLang() === 'fr' ? 'Carte fossile' : 'Mapa fósil';
-      document.querySelectorAll(".btn-idioma").forEach(b => {
-        b.classList.remove("activo");
-        if (b.textContent.trim() === lang.toUpperCase()) b.classList.add("activo");
-      });
+      chrome('books');
       document.getElementById("seccion-label").textContent  = t("books_label");
       document.getElementById("seccion-titulo").textContent = t("books_titulo");
       document.getElementById("seccion-sub").textContent    = t("books_sub");
-      document.getElementById("footer-copy").textContent    = t("footer_copy");
       document.getElementById("tabs").innerHTML = `
         <button class="tab-btn ${tabActual==="recomendados"?"activo":""}" onclick="cambiarTab('recomendados',this)">${t("tab_recomendados")}</button>
         <button class="tab-btn ${tabActual==="digitales"?"activo":""}" onclick="cambiarTab('digitales',this)">${t("tab_digitales")}</button>
@@ -176,7 +141,7 @@
       document.getElementById("gridDigitales").innerHTML    = LIBROS_DATA.filter(l => l.tipo === "digital").map(l => cardLibro(l)).join("");
       document.getElementById("gridRecursos").innerHTML     = RECURSOS.map(r => `
         <div class="card-recurso">
-          <div class="recurso-icono">${r.icono}</div>
+          <div class="recurso-icono">${emo(r.icono, 28)}</div>
           <div class="recurso-titulo">${r.titulo}</div>
           <div class="recurso-url">${r.url}</div>
           <p class="recurso-desc">${r.desc}</p>
@@ -191,7 +156,7 @@
           <div class="libro-portada">
             ${l.portada ? `<img src="${l.portada}" alt="${l.titulo}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">` : ""}
             <div class="portada-fallback" ${l.portada ? 'style="display:none"' : ""}>
-              <div class="portada-emoji">${l.emoji}</div>
+              <div class="portada-emoji">${emo(l.emoji, 40)}</div>
               <div class="portada-titulo-mini">${l.titulo}</div>
             </div>
           </div>
@@ -221,9 +186,9 @@
       document.getElementById("kindleAutor").textContent  = libroActual.autor;
       const mini = document.getElementById("kindlePortadaMini");
       if (libroActual.portada) {
-        mini.innerHTML = `<img src="${libroActual.portada}" alt="${libroActual.titulo}" onerror="this.parentElement.textContent='${libroActual.emoji}'">`;
+        mini.innerHTML = `<img src="${libroActual.portada}" alt="${libroActual.titulo}" onerror="this.parentElement.innerHTML=emo('${libroActual.emoji}', 24)">`;
       } else {
-        mini.textContent = libroActual.emoji;
+        mini.innerHTML = emo(libroActual.emoji, 24);
       }
       renderPaginaKindle();
       document.getElementById("modalOverlay").classList.add("visible");
@@ -266,17 +231,5 @@
 
     renderPagina();
   </script>
-<script>
-  (function() {
-    const modo = localStorage.getItem('modo') || 'oscuro';
-    if (modo === 'claro') document.body.classList.add('claro');
-    document.getElementById('btn-modo').textContent = modo === 'claro' ? '🌙' : '☀️';
-  })();
-  function toggleModo() {
-    const esClaro = document.body.classList.toggle('claro');
-    localStorage.setItem('modo', esClaro ? 'claro' : 'oscuro');
-    document.getElementById('btn-modo').textContent = esClaro ? '🌙' : '☀️';
-  }
-</script>
 </body>
 </html>

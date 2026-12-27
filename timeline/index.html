@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Timeline Geológico — Edu's Prehistoric Explorer</title>
+  <title>Timeline Geológico | Edu's Prehistoric Explorer</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <style>
@@ -35,20 +35,25 @@
     /* ── PANEL DERECHO ── */
     #panel {
       position: fixed;
-      top: 70px;
-      right: 2rem;
-      z-index: 100;
-      width: 320px;
-      max-height: calc(100vh - 220px);
+      top: 76px;
+      right: 1.5rem;
+      z-index: 90;
+      width: 340px;
+      max-height: calc(100vh - 92px - var(--alto-barra, 130px));
       overflow-y: auto;
-      scrollbar-width: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
+      padding: 1.1rem 1.2rem;
+      background: rgba(6,8,16,0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
     }
-    #panel::-webkit-scrollbar { display: none; }
+    /* Esta página siempre tiene fondo oscuro, también en modo claro */
+    #panel, #timeline-bar { --texto-apagado: #b3ad9d; --texto-dim: #8f8a7b; }
 
     .panel-era {
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+      font-size: 0.78rem;
       margin-bottom: 0.3rem;
       transition: color 0.8s;
     }
@@ -60,12 +65,15 @@
       margin-bottom: 0.2rem;
       transition: color 0.6s;
     }
+    .panel-mapa { font-size: 0.85rem; color: var(--texto-apagado); font-style: italic; margin: 0.5rem 0 0.2rem; line-height: 1.4; }
+    .panel-leyenda { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; margin: 0.4rem 0 0.8rem; font-size: 0.8rem; color: var(--texto-apagado); }
+    .panel-leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.35rem; }
+    .panel-credito { font-size: 0.78rem; color: var(--texto-dim); margin-top: 1.2rem; line-height: 1.4; }
     .panel-ma {
       font-size: 0.78rem;
       color: var(--texto-apagado);
       font-style: italic;
       margin-bottom: 1rem;
-      letter-spacing: 0.05em;
     }
     .panel-divisor {
       height: 1px;
@@ -75,13 +83,11 @@
     .panel-descripcion {
       font-size: 0.88rem;
       line-height: 1.75;
-      color: rgba(232,224,208,0.72);
+      color: rgba(232,224,208,0.92);
       margin-bottom: 1.2rem;
     }
     .panel-seccion {
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      font-size: 0.78rem;
       color: var(--texto-apagado);
       margin-bottom: 0.5rem;
     }
@@ -97,7 +103,7 @@
       border-radius: 3px;
       padding: 0.2rem 0.6rem;
       font-size: 0.78rem;
-      color: rgba(232,224,208,0.65);
+      color: rgba(232,224,208,0.85);
       transition: border-color 0.3s;
     }
     .panel-eventos {
@@ -108,7 +114,7 @@
     }
     .evento-item {
       font-size: 0.8rem;
-      color: rgba(232,224,208,0.6);
+      color: rgba(232,224,208,0.85);
       padding-left: 0.8rem;
       border-left: 2px solid rgba(255,255,255,0.1);
       line-height: 1.4;
@@ -117,11 +123,9 @@
     .badge-extincion {
       display: inline-block;
       background: rgba(212,112,74,0.15);
-      color: #d4704a;
+      color: #e58a66;
       border: 1px solid rgba(212,112,74,0.35);
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 0.75rem;
       padding: 0.15rem 0.5rem;
       border-radius: 2px;
       margin-bottom: 0.8rem;
@@ -156,7 +160,8 @@
       opacity: 0.5;
       position: relative;
       cursor: pointer;
-      flex-shrink: 0;
+      flex: 1 1 0;
+      min-width: 0;
     }
     .tl-segmento:hover { opacity: 0.85; height: 110%; }
     .tl-segmento.activo {
@@ -174,7 +179,7 @@
       border: 1px solid rgba(255,255,255,0.1);
       border-radius: 3px;
       padding: 0.25rem 0.6rem;
-      font-size: 0.7rem;
+      font-size: 0.78rem;
       white-space: nowrap;
       color: #e8e0d0;
       pointer-events: none;
@@ -183,9 +188,11 @@
     }
     .tl-segmento:hover .tl-segmento-tooltip { opacity: 1; }
 
+    /* El primer y el último punto del deslizador caen en el centro del primer y último segmento */
     #tl-slider-wrap {
       position: relative;
-      width: 100%;
+      width: calc(100% - 100% / var(--n, 17) + 18px);
+      margin: 0 auto;
       height: 20px;
       display: flex;
       align-items: center;
@@ -215,20 +222,32 @@
 
     #tl-labels {
       display: flex;
-      justify-content: space-between;
+      gap: 2px;
       margin-top: 0.3rem;
-      font-size: 0.65rem;
-      color: rgba(232,224,208,0.3);
-      letter-spacing: 0.05em;
+      font-size: 0.78rem;
+      color: var(--texto-apagado);
+    }
+    #tl-labels span {
+      min-width: 0;
+      text-align: center;
+      border-top: 2px solid rgba(232,224,208,0.25);
+      padding-top: 0.2rem;
+      margin: 0 1px;
+      white-space: nowrap;
     }
 
-    /* ── ANIMACIÓN ENTRADA PANEL ── */
-    .panel-fade {
-      animation: fadeSlide 0.4s ease forwards;
-    }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateX(10px); }
-      to   { opacity: 1; transform: translateX(0); }
+    /* ── MÓVIL: globo arriba, información debajo ── */
+    @media (max-width: 700px) {
+      #panel {
+        top: auto;
+        left: 0.8rem; right: 0.8rem;
+        bottom: calc(var(--alto-barra, 130px) + 0.6rem);
+        width: auto;
+        height: 42vh;
+        max-height: none;
+      }
+      #timeline-bar { padding: 0.8rem 1rem 1rem; }
+      #tl-labels { font-size: 0.7rem; }
     }
 
     /* ── INDICADOR CENTRAL ── */
@@ -248,41 +267,29 @@
       font-size: clamp(2.5rem, 5vw, 4rem);
       font-weight: 900;
       opacity: 0.08;
-      letter-spacing: 0.05em;
       transition: color 1s;
       text-shadow: 0 0 60px currentColor;
     }
   </style>
 </head>
-<body>
+<body data-page="timeline">
     <canvas id="globoCanvas"></canvas>
 <div id="epochOverlay"></div>
 
-<nav>
-  <a class="nav-logo" href="../index.html"><span>🦕</span> Edu's Prehistoric Explorer</a>
-  <ul class="nav-links">
-    <li><a href="../explorer/index.html"   id="nav-explorer"></a></li>
-    <li><a href="../landscapes/index.html" id="nav-landscapes"></a></li>
-    <li><a href="../fossil/index.html"     id="nav-fossil"></a></li>
-    <li><a href="../gallery/index.html"    id="nav-gallery"></a></li>
-    <li><a href="../news/index.html"       id="nav-news"></a></li>
-    <li><a href="../books/index.html"      id="nav-books"></a></li>
-    <li><a href="../updates/index.html"    id="nav-updates"></a></li>
-    <li><a href="../comparator/index.html" id="nav-comparator"></a></li>
-    <li><a href="index.html" class="activo" id="nav-timeline"></a></li>
-    <li><a href="../fossilmap/index.html" id="nav-fossilmap"></a></li>
-  </ul>
-  <div class="selector-idioma">
-    <button class="btn-idioma" onclick="setLang('es')">ES</button>
-    <button class="btn-idioma" onclick="setLang('fr')">FR</button>
-  </div>
-  <button class="btn-modo" id="btn-modo" onclick="toggleModo()" title="Cambiar modo"></button>
-</nav>
+<nav id="nav"></nav>
 
 <div id="panel">
   <div class="panel-era" id="p-era"></div>
   <div class="panel-nombre" id="p-nombre"></div>
   <div class="panel-ma" id="p-ma"></div>
+  <div class="panel-mapa" id="p-mapa"></div>
+  <div class="panel-leyenda" id="p-leyenda">
+    <span><i style="background:#0e2a4a"></i>Mar profundo</span>
+    <span><i style="background:#348096"></i>Mar poco profundo</span>
+    <span><i style="background:#688c4e"></i>Tierras bajas</span>
+    <span><i style="background:#a08c56"></i>Tierras altas</span>
+    <span><i style="background:#eceff5"></i>Hielo</span>
+  </div>
   <div id="p-extincion"></div>
   <div class="panel-divisor" id="p-divisor"></div>
   <div class="panel-descripcion" id="p-desc"></div>
@@ -290,6 +297,7 @@
   <div class="panel-fauna" id="p-fauna"></div>
   <div class="panel-seccion">Eventos clave</div>
   <div class="panel-eventos" id="p-eventos"></div>
+  <div class="panel-credito">Mapas: datos PALEOMAP de C. R. Scotese (licencia CC BY 4.0), procesados por J. S. Arias. El hielo y el relieve son aproximados.</div>
 </div>
 
 <div id="indicador-central">
@@ -301,16 +309,11 @@
   <div id="tl-slider-wrap">
     <input type="range" id="tl-slider" min="0" step="1">
   </div>
-  <div id="tl-labels">
-    <span>4.600 Ma</span>
-    <span>Paleozoico</span>
-    <span>Mesozoico</span>
-    <span>Cenozoico</span>
-    <span>Hoy</span>
-  </div>
+  <div id="tl-labels"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../data.js"></script>
+<script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
 <script>
 const PERIODOS = [
   { id:"hadeico",      nombre:"Hadeico",          era:"Hadeico",         ma:"4.600 – 4.000 Ma", color:"#8b4513", globoColor:[0.55,0.27,0.07], atmosfera:"#ff4400", evento:"Formación de la Tierra. Océanos de magma, bombardeo meteorítico constante. Sin vida.", fauna:[], eventos:["Formación de la Luna por impacto de Theia (~4.500 Ma)","Primeros minerales: circones de Australia (~4.400 Ma)"], extincion:false },
@@ -318,14 +321,14 @@ const PERIODOS = [
   { id:"proterozoico", nombre:"Proterozoico",      era:"Proterozoico",    ma:"2.500 – 635 Ma",   color:"#6a6a30", globoColor:[0.42,0.42,0.19], atmosfera:"#aaaa00", evento:"Gran Oxidación: el O₂ llena la atmósfera. Tierra Bola de Nieve. Primeros eucariotas.", fauna:["🦠 Eucariotas","🟢 Algas"], eventos:["Gran Oxidación (~2.400 Ma)","Tierra Bola de Nieve (~700 Ma)","Primeros multicelulares (~600 Ma)"], extincion:false },
   { id:"ediacárico",   nombre:"Ediacárico",        era:"Proterozoico",    ma:"635 – 541 Ma",     color:"#7a8a55", globoColor:[0.48,0.54,0.33], atmosfera:"#88aa44", evento:"Primera fauna compleja: Dickinsonia, Charnia. Cuerpos blandos sin esqueleto. Mares poco profundos.", fauna:["🫧 Dickinsonia","🫧 Charnia","🫧 Spriggina"], eventos:["Primera biota animal compleja (~575 Ma)"], extincion:false },
   { id:"cambrico",     nombre:"Cámbrico",          era:"Paleozoico",      ma:"541 – 485 Ma",     color:"#4a9a7a", globoColor:[0.29,0.60,0.48], atmosfera:"#44bbaa", evento:"Explosión Cámbrica: aparecen casi todos los grupos animales. Trilobites, Anomalocaris. Evolución del ojo.", fauna:["🦀 Trilobites","🦑 Anomalocaris","🐌 Hallucigenia","🦐 Opabinia"], eventos:["Explosión Cámbrica (~538 Ma)","Primer ojo complejo (~530 Ma)"], extincion:false },
-  { id:"ordovicico",   nombre:"Ordovícico",        era:"Paleozoico",      ma:"485 – 444 Ma",     color:"#3a8a6a", globoColor:[0.23,0.54,0.42], atmosfera:"#33aa88", evento:"Máxima biodiversidad marina del Paleozoico. Termina con extinción masiva: 85% de especies.", fauna:["🦑 Cefalópodos gigantes","🦀 Trilobites","🐠 Primeros peces con mandíbula"], eventos:["Extinción Ordovícico-Silúrico (444 Ma) — 85% especies"], extincion:true },
+  { id:"ordovicico",   nombre:"Ordovícico",        era:"Paleozoico",      ma:"485 – 444 Ma",     color:"#3a8a6a", globoColor:[0.23,0.54,0.42], atmosfera:"#33aa88", evento:"Máxima biodiversidad marina del Paleozoico. Termina con extinción masiva: 85% de especies.", fauna:["🦑 Cefalópodos gigantes","🦀 Trilobites","🐠 Primeros peces con mandíbula"], eventos:["Extinción Ordovícico-Silúrico (444 Ma): 85% especies"], extincion:true },
   { id:"silurico",     nombre:"Silúrico",          era:"Paleozoico",      ma:"444 – 419 Ma",     color:"#4a9a60", globoColor:[0.29,0.60,0.38], atmosfera:"#44aa66", evento:"Las plantas conquistan la tierra. Euriptéridos gigantes en los mares. Primeros tiburones.", fauna:["🦂 Euriptéridos","🐟 Peces con mandíbula","🦈 Primeros tiburones","🌱 Primeras plantas terrestres"], eventos:["Primeras plantas vasculares (~430 Ma)","Primeros tiburones (~420 Ma)"], extincion:false },
-  { id:"devonico",     nombre:"Devónico",          era:"Paleozoico",      ma:"419 – 359 Ma",     color:"#c8a030", globoColor:[0.78,0.63,0.19], atmosfera:"#ddaa00", evento:"Edad de los Peces. Dunkleosteus de 9m. Tiktaalik sale del agua. Primeros bosques. Extinción 75%.", fauna:["🐟 Dunkleosteus","🐟 Tiktaalik","🦎 Primeros tetrápodos","🌳 Primeros bosques"], eventos:["Primeros tetrápodos (~375 Ma)","Extinción Devónico tardío (359 Ma) — 75% especies"], extincion:true },
+  { id:"devonico",     nombre:"Devónico",          era:"Paleozoico",      ma:"419 – 359 Ma",     color:"#c8a030", globoColor:[0.78,0.63,0.19], atmosfera:"#ddaa00", evento:"Edad de los Peces. Dunkleosteus de 9m. Tiktaalik sale del agua. Primeros bosques. Extinción 75%.", fauna:["🐟 Dunkleosteus","🐟 Tiktaalik","🦎 Primeros tetrápodos","🌳 Primeros bosques"], eventos:["Primeros tetrápodos (~375 Ma)","Extinción Devónico tardío (359 Ma): 75% especies"], extincion:true },
   { id:"carbonifero",  nombre:"Carbonífero",       era:"Paleozoico",      ma:"359 – 299 Ma",     color:"#3a6a30", globoColor:[0.23,0.42,0.19], atmosfera:"#336622", evento:"Bosques de 30m. O₂ al 35%: insectos gigantes. Libélulas de 70cm. Primeros reptiles.", fauna:["🪲 Artropleura (2,5m)","🦟 Meganeura (70cm)","🦎 Primeros reptiles","🐸 Anfibios gigantes"], eventos:["O₂ al 35% (~310 Ma)","Primeros reptiles amniota (~320 Ma)"], extincion:false },
-  { id:"permico",      nombre:"Pérmico",           era:"Paleozoico",      ma:"299 – 252 Ma",     color:"#c87040", globoColor:[0.78,0.44,0.25], atmosfera:"#dd5500", evento:"Pangea completa. Sinápsidos dominan. La Gran Muerte: 96% de especies extintas. La peor extinción.", fauna:["🦎 Dimetrodon","🦎 Gorgonópsidos","🦎 Dicinodontos"], eventos:["Dimetrodon domina los continentes","Gran Extinción Pérmico-Triásico (252 Ma) — 96% especies"], extincion:true },
-  { id:"triasico",     nombre:"Triásico",          era:"Mesozoico",       ma:"252 – 201 Ma",     color:"#c85030", globoColor:[0.78,0.31,0.19], atmosfera:"#cc4422", evento:"Recuperación. Primeros dinosaurios y mamíferos. Mundo árido y caluroso. Extinción al final.", fauna:["🦖 Eoraptor","🐊 Primeros cocodrilos","🐢 Primeras tortugas","🐁 Primeros mamíferos"], eventos:["Primeros dinosaurios (~230 Ma)","Primeros mamíferos (~225 Ma)","Extinción Triásico-Jurásico (201 Ma) — 76% especies"], extincion:true },
-  { id:"jurasico",     nombre:"Jurásico",          era:"Mesozoico",       ma:"201 – 145 Ma",     color:"#2a9a40", globoColor:[0.16,0.60,0.25], atmosfera:"#22aa33", evento:"La edad de los gigantes. Brachiosaurus, Diplodocus. Archaeopteryx. Océanos cálidos y mares interiores.", fauna:["🦕 Brachiosaurus","🦕 Diplodocus","🦖 Allosaurus","🐦 Archaeopteryx","🦅 Pterosaurios"], eventos:["Archaeopteryx — primer ave (~150 Ma)","Pangea completamente dividida (~175 Ma)"], extincion:false },
-  { id:"cretacico",    nombre:"Cretácico",         era:"Mesozoico",       ma:"145 – 66 Ma",      color:"#3aaa30", globoColor:[0.23,0.67,0.19], atmosfera:"#33cc22", evento:"T. rex, Triceratops, Velociraptor. Primeras flores. Asteroide Chicxulub: 76% de especies extintas.", fauna:["🦖 T. rex","🦕 Triceratops","🦖 Velociraptor","🌸 Primeras flores","🦅 Quetzalcoatlus"], eventos:["Primeras flores (~130 Ma)","Impacto de Chicxulub (66 Ma) — 76% especies"], extincion:true },
+  { id:"permico",      nombre:"Pérmico",           era:"Paleozoico",      ma:"299 – 252 Ma",     color:"#c87040", globoColor:[0.78,0.44,0.25], atmosfera:"#dd5500", evento:"Pangea completa. Sinápsidos dominan. La Gran Muerte: 96% de especies extintas. La peor extinción.", fauna:["🦎 Dimetrodon","🦎 Gorgonópsidos","🦎 Dicinodontos"], eventos:["Dimetrodon domina los continentes","Gran Extinción Pérmico-Triásico (252 Ma): 96% especies"], extincion:true },
+  { id:"triasico",     nombre:"Triásico",          era:"Mesozoico",       ma:"252 – 201 Ma",     color:"#c85030", globoColor:[0.78,0.31,0.19], atmosfera:"#cc4422", evento:"Recuperación. Primeros dinosaurios y mamíferos. Mundo árido y caluroso. Extinción al final.", fauna:["🦖 Eoraptor","🐊 Primeros cocodrilos","🐢 Primeras tortugas","🐁 Primeros mamíferos"], eventos:["Primeros dinosaurios (~230 Ma)","Primeros mamíferos (~225 Ma)","Extinción Triásico-Jurásico (201 Ma): 76% especies"], extincion:true },
+  { id:"jurasico",     nombre:"Jurásico",          era:"Mesozoico",       ma:"201 – 145 Ma",     color:"#2a9a40", globoColor:[0.16,0.60,0.25], atmosfera:"#22aa33", evento:"La edad de los gigantes. Brachiosaurus, Diplodocus. Archaeopteryx. Océanos cálidos y mares interiores.", fauna:["🦕 Brachiosaurus","🦕 Diplodocus","🦖 Allosaurus","🐦 Archaeopteryx","🦅 Pterosaurios"], eventos:["Archaeopteryx: primer ave (~150 Ma)","Pangea completamente dividida (~175 Ma)"], extincion:false },
+  { id:"cretacico",    nombre:"Cretácico",         era:"Mesozoico",       ma:"145 – 66 Ma",      color:"#3aaa30", globoColor:[0.23,0.67,0.19], atmosfera:"#33cc22", evento:"T. rex, Triceratops, Velociraptor. Primeras flores. Asteroide Chicxulub: 76% de especies extintas.", fauna:["🦖 T. rex","🦕 Triceratops","🦖 Velociraptor","🌸 Primeras flores","🦅 Quetzalcoatlus"], eventos:["Primeras flores (~130 Ma)","Impacto de Chicxulub (66 Ma): 76% especies"], extincion:true },
   { id:"paleogeno",    nombre:"Paleógeno",         era:"Cenozoico",       ma:"66 – 23 Ma",       color:"#5a8aaa", globoColor:[0.35,0.54,0.67], atmosfera:"#5599bb", evento:"Recuperación. Mamíferos llenan los nichos. Primeros primates. Ballenas desde mamíferos terrestres.", fauna:["🐀 Mamíferos primitivos","🐒 Primeros primates","🐋 Pakicetus (ancestro ballenas)","🦅 Gastornis (2m)"], eventos:["Primeros primates (~65 Ma)","Ballenas desde mamíferos terrestres (~50 Ma)","Máximo térmico PETM (56 Ma)"], extincion:false },
   { id:"neogeno",      nombre:"Neógeno",           era:"Cenozoico",       ma:"23 – 2,6 Ma",      color:"#4a7a8a", globoColor:[0.29,0.48,0.54], atmosfera:"#4488aa", evento:"Megalodón domina océanos. Primeros homininos en África. Praderas globales. Lucy (3,2 Ma).", fauna:["🦈 Megalodón","🦍 Australopithecus","🦒 Primeras jirafas","🐆 Smilodon"], eventos:["Megalodón (23–3,6 Ma)","Separación humano-chimpancé (~7 Ma)","Australopithecus Lucy (~3,2 Ma)"], extincion:false },
   { id:"pleistoceno",  nombre:"Pleistoceno",       era:"Cenozoico",       ma:"2,6 Ma – 11.700 aC", color:"#90b8c8", globoColor:[0.56,0.72,0.78], atmosfera:"#aaccdd", evento:"Edad del Hielo. Mamuts, rinocerontes lanudos. Homo sapiens. Extinción de la megafauna.", fauna:["🦣 Mamut lanudo","🦏 Rinoceronte lanudo","🐆 Smilodon","🧑 Homo sapiens","🦴 Neanderthal"], eventos:["Homo sapiens (~300.000 aC)","Arte rupestre de Altamira (~36.000 aC)","Extinción megafauna (~12.000 aC)"], extincion:false },
@@ -351,6 +354,33 @@ starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
 const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.12, transparent: true, opacity: 0.7 });
 scene.add(new THREE.Points(starGeo, starMat));
 
+// Mapas de la Tierra por período. ma = edad de la instantánea; ilus = ilustración artística (no hay datos fiables)
+const MAPAS = {
+  hadeico: { img: 'mapas/hadeico.jpg', ilus: true }, arcaico: { img: 'mapas/arcaico.jpg', ilus: true },
+  proterozoico: { img: 'mapas/proterozoico.jpg', ilus: true }, 'ediacárico': { img: 'mapas/ediacarico.jpg', ilus: true },
+  cambrico: { img: 'mapas/cambrico.jpg', ma: 510 }, ordovicico: { img: 'mapas/ordovicico.jpg', ma: 465 },
+  silurico: { img: 'mapas/silurico.jpg', ma: 430 }, devonico: { img: 'mapas/devonico.jpg', ma: 390 },
+  carbonifero: { img: 'mapas/carbonifero.jpg', ma: 320 }, permico: { img: 'mapas/permico.jpg', ma: 275 },
+  triasico: { img: 'mapas/triasico.jpg', ma: 230 }, jurasico: { img: 'mapas/jurasico.jpg', ma: 170 },
+  cretacico: { img: 'mapas/cretacico.jpg', ma: 90 }, paleogeno: { img: 'mapas/paleogeno.jpg', ma: 50 },
+  neogeno: { img: 'mapas/neogeno.jpg', ma: 15 }, pleistoceno: { img: 'mapas/pleistoceno.jpg', ma: 0 },
+  holoceno: { img: 'mapas/holoceno.jpg', ma: 0 }
+};
+const texCache = {};
+const cargadorTex = new THREE.TextureLoader();
+function cargarTextura(url, cb) {
+  if (texCache[url]) return cb(texCache[url]);
+  cargadorTex.load(url, t => { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); texCache[url] = t; cb(t); }, undefined, () => cb(null));
+}
+function textoMapa(p) {
+  const m = MAPAS[p.id];
+  if (!m) return '';
+  if (m.ilus) return 'Ilustración artística. Antes del Cámbrico no hay reconstrucciones fiables de dónde estaban los continentes.';
+  if (p.id === 'pleistoceno') return 'Costas actuales con el hielo de las glaciaciones (aproximado). Entonces el nivel del mar estaba unos 120 m más bajo.';
+  if (p.id === 'holoceno') return 'Mapa de la Tierra actual.';
+  return 'Así era la Tierra hace unos ' + m.ma + ' millones de años (una instantánea dentro de este período).';
+}
+
 // Globo base
 const geoGlobo = new THREE.SphereGeometry(1, 64, 64);
 const matGlobo = new THREE.MeshPhongMaterial({
@@ -361,6 +391,12 @@ const matGlobo = new THREE.MeshPhongMaterial({
 });
 const globo = new THREE.Mesh(geoGlobo, matGlobo);
 scene.add(globo);
+
+// Segunda capa del globo para fundir de un mapa al siguiente (hija del globo: gira con él)
+const matGloboB = new THREE.MeshPhongMaterial({ color: new THREE.Color(1, 1, 1), emissive: new THREE.Color(0.06, 0.06, 0.06), transparent: true, opacity: 0, shininess: 25, specular: new THREE.Color(0.1, 0.2, 0.3) });
+const globoB = new THREE.Mesh(new THREE.SphereGeometry(1.002, 64, 64), matGloboB);
+globo.add(globoB);
+let fundido = 1, tokenMapa = 0;
 
 // Océano (capa ligeramente más grande, translúcida)
 const geoOcean = new THREE.SphereGeometry(1.002, 64, 64);
@@ -394,6 +430,9 @@ const matNubes = new THREE.MeshPhongMaterial({
 });
 const nubes = new THREE.Mesh(geoNubes, matNubes);
 scene.add(nubes);
+// El mapa ya trae sus propios océanos: se ocultan la capa de agua y la de nubes lisas
+ocean.visible = false;
+nubes.visible = false;
 
 // Iluminación
 const luzSol = new THREE.DirectionalLight(0xfff5e0, 1.4);
@@ -419,16 +458,22 @@ slider.value = 0;
 
 // Segmentos de color
 const tlPeriodos = document.getElementById('tl-periodos');
-// Anchos proporcionales a duración geológica (simplificado)
-const duraciones = [3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2,3.2];
-const totalDur   = duraciones.reduce((a,b) => a+b, 0);
+document.getElementById('timeline-bar').style.setProperty('--n', PERIODOS.length);
 tlPeriodos.innerHTML = PERIODOS.map((p, i) => {
-  const pct = (duraciones[i] / totalDur * 100).toFixed(3);
-  return `<div class="tl-segmento" id="seg-${i}" style="width:${pct}%;background:${p.color};color:${p.color}"
+  return `<div class="tl-segmento" id="seg-${i}" style="background:${p.color};color:${p.color}"
     onclick="irAPeriodo(${i})" title="${p.nombre}">
     <div class="tl-segmento-tooltip">${p.nombre}</div>
   </div>`;
 }).join('');
+
+// Etiquetas de las eras: cada una ocupa justo el ancho de sus períodos
+const ERAS = [];
+PERIODOS.forEach(p => {
+  const era = ['Paleozoico', 'Mesozoico', 'Cenozoico'].includes(p.era) ? p.era : 'Precámbrico';
+  const ultima = ERAS[ERAS.length - 1];
+  if (ultima && ultima.era === era) ultima.n++; else ERAS.push({ era, n: 1 });
+});
+document.getElementById('tl-labels').innerHTML = ERAS.map(e => `<span style="flex:${e.n} 1 0">${e.era}</span>`).join('');
 
 function irAPeriodo(idx) {
   slider.value = idx;
@@ -443,7 +488,12 @@ function actualizarPeriodo(idx) {
   const p = PERIODOS[idx];
   if (!p) return;
 
-  colorObjetivo = new THREE.Color(...p.globoColor);
+  const mapa = MAPAS[p.id], token = ++tokenMapa;
+  colorObjetivo = mapa ? new THREE.Color(1, 1, 1) : new THREE.Color(...p.globoColor);
+  if (mapa) cargarTextura(mapa.img, tex => {
+    if (token !== tokenMapa || !tex) return;
+    matGloboB.map = tex; matGloboB.needsUpdate = true; matGloboB.opacity = 0; fundido = 0;
+  });
   matAtmos.color.set(new THREE.Color(p.atmosfera));
   document.getElementById('epochOverlay').style.background = p.atmosfera;
   document.querySelectorAll('.tl-segmento').forEach((s,i) => s.classList.toggle('activo', i === idx));
@@ -452,18 +502,23 @@ function actualizarPeriodo(idx) {
 }
 
 function actualizarPanel(p) {
+  ['panel', 'indicador-central'].forEach(id => { const el = document.getElementById(id); el.classList.remove('cambio'); void el.offsetWidth; el.classList.add('cambio'); });
   document.getElementById('p-era').textContent    = p.era;
-  document.getElementById('p-era').style.color    = p.color;
+  // Color del período aclarado para que se lea sobre el fondo oscuro
+  const colorTexto = `color-mix(in srgb, ${p.color} 60%, white)`;
+  document.getElementById('p-era').style.color    = colorTexto;
   document.getElementById('p-nombre').textContent = p.nombre;
-  document.getElementById('p-nombre').style.color = p.color;
+  document.getElementById('p-nombre').style.color = colorTexto;
   document.getElementById('p-ma').textContent     = p.ma;
-  document.getElementById('p-divisor').style.background = `linear-gradient(to right, ${p.color}, transparent)`;
+  document.getElementById('p-mapa').textContent   = textoMapa(p);
+  document.getElementById('p-leyenda').style.display = (MAPAS[p.id] && !MAPAS[p.id].ilus) ? 'flex' : 'none';
+  document.getElementById('p-divisor').style.background = p.color;
   document.getElementById('p-desc').textContent   = p.evento;
   document.getElementById('p-extincion').innerHTML = p.extincion
-    ? '<span class="badge-extincion">💀 Extinción masiva</span>' : '';
+    ? '<span class="badge-extincion">' + ico('skull', 14) + ' Extinción masiva</span>' : '';
 
   document.getElementById('p-fauna').innerHTML = p.fauna
-    .map(f => `<span class="fauna-chip">${f}</span>`).join('');
+    .map(f => `<span class="fauna-chip">${emo(f, 14)}</span>`).join('');
 
   document.getElementById('p-eventos').innerHTML = p.eventos
     .map(e => `<div class="evento-item" style="border-left-color:${p.color}">${e}</div>`).join('');
@@ -471,11 +526,7 @@ function actualizarPanel(p) {
   document.getElementById('ind-nombre').textContent = p.nombre;
   document.getElementById('ind-nombre').style.color = p.color;
 
-  // Animación
-  const panel = document.getElementById('panel');
-  panel.classList.remove('panel-fade');
-  void panel.offsetWidth;
-  panel.classList.add('panel-fade');
+  document.getElementById('panel').scrollTop = 0;
 
   // Ocultar indicador central tras 2s
   const ind = document.getElementById('indicador-central');
@@ -509,12 +560,27 @@ window.addEventListener('touchmove', e => {
   prevX = e.touches[0].clientX;
 });
 
-// Resize
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
+// Encaja el globo en el hueco libre: a la izquierda del panel (ordenador) o encima de él (móvil)
+function ajustarCamara() {
+  const W = window.innerWidth, H = window.innerHeight, NAV = 60;
+  const barra = document.getElementById('timeline-bar').offsetHeight;
+  document.documentElement.style.setProperty('--alto-barra', barra + 'px');
+  const panel = document.getElementById('panel').getBoundingClientRect();
+  const movil = W <= 700;
+  const anchoLibre = movil ? W : panel.left;
+  const altoLibre  = (movil ? panel.top : H - barra) - NAV;
+  const cx = anchoLibre / 2, cy = NAV + altoLibre / 2;
+  // Distancia a la que la atmósfera (radio 1.08) ocupa el 94 % del hueco
+  const diametro = Math.max(80, Math.min(anchoLibre, altoLibre) * 0.94);
+  const tanMedio = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  camera.position.z = 1.08 / Math.sin(Math.atan(diametro / H * tanMedio));
+  camera.aspect = W / H;
+  camera.setViewOffset(W, H, W / 2 - cx, H / 2 - cy, W, H);
+  renderer.setSize(W, H);
+  const ind = document.getElementById('indicador-central');
+  ind.style.left = cx + 'px'; ind.style.top = cy + 'px';
+}
+window.addEventListener('resize', ajustarCamara);
 
 // ── LOOP ──
 function animate() {
@@ -523,6 +589,11 @@ function animate() {
   colorActual.lerp(colorObjetivo, 0.08);
   matGlobo.color.copy(colorActual);
   matGlobo.emissive.set(colorActual.r * 0.06, colorActual.g * 0.06, colorActual.b * 0.06);
+  if (fundido < 1) {                       // fundido suave entre mapas
+    fundido = Math.min(1, fundido + 0.05);
+    matGloboB.opacity = fundido;
+    if (fundido >= 1) { matGlobo.map = matGloboB.map; matGlobo.needsUpdate = true; matGloboB.opacity = 0; }
+  }
 
   // Rotación automática
   if (!isDragging) {
@@ -542,37 +613,18 @@ function animate() {
 // ── NAV ──
 function renderNav() {
   const lang = getLang();
-  document.getElementById('nav-explorer').textContent   = t('nav_explorer');
-  document.getElementById('nav-landscapes').textContent = t('nav_landscapes');
-  document.getElementById('nav-fossil').textContent     = t('nav_fossil');
-  document.getElementById('nav-gallery').textContent    = t('nav_gallery');
-  document.getElementById('nav-news').textContent       = t('nav_news');
-  document.getElementById('nav-books').textContent      = t('nav_books');
-  document.getElementById('nav-updates').textContent    = t('nav_updates');
-  document.getElementById('nav-comparator').textContent = t('nav_comparator');
-  document.getElementById('nav-timeline').textContent   = lang === 'fr' ? 'Chronologie' : 'Timeline';
-  document.getElementById('nav-fossilmap').textContent = getLang() === 'fr' ? 'Carte fossile' : 'Mapa fósil';
-  document.querySelectorAll('.btn-idioma').forEach(b => {
-    b.classList.toggle('activo', b.textContent.trim() === lang.toUpperCase());
-  });
+      chrome('timeline');
   
 }
 
-// Modo claro/oscuro
-(function() {
-  const modo = localStorage.getItem('modo') || 'oscuro';
-  if (modo === 'claro') document.body.classList.add('claro');
-  document.getElementById('btn-modo').textContent = modo === 'claro' ? '🌙' : '☀️';
-})();
-function toggleModo() {
-  const esClaro = document.body.classList.toggle('claro');
-  localStorage.setItem('modo', esClaro ? 'claro' : 'oscuro');
-  document.getElementById('btn-modo').textContent = esClaro ? '🌙' : '☀️';
-}
+window.renderPagina = renderNav;
 
 // Init
 renderNav();
 actualizarPeriodo(0);
+ajustarCamara();
+if (document.fonts) document.fonts.ready.then(ajustarCamara);
+Object.keys(MAPAS).forEach((k, i) => setTimeout(() => cargarTextura(MAPAS[k].img, () => {}), 1200 + i * 350));   // precarga el resto
 animate();
 </script>
 </body>

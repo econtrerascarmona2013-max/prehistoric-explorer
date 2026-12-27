@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin — Edu's Prehistoric Explorer</title>
+  <title>Admin: Edu's Prehistoric Explorer</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
@@ -246,7 +246,7 @@
 <!-- LOGIN -->
 <div id="login-screen">
   <div class="login-box">
-    <div style="font-size:2.5rem;margin-bottom:0.5rem">🔒</div>
+    <div style="margin-bottom:0.5rem"><i data-i="lock" data-s="40"></i></div>
     <h2>Panel Admin</h2>
     <p>Acceso restringido</p>
     <input type="password" class="login-input" id="pwd-input" placeholder="Contraseña" onkeydown="if(event.key==='Enter')login()">
@@ -258,21 +258,21 @@
 <nav>
   <a class="nav-logo" href="index.html"><span>🦕</span> Edu's Prehistoric Explorer</a>
   <ul class="nav-links">
-    <li><a href="index.html">← Volver al sitio</a></li>
+    <li><a href="index.html"><i data-i="arrow-left" data-s="16"></i> Volver al sitio</a></li>
   </ul>
   <button class="btn-modo" id="btn-modo" onclick="toggleModo()" title="Cambiar modo"></button>
 </nav>
  
 <div class="admin-wrap">
-  <div class="admin-titulo">⚙️ Panel de Administración</div>
+  <div class="admin-titulo"><i data-i="settings" data-s="22"></i> Panel de Administración</div>
   <div class="admin-subtitulo">Rellena el formulario y sigue las instrucciones para añadir contenido al sitio.</div>
  
   <!-- TABS -->
   <div class="tabs">
-    <button class="tab activo" onclick="cambiarTab('animales', this)">🦖 Animal</button>
-    <button class="tab" onclick="cambiarTab('noticia',  this)">📰 Noticia</button>
-    <button class="tab" onclick="cambiarTab('yacimiento', this)">🗺️ Yacimiento</button>
-    <button class="tab" onclick="cambiarTab('libro',    this)">📚 Libro</button>
+    <button class="tab activo" onclick="cambiarTab('animales', this)"><i data-i="bone" data-s="16"></i> Animal</button>
+    <button class="tab" onclick="cambiarTab('noticia',  this)"><i data-i="newspaper" data-s="16"></i> Noticia</button>
+    <button class="tab" onclick="cambiarTab('yacimiento', this)"><i data-i="map-pin" data-s="16"></i> Yacimiento</button>
+    <button class="tab" onclick="cambiarTab('libro',    this)"><i data-i="library" data-s="16"></i> Libro</button>
   </div>
  
   <!-- ══════════════════ ANIMAL ══════════════════ -->
@@ -355,9 +355,9 @@
         <textarea id="a-desc" placeholder="Descripción del animal..."></textarea>
       </div>
       <div class="form-group">
-        <label>URL imagen (Wikipedia u otra)</label>
-        <input type="text" id="a-img" placeholder="https://upload.wikimedia.org/...">
-        <div class="form-ayuda">Usa URLs de Wikimedia Commons para mejor compatibilidad en GitHub Pages.</div>
+        <label>Artículo de Wikipedia para la imagen (en inglés)</label>
+        <input type="text" id="a-img" placeholder="Ej: Spinosaurus">
+        <div class="form-ayuda">La imagen se carga sola desde Wikipedia. Escribe el título exacto del artículo.</div>
       </div>
       <div class="form-group">
         <label>ID nuevo (número siguiente al último)</label>
@@ -366,7 +366,7 @@
       </div>
     </div>
  
-    <button class="generar-btn" onclick="generarAnimal()">Generar instrucciones →</button>
+    <button class="generar-btn" onclick="generarAnimal()">Generar instrucciones <i data-i="chevron-right" data-s="16"></i></button>
   </div>
  
   <!-- ══════════════════ NOTICIA ══════════════════ -->
@@ -400,8 +400,8 @@
         <input type="text" id="n-url" placeholder="https://...">
       </div>
       <div class="form-group">
-        <label>URL imagen</label>
-        <input type="text" id="n-img" placeholder="https://upload.wikimedia.org/...">
+        <label>Artículo de Wikipedia para la imagen (en inglés)</label>
+        <input type="text" id="n-img" placeholder="Ej: Tyrannosaurus">
       </div>
     </div>
     <div class="form-grid full">
@@ -411,7 +411,7 @@
       </div>
     </div>
  
-    <button class="generar-btn" onclick="generarNoticia()">Generar instrucciones →</button>
+    <button class="generar-btn" onclick="generarNoticia()">Generar instrucciones <i data-i="chevron-right" data-s="16"></i></button>
   </div>
  
   <!-- ══════════════════ YACIMIENTO ══════════════════ -->
@@ -437,13 +437,13 @@
         </select>
       </div>
       <div class="form-group">
-        <label>Emoji representativo</label>
+        <label>Emoji (en la web se muestra como icono)</label>
         <input type="text" id="y-emoji" placeholder="Ej: 🦕" maxlength="4">
       </div>
       <div class="form-group">
         <label>Latitud</label>
         <input type="number" id="y-lat" placeholder="Ej: 50.7" step="0.01">
-        <div class="form-ayuda">Busca en Google Maps → clic derecho → coordenadas.</div>
+        <div class="form-ayuda">Busca en Google Maps > clic derecho > coordenadas.</div>
       </div>
       <div class="form-group">
         <label>Longitud</label>
@@ -456,12 +456,12 @@
         <textarea id="y-desc" placeholder="Describe el yacimiento..."></textarea>
       </div>
       <div class="form-group">
-        <label>URL foto (Wikimedia recomendado)</label>
-        <input type="text" id="y-foto" placeholder="https://upload.wikimedia.org/...">
+        <label>Artículo de Wikipedia para la foto (en inglés)</label>
+        <input type="text" id="y-foto" placeholder="Ej: Hell Creek Formation">
       </div>
       <div class="form-group">
         <label>Hallazgos principales (uno por línea, con emoji al inicio)</label>
-        <textarea id="y-hallazgos" placeholder="🦕 Ichthyosaurus — esqueleto completo&#10;🦴 Plesiosaurus dolichodeirus&#10;🐚 Amonites jurásicos"></textarea>
+        <textarea id="y-hallazgos" placeholder="🦕 Ichthyosaurus: esqueleto completo&#10;🦴 Plesiosaurus dolichodeirus&#10;🐚 Amonites jurásicos"></textarea>
       </div>
       <div class="form-group">
         <label>URL enlace externo</label>
@@ -478,7 +478,7 @@
       </div>
     </div>
  
-    <button class="generar-btn" onclick="generarYacimiento()">Generar instrucciones →</button>
+    <button class="generar-btn" onclick="generarYacimiento()">Generar instrucciones <i data-i="chevron-right" data-s="16"></i></button>
   </div>
  
   <!-- ══════════════════ LIBRO ══════════════════ -->
@@ -523,7 +523,7 @@
       </div>
     </div>
  
-    <button class="generar-btn" onclick="generarLibro()">Generar instrucciones →</button>
+    <button class="generar-btn" onclick="generarLibro()">Generar instrucciones <i data-i="chevron-right" data-s="16"></i></button>
   </div>
  
   <!-- ══════════════════ RESULTADO ══════════════════ -->
@@ -531,6 +531,7 @@
 </div>
  
 <script src="data.js"></script>
+<script src="icons.js"></script>
 <script>
  
 // ── LOGIN ──
@@ -572,7 +573,7 @@ function copiar(btnId, textoId) {
   const texto = document.getElementById(textoId).textContent;
   navigator.clipboard.writeText(texto).then(() => {
     const btn = document.getElementById(btnId);
-    btn.textContent = '✓ Copiado';
+    btn.textContent = 'Copiado';
     btn.classList.add('copiado');
     setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copiado'); }, 2000);
   });
@@ -582,7 +583,7 @@ function copiar(btnId, textoId) {
 function mostrarResultado(pasos) {
   const res = document.getElementById('resultado');
   res.style.display = 'block';
-  res.innerHTML = `<div class="resultado-titulo">📋 Instrucciones paso a paso</div>` +
+  res.innerHTML = `<div class="resultado-titulo">${ico('clipboard-list', 18)} Instrucciones paso a paso</div>` +
     pasos.map((p, i) => `
       <div class="paso">
         <div class="paso-num">Paso ${i+1}</div>
@@ -636,7 +637,7 @@ function generarAnimal() {
     peso: ${peso || 0},
     region: "${region}",
     descripcion: "${desc.replace(/"/g, '\\"')}",
-    imagen: "${img}"
+    wiki: "${img}"
   }`;
  
   const bloqueTamanyo = `  ${id}: { largo: ${largo || 0}, alto: ${alto || 0} },   // ${nombre}`;
@@ -644,8 +645,8 @@ function generarAnimal() {
   mostrarResultado([
     {
       titulo: 'Abre el archivo <code>data.js</code>',
-      desc: 'Localiza la lista de animales <code>ANIMALES</code>. Busca el último animal (ID ' + (parseInt(id)-1) + ') — verás una línea que termina en <code>}</code> y luego el cierre del array <code>]</code>.',
-      buscar: `imagen: "..."
+      desc: 'Localiza la lista de animales <code>ANIMALES</code>. Busca el último animal (ID ' + (parseInt(id)-1) + '): verás una línea que termina en <code>}</code> y luego el cierre del array <code>]</code>.',
+      buscar: `wiki: "..."
   }
 ];`
     },
@@ -698,7 +699,7 @@ function generarNoticia() {
     fecha: "${fechaFormato}",
     categoria: "${categoria}",
     url: "${url}",
-    imagen: "${img}",
+    wiki: "${img}",
     resumen: "${resumen.replace(/"/g, '\\"')}"
   }`;
  
@@ -766,7 +767,7 @@ function generarYacimiento() {
     lat: ${lat || 0},
     lng: ${lng || 0},
     emoji: "${emoji}",
-    foto: "${foto}",
+    wiki: "${foto}",
     desc: "${desc.replace(/"/g, '\\"')}",
     hallazgos: [
 ${hArray}

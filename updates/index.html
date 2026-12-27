@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Updates — Edu's Prehistoric Explorer</title>
+  <title>Updates | Edu's Prehistoric Explorer</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <style>
@@ -29,28 +29,9 @@
     .proxima-estado { display: inline-block; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.1rem 0.45rem; border-radius: 2px; margin-top: 0.4rem; background: rgba(200,164,90,0.08); color: var(--texto-apagado); border: 1px solid var(--borde); }
   </style>
 </head>
-<body>
+<body data-page="updates">
 
-  <nav>
-    <a class="nav-logo" href="../index.html"><span>🦕</span> Edu's Prehistoric Explorer</a>
-    <ul class="nav-links">
-      <li><a href="../explorer/index.html"   id="nav-explorer"></a></li>
-      <li><a href="../landscapes/index.html" id="nav-landscapes"></a></li>
-      <li><a href="../fossil/index.html"     id="nav-fossil"></a></li>
-      <li><a href="../gallery/index.html"    id="nav-gallery"></a></li>
-      <li><a href="../news/index.html"       id="nav-news"></a></li>
-      <li><a href="../books/index.html"      id="nav-books"></a></li>
-      <li><a href="index.html" class="activo" id="nav-updates"></a></li>
-      <li><a href="../comparator/index.html" id="nav-comparator"></a></li>
-      <li><a href="../timeline/index.html" id="nav-timeline"></a></li>
-      <li><a href="../fossilmap/index.html" id="nav-fossilmap"></a></li>
-    </ul>
-    <div class="selector-idioma">
-      <button class="btn-idioma" onclick="setLang('es')">ES</button>
-      <button class="btn-idioma" onclick="setLang('fr')">FR</button>
-    </div>
-    <button class="btn-modo" id="btn-modo" onclick="toggleModo()" title="Cambiar modo"></button>
-  </nav>
+  <nav id="nav"></nav>
 
   <div class="contenedor">
     <p class="seccion-label" id="seccion-label"></p>
@@ -64,18 +45,20 @@
     </div>
   </div>
 
-  <footer>
-    <div class="footer-logo">🦕 Edu's Prehistoric Explorer</div>
-    <p id="footer-copy"></p>
-  </footer>
+  <footer id="footer"></footer>
 
-  <script src="../data.js"></script>
+  <script src="../data.js"></script><script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
   <script>
     const CONTENIDO = {
   es: {
     updates: [
       {
-        fecha: "Mar 2026", badge: "badge-nuevo", badgeText: "Nueva versión", titulo: "v1.2 — Backend y valoraciones",
+        fecha: "Nov 2026", badge: "badge-nuevo", badgeText: "Nueva versión", titulo: "v1.3: nuevo diseño con iconos e imágenes reales",
+        desc: "Rediseño visual de toda la web.",
+        items: ["Iconos Lucide en lugar de emojis", "Paleta de tierra sin degradados", "Imágenes reales cargadas desde la API de Wikipedia", "Menú y modo claro/oscuro compartidos en un solo archivo", "Timeline con mapas reales de la Tierra de cada período (datos PALEOMAP)", "Animaciones: entrada de las páginas, aparición al hacer scroll, efectos al pasar el ratón y transición entre páginas", "Más contenido: 40 animales, 14 yacimientos, 4 biomas, 12 ilustraciones, 7 libros y 4 comparaciones nuevos"]
+      },
+      {
+        fecha: "Mar 2026", badge: "badge-nuevo", badgeText: "Nueva versión", titulo: "v1.2: Backend y valoraciones",
         desc: "Integración con Supabase para valoraciones en tiempo real.",
         items: ["Sistema de valoraciones con estrellas en Animal Explorer", "Base de datos en Supabase", "Las valoraciones persisten entre sesiones y usuarios"]
       },
@@ -100,12 +83,12 @@
         items: ["Siluetas reales para todos los animales", "Escala proporcional con humano de referencia", "32 animales comparables"]
       },
       {
-        fecha: "Ene 2026", badge: "badge-nuevo", badgeText: "Nueva versión", titulo: "v1.1 — Publicación en GitHub Pages",
+        fecha: "Ene 2026", badge: "badge-nuevo", badgeText: "Nueva versión", titulo: "v1.1: Publicación en GitHub Pages",
         desc: "El sitio está disponible públicamente en internet.",
         items: ["Publicado en GitHub Pages", "Panel de administración para añadir contenido", "Modo claro/oscuro en todas las páginas", "Sistema de idiomas ES/FR completo"]
       },
       {
-        fecha: "Mar 2025", badge: "badge-nuevo", badgeText: "Inicio", titulo: "v1.0 — Lanzamiento inicial",
+        fecha: "Mar 2025", badge: "badge-nuevo", badgeText: "Inicio", titulo: "v1.0: Lanzamiento inicial",
         desc: "Primera versión con todas las secciones operativas.",
         items: ["Animal Explorer con buscador y filtros", "Ancient Landscapes", "Fossil Science", "Illustration Gallery", "Science News", "Books & Resources con lector Kindle", "Size Comparator"]
       }
@@ -122,7 +105,12 @@
   fr: {
     updates: [
       {
-        fecha: "Mar 2026", badge: "badge-nuevo", badgeText: "Nouvelle version", titulo: "v1.2 — Backend et évaluations",
+        fecha: "Nov 2026", badge: "badge-nuevo", badgeText: "Nouvelle version", titulo: "v1.3 : nouveau design avec icônes et images réelles",
+        desc: "Refonte visuelle de tout le site.",
+        items: ["Icônes Lucide au lieu des emojis", "Palette terre sans dégradés", "Images réelles chargées depuis l'API de Wikipédia", "Menu et mode clair/sombre partagés dans un seul fichier", "Chronologie avec des cartes réelles de la Terre pour chaque période (données PALEOMAP)", "Animations : entrée des pages, apparition au défilement, effets au survol et transition entre les pages", "Plus de contenu : 40 animaux, 14 sites, 4 biomes, 12 illustrations, 7 livres et 4 comparaisons"]
+      },
+      {
+        fecha: "Mar 2026", badge: "badge-nuevo", badgeText: "Nouvelle version", titulo: "v1.2: Backend et évaluations",
         desc: "Intégration avec Supabase pour les évaluations en temps réel.",
         items: ["Système d'évaluation par étoiles dans l'Explorateur", "Base de données Supabase", "Les évaluations persistent entre les sessions"]
       },
@@ -147,12 +135,12 @@
         items: ["Silhouettes réelles pour tous les animaux", "Échelle proportionnelle avec humain de référence", "32 animaux comparables"]
       },
       {
-        fecha: "Jan 2026", badge: "badge-nuevo", badgeText: "Nouvelle version", titulo: "v1.1 — Publication sur GitHub Pages",
+        fecha: "Jan 2026", badge: "badge-nuevo", badgeText: "Nouvelle version", titulo: "v1.1: Publication sur GitHub Pages",
         desc: "Le site est disponible publiquement sur internet.",
         items: ["Publié sur GitHub Pages", "Panneau d'administration", "Mode clair/sombre sur toutes les pages", "Système de langues ES/FR complet"]
       },
       {
-        fecha: "Mar 2025", badge: "badge-nuevo", badgeText: "Début", titulo: "v1.0 — Lancement initial",
+        fecha: "Mar 2025", badge: "badge-nuevo", badgeText: "Début", titulo: "v1.0: Lancement initial",
         desc: "Première version avec toutes les sections opérationnelles.",
         items: ["Explorateur d'animaux avec recherche et filtres", "Paysages anciens", "Science des fossiles", "Galerie d'illustrations", "Actualités scientifiques", "Livres & Ressources avec lecteur Kindle", "Comparateur de tailles"]
       }
@@ -172,27 +160,12 @@
       const lang = getLang();
       const c = CONTENIDO[lang] || CONTENIDO.es;
 
-      // Nav
-      document.getElementById('nav-explorer').textContent   = t('nav_explorer');
-      document.getElementById('nav-landscapes').textContent = t('nav_landscapes');
-      document.getElementById('nav-fossil').textContent     = t('nav_fossil');
-      document.getElementById('nav-gallery').textContent    = t('nav_gallery');
-      document.getElementById('nav-news').textContent       = t('nav_news');
-      document.getElementById('nav-books').textContent      = t('nav_books');
-      document.getElementById('nav-updates').textContent    = t('nav_updates');
-      document.getElementById('nav-comparator').textContent = t('nav_comparator');
-      document.getElementById('nav-timeline').textContent = getLang() === 'fr' ? 'Chronologie' : 'Timeline';
-      document.getElementById('nav-fossilmap').textContent = getLang() === 'fr' ? 'Carte fossile' : 'Mapa fósil';
-      document.querySelectorAll('.btn-idioma').forEach(b => {
-        b.classList.remove('activo');
-        if (b.textContent.trim() === lang.toUpperCase()) b.classList.add('activo');
-      });
+      chrome('updates');
 
       // Cabecera
       document.getElementById('seccion-label').textContent  = t('updates_label');
       document.getElementById('seccion-titulo').textContent = t('updates_titulo');
       document.getElementById('seccion-sub').textContent    = t('updates_sub');
-      document.getElementById('footer-copy').textContent    = t('footer_copy');
       document.getElementById('proximas-titulo').textContent = c.proximas_titulo;
 
       // Updates
@@ -220,17 +193,5 @@
 
     renderPagina();
   </script>
-<script>
-  (function() {
-    const modo = localStorage.getItem('modo') || 'oscuro';
-    if (modo === 'claro') document.body.classList.add('claro');
-    document.getElementById('btn-modo').textContent = modo === 'claro' ? '🌙' : '☀️';
-  })();
-  function toggleModo() {
-    const esClaro = document.body.classList.toggle('claro');
-    localStorage.setItem('modo', esClaro ? 'claro' : 'oscuro');
-    document.getElementById('btn-modo').textContent = esClaro ? '🌙' : '☀️';
-  }
-</script>
 </body>
 </html>

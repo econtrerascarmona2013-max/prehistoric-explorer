@@ -10,8 +10,9 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 async function obtenerValoracion(tipo, itemId) {
   const res = await fetch(
     `${SUPABASE_URL}/rest/v1/valoraciones?tipo=eq.${tipo}&item_id=eq.${itemId}&select=estrellas`,
-    { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` } }
+    { headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }, signal: AbortSignal.timeout(10000) }
   );
+  if (!res.ok) throw new Error('Supabase respondió ' + res.status);
   const data = await res.json();
   if (!data.length) return { media: 0, total: 0 };
   const media = data.reduce((a, b) => a + b.estrellas, 0) / data.length;
@@ -28,7 +29,8 @@ async function enviarValoracion(tipo, itemId, estrellas) {
       'Content-Type': 'application/json',
       'Prefer': 'return=minimal'
     },
-    body: JSON.stringify({ tipo, item_id: itemId, estrellas })
+    body: JSON.stringify({ tipo, item_id: itemId, estrellas }),
+    signal: AbortSignal.timeout(10000)
   });
   return res.ok;
 }
@@ -45,20 +47,26 @@ function widgetEstrellas(tipo, itemId, containerId) {
             onclick="votar('${tipo}',${itemId},${n},'${containerId}')">☆</span>
         `).join('')}
       </div>
-      <div class="val-info" id="info-${containerId}">Cargando...</div>
+      <div class="val-info" id="info-${containerId}">${t('val_cargando')}</div>
     </div>
   `;
 }
 
 // Cargar valoración en un widget
 async function cargarWidget(tipo, itemId, containerId) {
-  const { media, total } = await obtenerValoracion(tipo, itemId);
+  let valoracion = null;
+  try { valoracion = await obtenerValoracion(tipo, itemId); }
+  catch (e) { console.warn('Valoraciones no disponibles:', e.message); }
   const info = document.getElementById(`info-${containerId}`);
   if (!info) return;
+  // Sin conexión con la base de datos: se ocultan las estrellas y se avisa
+  document.getElementById(`stars-${containerId}`).hidden = !valoracion;
+  if (!valoracion) { info.textContent = t('val_no_disponible'); return; }
+  const { media, total } = valoracion;
   if (total === 0) {
-    info.textContent = 'Sin valoraciones aún';
+    info.textContent = t('val_sin_votos');
   } else {
-    info.textContent = `${media} ⭐ (${total} voto${total !== 1 ? 's' : ''})`;
+    info.textContent = `${media} ★ (${total} ${t(total !== 1 ? 'val_votos' : 'val_voto')})`;
   }
   // Mostrar estrellas llenas según media
   const stars = document.querySelectorAll(`#stars-${containerId} .estrella`);
@@ -74,7 +82,7 @@ async function cargarWidget(tipo, itemId, containerId) {
     stars.forEach(s => s.onmouseover = null);
     stars.forEach(s => s.onmouseout = null);
     stars.forEach(s => s.onclick = null);
-    info.textContent += ' · Ya votaste';
+    info.textContent += ' · ' + t('val_ya_votaste');
   }
 }
 
@@ -95,9 +103,14 @@ async function votar(tipo, itemId, estrellas, containerId) {
   const yaVoto = localStorage.getItem(`voto-${tipo}-${itemId}`);
   if (yaVoto) return;
 
-  const ok = await enviarValoracion(tipo, itemId, estrellas);
-  if (ok) {
-    localStorage.setItem(`voto-${tipo}-${itemId}`, estrellas);
-    await cargarWidget(tipo, itemId, containerId);
+  let ok = false;
+  try { ok = await enviarValoracion(tipo, itemId, estrellas); }
+  catch (e) { console.warn('No se pudo votar:', e.message); }
+  if (!ok) {
+    const info = document.getElementById(`info-${containerId}`);
+    if (info) info.textContent = t('val_error_voto');
+    return;
   }
+  localStorage.setItem(`voto-${tipo}-${itemId}`, estrellas);
+  await cargarWidget(tipo, itemId, containerId);
 }

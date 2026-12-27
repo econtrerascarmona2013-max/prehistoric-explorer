@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fossil Map — Edu's Prehistoric Explorer</title>
+  <title>Fossil Map | Edu's Prehistoric Explorer</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -66,6 +66,14 @@
     }
     #contador span { color: var(--acento); font-weight: 600; }
 
+    @media (max-width: 800px) {
+      #controles { left: 1rem; right: 1rem; max-width: none; }
+      /* El contador pasa a ser una pastilla más, detrás de los filtros */
+      #contador { position: static; padding: 0.3rem 0.8rem; border-radius: 20px; }
+      body #leyenda { left: 1rem; bottom: 1rem; }
+      body #panel { width: min(360px, 100%); }
+    }
+
     /* ── MARCADORES CUSTOM ── */
     .marker-custom {
       width: 14px;
@@ -106,7 +114,7 @@
     .panel-foto-fallback {
       width: 100%;
       height: 200px;
-      background: linear-gradient(135deg, var(--surface2), var(--surface));
+      background: var(--surface2);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -117,8 +125,6 @@
     .panel-era-badge {
       display: inline-block;
       font-size: 0.6rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
       padding: 0.15rem 0.6rem;
       border-radius: 2px;
       border: 1px solid;
@@ -146,8 +152,6 @@
     }
     .panel-seccion {
       font-size: 0.6rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
       color: var(--acento);
       margin-bottom: 0.6rem;
     }
@@ -217,7 +221,7 @@
       backdrop-filter: blur(8px);
       font-size: 0.75rem;
     }
-    .ley-titulo { color: var(--texto-apagado); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .ley-titulo { color: var(--texto-apagado); font-size: 0.6rem; margin-bottom: 0.5rem; }
     .ley-item { display: flex; align-items: center; gap: 0.5rem; color: var(--texto-apagado); margin-bottom: 0.3rem; }
     .ley-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 
@@ -239,30 +243,12 @@
       font-size: 0.75rem; color: var(--acento); cursor: pointer;
       border-bottom: 1px dashed rgba(200,164,90,0.4);
     }
+  #panel-foto-wrap .media { aspect-ratio: 16/10; }
   </style>
 </head>
-<body>
+<body data-page="fossilmap">
 
-<nav>
-  <a class="nav-logo" href="../index.html"><span>🦕</span> Edu's Prehistoric Explorer</a>
-  <ul class="nav-links">
-    <li><a href="../explorer/index.html"   id="nav-explorer"></a></li>
-    <li><a href="../landscapes/index.html" id="nav-landscapes"></a></li>
-    <li><a href="../fossil/index.html"     id="nav-fossil"></a></li>
-    <li><a href="../gallery/index.html"    id="nav-gallery"></a></li>
-    <li><a href="../news/index.html"       id="nav-news"></a></li>
-    <li><a href="../books/index.html"      id="nav-books"></a></li>
-    <li><a href="../updates/index.html"    id="nav-updates"></a></li>
-    <li><a href="../comparator/index.html" id="nav-comparator"></a></li>
-    <li><a href="../timeline/index.html"   id="nav-timeline"></a></li>
-    <li><a href="index.html" class="activo" id="nav-fossilmap"></a></li>
-  </ul>
-  <div class="selector-idioma">
-    <button class="btn-idioma" onclick="setLang('es')">ES</button>
-    <button class="btn-idioma" onclick="setLang('fr')">FR</button>
-  </div>
-  <button class="btn-modo" id="btn-modo" onclick="toggleModo()" title="Cambiar modo"></button>
-</nav>
+<nav id="nav"></nav>
 
 <div id="mapa"></div>
 
@@ -273,12 +259,11 @@
   <button class="filtro-btn" onclick="filtrar('Cretácico',this)">Cretácico</button>
   <button class="filtro-btn" onclick="filtrar('Paleozoico',this)">Paleozoico</button>
   <button class="filtro-btn" onclick="filtrar('Cenozoico',this)">Cenozoico</button>
+  <div id="contador">Mostrando <span id="cnt">0</span> yacimientos</div>
 </div>
 
-<div id="contador">Mostrando <span id="cnt">0</span> yacimientos</div>
-
 <div id="panel">
-  <button class="panel-cerrar" onclick="cerrarPanel()">✕</button>
+  <button class="panel-cerrar" onclick="cerrarPanel()"><i data-i="x" data-s="18"></i></button>
   <div id="panel-foto-wrap"></div>
   <div class="panel-body">
     <div id="p-badge" class="panel-era-badge"></div>
@@ -304,6 +289,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="../data.js"></script>
+<script src="../icons.js"></script><script src="../images.js"></script><script src="../common.js"></script>
 <script>
 
 const ERA_COLORES = {
@@ -322,8 +308,9 @@ const mapa = L.map('mapa', {
   zoom: 2,
   minZoom: 2,
   maxZoom: 10,
-  zoomControl: true,
+  zoomControl: false,
 });
+L.control.zoom({ position: 'bottomright' }).addTo(mapa);   // abajo, para que no lo tapen los filtros
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '© OpenStreetMap contributors',
@@ -364,10 +351,10 @@ function renderMarcadores() {
     const m = L.marker([y.lat, y.lng], { icon: crearIcono(y.color) })
       .addTo(mapa)
       .bindPopup(`
-        <div class="popup-nombre">${y.emoji} ${y.nombre}</div>
+        <div class="popup-nombre">${emo(y.emoji, 16)} ${y.nombre}</div>
         <div class="popup-pais">${y.pais}</div>
         <div style="font-size:0.72rem;color:${y.color};letter-spacing:0.1em;text-transform:uppercase">${y.era}</div>
-        <div class="popup-btn" onclick="abrirPanel(${y.id})">Ver detalles →</div>
+        <div class="popup-btn" onclick="abrirPanel(${y.id})">Ver detalles ${ico('chevron-right', 14)}</div>
       `, { maxWidth: 220 });
 
     m.on('click', () => m.openPopup());
@@ -392,9 +379,7 @@ function abrirPanel(id) {
 
   // Foto o fallback
   const fotoWrap = document.getElementById('panel-foto-wrap');
-  fotoWrap.innerHTML = y.foto
-    ? `<img class="panel-foto" src="${y.foto}" alt="${y.nombre}" onerror="this.parentElement.innerHTML='<div class=panel-foto-fallback>${y.emoji}</div>'">`
-    : `<div class="panel-foto-fallback">${y.emoji}</div>`;
+  fotoWrap.innerHTML = media(y.wiki || y.nombre, icoDe(y.emoji, 'map-pin'), y.nombre);
 
   // Badge era
   const badge = document.getElementById('p-badge');
@@ -409,13 +394,13 @@ function abrirPanel(id) {
 
   document.getElementById('p-hallazgos').innerHTML = y.hallazgos.map(h => `
     <div class="hallazgo-item">
-      <span class="hallazgo-emoji">${h.e}</span>
+      <span class="hallazgo-emoji">${emo(h.e, 18)}</span>
       <span>${h.t}</span>
     </div>
   `).join('');
 
   document.getElementById('p-link').innerHTML = y.link
-    ? `<a class="panel-link" href="${y.link}" target="_blank">${y.linkText} ↗</a>` : '';
+    ? `<a class="panel-link" href="${y.link}" target="_blank">${y.linkText} ${ico('external-link', 14)}</a>` : '';
 
   document.getElementById('panel').classList.add('visible');
   mapa.flyTo([y.lat, y.lng], 5, { duration: 1.2 });
@@ -431,32 +416,8 @@ mapa.on('click', () => cerrarPanel());
 // ════════════════════════════════════════════
 //  NAV + IDIOMA + MODO
 // ════════════════════════════════════════════
-function renderNav() {
-  const lang = getLang();
-  const ids = ['explorer','landscapes','fossil','gallery','news','books','updates','comparator'];
-  ids.forEach(id => {
-    const el = document.getElementById('nav-' + id);
-    if (el) el.textContent = t('nav_' + id);
-  });
-  const tl = document.getElementById('nav-timeline');
-  if (tl) tl.textContent = lang === 'fr' ? 'Chronologie' : 'Timeline';
-  const fm = document.getElementById('nav-fossilmap');
-  if (fm) fm.textContent = lang === 'fr' ? 'Carte fossile' : 'Mapa fósil';
-  document.querySelectorAll('.btn-idioma').forEach(b =>
-    b.classList.toggle('activo', b.textContent.trim() === lang.toUpperCase())
-  );
-}
-
-(function() {
-  const modo = localStorage.getItem('modo') || 'oscuro';
-  if (modo === 'claro') document.body.classList.add('claro');
-  document.getElementById('btn-modo').textContent = modo === 'claro' ? '🌙' : '☀️';
-})();
-function toggleModo() {
-  const esClaro = document.body.classList.toggle('claro');
-  localStorage.setItem('modo', esClaro ? 'claro' : 'oscuro');
-  document.getElementById('btn-modo').textContent = esClaro ? '🌙' : '☀️';
-}
+function renderNav() { chrome('fossilmap'); }
+window.renderPagina = renderNav;
 
 // ════════════════════════════════════════════
 //  INIT

@@ -1,0 +1,19 @@
+Edu's Prehistoric Explorer v1.3 (completo)
+
+Como usarlo: descomprime ENCIMA de la carpeta de tu proyecto y acepta sobrescribir todo.
+
+Archivos nuevos:  icons.js (iconos Lucide), images.js (imagenes de Wikipedia), common.js (menu, pie y modo claro/oscuro)
+Archivos cambiados: todas las paginas, style.css, data.js, supabase.js y admin.html
+
+Imagenes: cada animal, yacimiento, noticia e ilustracion tiene un campo "wiki" con el titulo del articulo
+de Wikipedia (en ingles). Si una imagen no sale o no es la que quieres, cambia ese titulo en data.js.
+En galeria, el campo "wiki" esta dentro de cada ilustracion en gallery/index.html.
+
+Timeline: timeline/mapas/ contiene un mapa de la Tierra por periodo (datos PALEOMAP de C. R. Scotese, licencia CC BY 4.0,
+procesados por J. S. Arias). Antes del Cambrico son ilustraciones artisticas. El hielo es aproximado.
+Las texturas necesitan un servidor (GitHub Pages o el comando de abajo); abriendo el archivo con doble clic no cargan.
+
+Animaciones: estan en style.css (seccion final) y en common.js (final). Se apagan solas si el sistema pide reducir movimiento.
+
+Probar en local: abre una terminal en la carpeta y ejecuta  python -m http.server 8000
+y entra en http://localhost:8000
