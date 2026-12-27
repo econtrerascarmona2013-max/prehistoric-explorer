@@ -194,6 +194,26 @@ animales: `
 188¦Un stégosaure au cou très long, qui imitait les sauropodes.¦De Miragaia, le village portugais où on l'a trouvé¦Il avait au moins 17 vertèbres dans le cou, plus que la plupart des sauropodes.¦Plusieurs de ces vertèbres venaient du dos et se sont ajoutées au cou.¦Avec lui, on a trouvé les premiers os de crâne d'un stégosaure européen.
 189¦L'un des plus grands prédateurs terrestres trouvés en Europe. Une autre espèce du même genre vivait en Amérique du Nord.¦Lézard sauvage¦Ses dents pouvaient mesurer 10 cm.¦L'espèce portugaise se distingue de l'américaine par un nombre plus petit de dents à la mâchoire supérieure.¦Le nom « gurneyi » vient de James Gurney, l'auteur des livres Dinotopia.
 190¦Un petit théropode aux dents de devant penchées vers l'extérieur, différentes de celles de tout autre dinosaure carnivore.¦Lézard méchant, en malgache¦Le nom « knopfleri » vient de Mark Knopfler, le guitariste de Dire Straits : on écoutait sa musique pendant les fouilles.¦Ses dents servaient à attraper de petites proies, pas à arracher la viande.¦Il partageait l'île avec Majungasaurus, bien plus grand.
+191¦Un tyrannosaure robuste et lourd, plus ancien que Tyrannosaurus rex.¦Lézard effrayant¦Il vivait dans la même région et à la même époque que Gorgosaurus, mais il était plus lourd.¦Ses dents étaient énormes, même pour un tyrannosaure.¦Le mot « torosus » veut dire « musclé » en latin.
+192¦Un tyrannosaure aux longues pattes et aux bras très courts, connu par plusieurs squelettes très complets.¦Lézard féroce¦Un jeune, étudié en 2023, avait dans l'estomac les pattes de deux petits dinosaures.¦Le crâne d'un adulte mesurait presque un mètre.¦Pendant des années, beaucoup d'experts l'ont appelé Albertosaurus, car ils se ressemblent beaucoup.
+193¦Un cousin de Triceratops avec une grande corne sur le nez et deux crochets au bord de la collerette.¦Lézard à pointes¦Près de Hilda, au Canada, quatorze lits d'os contiennent des milliers d'individus morts en même temps.¦Cela fait penser qu'ils voyageaient en troupeaux immenses.¦Son nom vient des pointes de la collerette, pas de la corne du nez.
+194¦Un dinosaure à bec de canard avec une crête creuse en forme de hache.¦Lézard de Lambe¦Son nom rend hommage à Lawrence Lambe, un paléontologue canadien.¦La crête a pu servir de caisse de résonance pour produire des sons.¦C'était un proche cousin de Corythosaurus, qui portait une crête ronde.
+195¦Un dinosaure cuirassé avec une massue en os au bout de la queue.¦Tête bien armée¦De petits os au-dessus des yeux servaient peut-être de paupières blindées.¦On l'a d'abord appelé Stereocephalus, mais ce nom était déjà celui d'un insecte et il a fallu le changer.¦Les derniers os de la queue étaient soudés et formaient le manche de la massue.
+196¦Un petit dinosaure léger et très bon coureur.¦Dent à haute crête¦Pendant plus de cinquante ans, on a cru qu'il grimpait aux arbres.¦En 1971, le paléontologue Peter Galton a montré que ses pattes étaient faites pour courir, pas pour grimper.¦Sa queue rigide l'aidait à garder l'équilibre en courant.
+197¦L'un des premiers dinosaures cuirassés, avec des rangées de plaques osseuses dans la peau.¦Lézard à pattes¦James Harrison a trouvé les premiers os en 1858, en extrayant de la pierre d'une falaise.¦Son squelette presque complet est l'un des premiers que l'on ait connus d'un dinosaure.¦Pourtant, il n'a été étudié en entier et en détail qu'en 2020.
+198¦Un géant au long cou, avec les pattes avant plus longues que les pattes arrière.¦Girafe titanesque¦Le squelette du musée de Berlin mesure 13,27 m de haut : c'est le dinosaure monté le plus haut du monde.¦Il est fait d'os de plusieurs animaux de la même espèce.¦Pendant longtemps, on l'a appelé Brachiosaurus brancai.
+199¦Un chasseur d'Inde avec une corne basse sur le front, cousin de Majungasaurus.¦Lézard prince¦À l'époque, l'Inde était une île qui dérivait vers l'Asie.¦Il côtoyait de grands sauropodes, qui étaient peut-être ses proies.¦Sa taille est discutée : les calculs vont de 6,6 à plus de 9 m, et d'une à quatre tonnes.
+200¦Un énorme lézard marin au long museau, cousin de Mosasaurus.¦Lézard à bosse¦Dans son estomac, on a trouvé des poissons, des oiseaux de mer, des requins, des plésiosaures et même d'autres mosasaures.¦En 2026, les plus grands spécimens sont passés à une nouvelle espèce : Tylosaurus rex, l'autre « T. rex ».¦Le Kansas est aujourd'hui loin de la mer, mais une mer intérieure le recouvrait alors.
+201¦Un ichtyosaure en forme de dauphin avec des yeux géants.¦Lézard œil¦Un anneau d'os d'environ 22 cm protégeait chaque œil.¦Il pouvait peut-être plonger environ 20 minutes sans respirer.¦On se demande s'il chassait en eau profonde ou la nuit : la mer où il vivait n'était pas très profonde.
+202¦Un requin aussi grand qu'un requin blanc, ou plus, qui chassait dans les mers des dinosaures.¦Museau pointu du Crétacé¦On le surnomme « requin Ginsu », d'après une marque de couteaux, car ses dents coupaient la chair en tranches.¦On a trouvé une de ses dents contre une vertèbre du cou d'un Pteranodon.¦Selon un calcul, il pouvait accélérer jusqu'à 70 km/h.
+203¦Un oiseau de la taille d'un corbeau, l'un des premiers avec un bec et sans dents.¦Oiseau de Confucius¦On en a trouvé des centaines, dont beaucoup avec les plumes imprimées dans la roche.¦Certains avaient deux très longues plumes à la queue et d'autres non : c'était peut-être une différence entre mâles et femelles.¦Il avait encore des griffes aux ailes.
+204¦Le plus grand des « chiens-ours », une famille qui n'était ni celle des chiens ni celle des ours.¦Chien ambigu¦Il pouvait peser autant qu'un grand ours polaire.¦D'autres espèces d'Amphicyon vivaient en Europe : le premier a été trouvé à Sansan, dans le sud de la France.¦Chez beaucoup de chiens-ours, les mâles étaient nettement plus grands que les femelles.
+205¦Un glyptodonte de la taille d'une voiture, avec une massue au bout de la queue.¦Queue en pilon¦La massue pouvait mesurer un mètre et peser entre 40 et 65 kg.¦En 2016, son ADN a montré que les glyptodontes étaient des tatous géants.¦Il ressemble à un ankylosaure, mais c'est un mammifère : les deux ont inventé la massue séparément.
+206¦Un paresseux qui entrait dans la mer pour manger des plantes marines.¦Paresseux de mer¦Ses os sont devenus de plus en plus lourds avec le temps et lui servaient de lest pour ne pas flotter.¦On connaît cinq espèces, chacune plus marine que la précédente.¦La côte du Pérou était déjà un désert : à terre, il n'y avait presque rien à manger.
+207¦Il avait une voile sur le dos comme Dimetrodon, mais il mangeait des plantes.¦Lézard pavé, à cause de ses plaques de dents¦Les épines de sa voile portaient de petites barres transversales ; celles de Dimetrodon étaient lisses.¦Les deux groupes ont développé leur voile séparément.¦C'était l'un des premiers grands animaux terrestres à manger des plantes.
+208¦L'un des premiers animaux avec des pattes et des doigts, même s'il vivait presque toujours dans l'eau.¦Toit épineux¦Il avait huit doigts à chaque patte avant.¦Ses pattes servaient plutôt à pagayer entre les plantes qu'à marcher sur la terre ferme.¦Il a montré que les pattes sont apparues avant que les animaux sortent de l'eau.
+209¦Un petit animal couvert d'écailles, avec deux rangées d'épines sur le dos.¦Des pics Wiwaxy, au Canada¦Il raclait le fond de la mer avec une bouche de deux ou trois rangées de dents.¦Les longues épines poussaient avec l'âge : les plus petits n'en avaient pas.¦On se demande s'il était cousin des mollusques ou des vers à anneaux.
+210¦Une tortue très ancienne, avec des dents et seulement la moitié inférieure de la carapace.¦Tortue à dents et à demi-carapace¦Les tortues actuelles ont un bec et aucune dent.¦Elle fait penser que la carapace a commencé à se former par le ventre.¦Elle vivait dans l'eau, où les attaques pouvaient venir d'en dessous.
 `,
 /* id¦nombre (solo los que cambian) */
 nombres: `
@@ -303,6 +323,20 @@ noticias: `
 82¦Le T. rex avait peut-être des lèvres¦Les scientifiques ont comparé les dents et les crânes de dinosaures, de crocodiles et de varans. Leur conclusion : bouche fermée, les dents du T. rex étaient probablement couvertes par des lèvres d'écailles, comme chez les lézards, et non à l'air comme chez les crocodiles.
 83¦Un embryon de dinosaure recroquevillé dans son œuf comme un poussin¦On l'appelle « Baby Yingliang » et il vient du sud de la Chine. L'œuf mesure environ 17 cm. Le petit oviraptorosaure avait la tête entre les pattes et le dos courbé, une posture que prennent aujourd'hui les oiseaux avant de naître.
 84¦Elpistostege, le poisson qui avait déjà des doigts dans la nageoire¦Un exemplaire entier de 1,57 m, trouvé à Miguasha, au Canada, a été étudié de l'intérieur aux rayons X. Dans la nageoire, il y avait des os rangés comme ceux d'une main. Il a environ 380 millions d'années : les doigts sont apparus avant les pattes.
+85¦Crosspelta, un nouveau dinosaure cuirassé de l'Utah¦Il vivait au début du Crétacé et on en connaît au moins trois individus de tailles différentes. Il mélange des traits de Mymoorapelta, plus ancien, et de Gastonia, plus récent. Il vient du plus ancien gisement du Crétacé d'Amérique du Nord avec plusieurs espèces de dinosaures. La photo montre son cousin Gastonia.
+86¦Guanganosaurus, un stégosaure chinois à mi-chemin¦Il vivait au Jurassique supérieur, dans l'actuel Sichuan. On ne connaît que quelques vertèbres et une partie du bassin, mais elles mélangent des traits des stégosaures anciens et des plus récents. Son plus proche cousin est Chungkingosaurus, de la même région.
+87¦Le « dragon chinois » du Trias, vu en entier pour la première fois¦Dinocephalosaurus vivait en mer il y a environ 240 millions d'années. Plusieurs nouveaux fossiles montrent son corps presque complet : il mesurait environ 5 m et son cou, avec 32 vertèbres, était plus long que le corps et la queue réunis. L'un d'eux avait des poissons dans le ventre.
+88¦Kumimanu, peut-être le plus grand manchot de l'histoire¦Il vivait en Nouvelle-Zélande il y a 59 à 55 millions d'années. D'après la taille de son humérus, les scientifiques calculent qu'il pesait environ 150 kg, plus du triple d'un manchot empereur.
+89¦Jakapil, un dinosaure cuirassé du poids d'un chat¦Il vivait en Argentine il y a environ 95 millions d'années. Il mesurait environ 1,5 m, pesait entre 4 et 7 kg et marchait sans doute sur deux pattes. C'est un cousin de Scelidosaurus, plus ancien de presque 100 millions d'années.
+90¦Meraxes, un géant de Patagonie aux bras minuscules¦Il mesurait environ 11 m et pesait plus de 4 tonnes. Ce n'était pas un tyrannosaure mais un cousin de Giganotosaurus, et pourtant ses bras étaient aussi très courts. L'étude conclut que les bras ont raccourci séparément dans plusieurs groupes de grands carnivores.
+91¦Dearc, le grand ptérosaure de l'île de Skye¦Une étudiante, Amelia Penny, a vu sa mâchoire dépasser d'une roche en Écosse en 2017. Il a environ 170 millions d'années et ses ailes mesuraient plus de 2,5 m d'envergure. Il montre que les ptérosaures étaient déjà grands bien plus tôt qu'on ne le croyait.
+92¦Stegouros, un dinosaure chilien avec une arme unique à la queue¦Il mesurait environ 2 m et vivait à la fin du Crétacé à l'extrême sud du Chili. Sept paires de plaques osseuses formaient sur sa queue une sorte de lame plate, semblable au macuahuitl, l'arme des Aztèques. Aucun autre cuirassé connu alors n'avait rien de pareil.
+93¦Des empreintes humaines de plus de 21 000 ans en Amérique du Nord¦On les a trouvées à White Sands, au Nouveau-Mexique, près d'un ancien lac. Elles ont entre 23 000 et 21 000 ans : il y avait donc déjà des humains en Amérique en plein âge de glace, bien plus tôt qu'on ne le pensait. La date a provoqué un grand débat.
+94¦Shuvuuia, un dinosaure qui chassait la nuit comme un hibou¦Les scientifiques ont mesuré l'oreille interne et l'anneau osseux des yeux de nombreux dinosaures. Shuvuuia, un petit cousin de Mononykus qui vivait en Mongolie, voyait très bien dans le noir et entendait un peu comme une chouette.
+95¦Des traces de cholestérol prouvent que Dickinsonia était un animal¦Pendant des décennies, on n'a pas su si ces êtres en forme de tapis étaient des animaux, des champignons ou autre chose. Des fossiles gardaient des restes de graisse presque uniquement de cholestérol, propre aux animaux. Dickinsonia vivait il y a environ 558 millions d'années.
+96¦Denny, fille d'une Néandertalienne et d'un Dénisovien¦Un petit morceau d'os de la grotte de Denisova, en Sibérie, gardait l'ADN d'une fille d'au moins 13 ans, morte il y a environ 90 000 ans. Sa mère était néandertalienne et son père dénisovien. C'est le premier enfant direct connu de deux groupes humains différents.
+98¦Tylosaurus rex, l'autre « T. rex », régnait sur la mer¦C'est une nouvelle espèce de mosasaure qui vivait au Texas il y a environ 80 millions d'années et atteignait 13 m. Ses fossiles étaient depuis des décennies dans des musées sous le nom d'une autre espèce, Tylosaurus proriger. Il avait des dents aux bords en scie et des mâchoires très puissantes.
+97¦Une queue de dinosaure à plumes, piégée dans l'ambre¦Lida Xing a trouvé la pièce sur un marché de Birmanie, où on la vendait comme si elle contenait une plante. À l'intérieur, il y a huit vertèbres d'un tout petit dinosaure, avec ses plumes, vieilles d'environ 99 millions d'années. La photo montre un autre ambre de la même région.
 `,
 /* id¦nombre¦país¦descripción¦hallazgo·hallazgo·hallazgo */
 yacimientos: `
@@ -383,6 +417,16 @@ yacimientos: `
 75¦Koobi Fora¦Lac Turkana, Kenya¦La rive est du lac Turkana, l'un des lieux les plus riches du monde en fossiles humains. Il montre que plusieurs espèces humaines y vivaient il y a près de 2 millions d'années.¦KNM-ER 1470, un crâne d'Homo rudolfensis trouvé en 1972·KNM-ER 3733, un crâne d'Homo erectus presque entier·Plus de 200 fossiles d'hominines dans la région·Au moins trois espèces humaines à la même époque
 76¦Egg Mountain (formation de Two Medicine)¦Montana, États-Unis¦La « montagne aux œufs », d'il y a environ 76 millions d'années. On y a trouvé des nids avec des petits, qui indiquent que certains dinosaures s'occupaient de leurs jeunes.¦Des nids de Maiasaura groupés, comme une colonie·Des petits qui restaient au nid et recevaient de la nourriture·Des œufs et des nids de Troodon·Les premiers os de jeunes sont apparus en 1978
 77¦Sirius Passet¦Nord du Groenland¦L'un des sites les plus au nord du monde. Ses animaux vivaient il y a environ 518 millions d'années, avant ceux des schistes de Burgess.¦Halkieria, un animal couvert d'écailles avec une coquille à chaque bout·Kerygmachela, un cousin ancien des arthropodes·Environ 40 espèces·Découvert en 1984
+78¦Can Mata (Els Hostalets de Pierola)¦Barcelone, Espagne¦Une décharge où les paléontologues surveillent chaque creusement. On y a trouvé plus de 60 000 restes d'animaux d'il y a environ 12 millions d'années.¦« Pau » (Pierolapithecus), un ancien grand singe trouvé en 2002·D'autres grands singes fossiles de la même époque·Plus de 60 000 restes de vertébrés·Les machines s'arrêtent dès qu'un fossile apparaît
+79¦Zhoukoudian¦Pékin, Chine¦La grotte de l'« Homme de Pékin », un groupe d'Homo erectus qui y a vécu il y a environ 770 000 à 400 000 ans.¦Un crâne trouvé par Pei Wenzhong le 2 décembre 1929·Les restes d'environ 40 personnes·Presque tous les os ont été perdus en 1941, pendant la guerre·Heureusement, on en avait fait des copies
+80¦Pikermi¦Attique, Grèce¦Près d'Athènes, ce site conserve les animaux d'une savane européenne d'il y a environ 7 millions d'années. On y fouille depuis le XIXe siècle.¦Mesopithecus, un singe ancien·Plus de 40 espèces de mammifères·Des soldats l'ont découvert en 1839·Albert Gaudry a publié la première grande étude
+81¦Bear Gulch¦Montana, États-Unis¦Une baie tropicale d'il y a environ 320 millions d'années. Ses poissons sont si bien conservés qu'on voit des vaisseaux sanguins et des restes de couleur.¦Beaucoup d'étranges cousins des requins·Plus de 100 espèces de poissons·Plusieurs cœlacanthes·Des organes et des derniers repas conservés
+82¦Tlayúa¦Puebla, Mexique¦Des carrières de dalles du centre du Mexique, vieilles de plus de 100 millions d'années. La famille Aranguthy, propriétaire de la carrière, a aidé les scientifiques à extraire les fossiles.¦Plus des trois quarts des fossiles sont des poissons·Le premier cœlacanthe trouvé au Mexique·L'université UNAM l'étudie depuis 1981·Un musée à côté des carrières
+83¦Auca Mahuevo¦Neuquén, Argentine¦Un immense champ de nids de titanosaures d'il y a environ 80 millions d'années, découvert en 1997 par une équipe qui cherchait des oiseaux fossiles.¦Des milliers d'œufs sur plus de 1 km²·Les premiers embryons certains de sauropode·Des morceaux de peau des petits·Des pontes de 15 à 35 œufs
+84¦Emu Bay¦Île Kangourou, Australie¦Des schistes d'il y a environ 515 millions d'années, semblables à ceux de Burgess mais plus anciens. Ils sont célèbres pour leurs yeux fossiles.¦Un œil d'Anomalocaris avec au moins 16 000 lentilles·Des trilobites Redlichia·Des vers et des arthropodes à corps mou·Plus de 50 espèces
+85¦Red Hill¦Pennsylvanie, États-Unis¦Une tranchée de route qui montre un fleuve d'il y a environ 365 millions d'années, juste quand les premiers animaux à pattes commençaient à sortir de l'eau.¦Hynerpeton, l'un des premiers animaux à pattes, trouvé en 1993·Hyneria, un grand poisson chasseur·Archaeopteris, l'un des premiers arbres·Ted Daeschler et Neil Shubin l'ont trouvé
+86¦Geiseltal¦Saxe-Anhalt, Allemagne¦Une ancienne mine de charbon au sud de Halle. Il y a 48 à 41 millions d'années, c'était un marécage chaud, plein d'animaux.¦Un squelette entier de Propalaeotherium, un cheval minuscule, trouvé en 1933·Des coléoptères qui ont encore leur couleur·Des serpents, des grenouilles et des poissons·Au moins 30 000 fossiles de vertébrés
+87¦Djebel Irhoud¦Safi, Maroc¦On y a trouvé les plus anciens fossiles connus de notre espèce, Homo sapiens : ils ont environ 300 000 ans.¦Un crâne trouvé par des mineurs en 1961·Des outils de pierre brûlés, qui ont permis de connaître la date·L'étude de 2017 a changé l'histoire de notre espèce·Tous les experts ne pensent pas que c'étaient déjà des Homo sapiens
 `,
 /* id¦artículo de Wikipedia en francés (vacío: solo hay en otro idioma) */
 enlaces: `
@@ -450,6 +494,13 @@ enlaces: `
 75¦https://fr.wikipedia.org/wiki/Koobi_Fora
 76¦https://fr.wikipedia.org/wiki/Formation_de_Two_Medicine
 77¦https://fr.wikipedia.org/wiki/Sirius_Passet
+78¦https://fr.wikipedia.org/wiki/Els_Hostalets_de_Pierola
+79¦https://fr.wikipedia.org/wiki/Zhoukoudian
+80¦https://fr.wikipedia.org/wiki/Pikérmi
+84¦https://fr.wikipedia.org/wiki/Schistes_d'Emu_Bay
+85¦https://fr.wikipedia.org/wiki/Hynerpeton
+86¦https://fr.wikipedia.org/wiki/Gisement_de_fossiles_du_Geiseltal
+87¦https://fr.wikipedia.org/wiki/Djebel_Irhoud
 `,
 /* id¦descripción¦título pág. 1¦texto pág. 1¦título pág. 2¦texto pág. 2... */
 libros: `
@@ -480,6 +531,38 @@ libros: `
 
 /* Campos cortos que se repiten: primero frases enteras y después palabras sueltas */
 var FR_FRASES = `
+~8–13 m según la especie¦~8–13 m selon l'espèce
+Hasta ~70 cm de envergadura¦Jusqu'à ~70 cm d'envergure
+Bosques y llanuras del oeste de Norteamérica¦Forêts et plaines de l'ouest de l'Amérique du Nord
+Alberta, Canadá¦Alberta, Canada
+Llanuras costeras del oeste de Norteamérica¦Plaines côtières de l'ouest de l'Amérique du Nord
+Llanuras con ríos del sur de Inglaterra¦Plaines fluviales du sud de l'Angleterre
+Isla de Wight, Inglaterra¦Île de Wight, Angleterre
+Costas del sur de Inglaterra¦Côtes du sud de l'Angleterre
+Charmouth, Inglaterra¦Charmouth, Angleterre
+Costas y bosques del este de África¦Côtes et forêts de l'est de l'Afrique
+Tendaguru, Tanzania¦Tendaguru, Tanzanie
+Llanuras con ríos de la India¦Plaines fluviales d'Inde
+Guyarat, India¦Gujarat, Inde
+Mar interior de Norteamérica¦Mer intérieure d'Amérique du Nord
+Kansas, EE. UU.¦Kansas, États-Unis
+Mares poco profundos de Europa¦Mers peu profondes d'Europe
+Inglaterra¦Angleterre
+Mares de casi todo el mundo¦Mers de presque tout le globe
+Bosques con lagos de China¦Forêts et lacs de Chine
+Liaoning, China¦Liaoning, Chine
+Llanuras y bosques de Norteamérica¦Plaines et forêts d'Amérique du Nord
+Estados Unidos¦États-Unis
+Praderas de Sudamérica¦Prairies d'Amérique du Sud
+Argentina¦Argentine
+Costas del Pacífico de Sudamérica¦Côtes pacifiques d'Amérique du Sud
+Formación Pisco, Perú¦Formation de Pisco, Pérou
+Llanuras húmedas de Norteamérica y Europa¦Plaines humides d'Amérique du Nord et d'Europe
+Texas, EE. UU.¦Texas, États-Unis
+Groenlandia¦Groenland
+Columbia Británica, Canadá¦Colombie-Britannique, Canada
+Costas y deltas del sur de China¦Côtes et deltas du sud de la Chine
+Guizhou, China¦Guizhou, Chine
 350–600 kg los machos¦350–600 kg les mâles
 ~2 m sin la cola¦~2 m sans la queue
 1,55–1,8 m de alto los toros¦1,55–1,8 m de haut pour les taureaux
