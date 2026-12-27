@@ -169,6 +169,31 @@ animales: `
 163¦Le plus grand lézard terrestre connu, cousin du dragon de Komodo. Il vivait en Australie avec des marsupiaux géants.¦Grand vagabond (Megalania)¦Il n'existe aucun squelette complet, et les estimations de sa taille varient donc beaucoup.¦Il avait peut-être du venin, comme le dragon de Komodo, mais on n'a pas pu le démontrer.¦Les premiers habitants de l'Australie l'ont peut-être vu.
 164¦Cousin lointain des mammifères, de la taille d'un taureau, avec des cornes d'os sur les côtés et le dessus de la tête.¦Crocodile couronné¦On conserve des marques de sa peau : elle était lisse, sans écailles ni poils.¦Son crâne mesurait environ 65 cm.¦Les cornes servaient sans doute à parader ou à se mesurer aux rivaux.
 165¦Herbivore trapu, cousin lointain des mammifères, à l'os du front très épais.¦Visage de veau¦Ils se poussaient peut-être avec la tête, comme certains animaux à cornes aujourd'hui.¦En 2017, on a scanné un crâne avec des rayons X très puissants pour voir comment il protégeait le cerveau des chocs.¦Il a vécu en Afrique du Sud des millions d'années avant les premiers dinosaures.
+166¦Un ours énorme de l'âge de glace qui passait l'hiver dans les grottes. Malgré sa taille, il mangeait surtout des plantes.¦Ours des cavernes¦Certaines grottes contiennent les os de centaines d'ours : beaucoup sont morts pendant leur hibernation.¦Il était plus grand que presque tous les ours bruns actuels.¦Son ADN vit encore : les ours bruns en portent un peu, car les deux espèces se sont croisées.
+167¦Proche cousin du lion actuel, adapté au froid. Les humains de l'âge de glace l'ont peint dans les grottes.¦Panthère des cavernes¦En Sibérie, on a trouvé des petits congelés, avec la peau et les poils conservés.¦Sur les peintures de la grotte Chauvet, en France, les lions n'ont pas de crinière.¦Il ne vivait pas dans les grottes : son nom vient du fait qu'on y a trouvé ses os.
+168¦Félin aux dents de sabre plus courtes et plus plates que celles de Smilodon, avec de longues pattes de bon coureur.¦Bête semblable¦En 2020, on a trouvé en Sibérie un petit congelé d'environ trois semaines, avec poils et moustaches.¦Ses pattes avant étaient plus longues que les pattes arrière : son dos était incliné, comme celui d'une hyène.¦Il avait à peu près la taille d'un lion, mais un corps plus léger.
+169¦Le taureau sauvage dont descendent toutes les vaches. On le voit sur les peintures de Lascaux et d'Altamira.¦Bœuf primitif¦La dernière femelle est morte en 1627 dans la forêt de Jaktorów, en Pologne.¦Les humains ont commencé à le domestiquer il y a plus de 10 000 ans.¦Les taureaux étaient bien plus hauts que ceux d'aujourd'hui et leurs cornes se courbaient vers l'avant.
+170¦Elle ressemblait à un chameau sans bosse, avec les narines au sommet de la tête. Charles Darwin en a trouvé les premiers os.¦Grand lama¦On a cru qu'elle avait une trompe. On pense aujourd'hui plutôt à une lèvre comme celle de l'élan ou à un museau gonflé.¦Son ADN a montré en 2017 qu'elle était une cousine lointaine des chevaux, des rhinocéros et des tapirs, pas des lamas.¦Sa lignée s'est séparée de celle des chevaux il y a environ 66 millions d'années.
+171¦Un herbivore lourd, entre rhinocéros et hippopotame, qui n'a existé qu'en Amérique.¦Dent en arc¦Charles Darwin a acheté son crâne à un fermier d'Uruguay en 1833 pour 18 pence.¦Des enfants avaient utilisé ce crâne comme cible pour jeter des pierres et lui avaient cassé les dents.¦Ses dents courbées poussaient toute la vie.
+172¦Il ressemble à un rhinocéros à deux cornes géantes, mais il était plus proche des éléphants et des lamantins.¦Bête d'Arsinoé, reine de l'Égypte antique¦Ses deux grandes cornes étaient en os et creuses à l'intérieur.¦Derrière, il avait deux autres cornes minuscules.¦Ses fossiles se trouvent près de l'endroit où se dressait le palais de la reine Arsinoé.
+173¦Un cousin des chevaux avec des griffes au lieu de sabots et des bras très longs, comme un gorille géant à tête de cheval.¦Bête des cailloux¦Il marchait probablement sur les articulations des doigts, pour ne pas user ses griffes.¦Avec ses griffes, il rapprochait les branches de sa bouche.¦En 1822, Cuvier a cru qu'une de ses griffes venait d'un pangolin géant.
+174¦On le surnomme « cochon de l'enfer », mais il était plus proche des hippopotames et des baleines que des cochons.¦Dent hostile ou redoutable¦Son crâne mesurait environ 90 cm de long.¦Il mangeait de tout : des plantes, des charognes et peut-être des animaux qu'il chassait.¦Il avait des bosses d'os sur les joues et la mâchoire.
+175¦Un géant avec deux cornes émoussées en forme de fourche sur le nez. Il ressemble à un rhinocéros, mais il était d'une autre famille.¦Face à grandes cornes¦Ses cornes étaient en os ; celles des rhinocéros sont en kératine, comme les ongles.¦Les mâles avaient des cornes plus grandes que les femelles.¦Sa famille, les brontothères, a commencé par de petits animaux et a fini par des géants.
+176¦L'un des premiers chevaux : il n'était pas plus haut qu'un petit chien.¦Cheval de l'aube¦Il avait quatre doigts à chaque patte avant et trois à chaque patte arrière, tous avec un petit sabot.¦Il mangeait des feuilles tendres dans la forêt, pas de l'herbe.¦On l'a longtemps appelé Hyracotherium.
+177¦Une baleine à quatre pattes, de la taille d'un grand chien. Elle vivait entre la terre et l'eau douce.¦Baleine du Pakistan¦On sait que c'était une baleine grâce à un os de l'oreille, qui n'est aussi épais que chez les cétacés.¦Elle avait les yeux au sommet de la tête, comme les crocodiles.¦Les squelettes des musées ont été montés avec les os de plusieurs animaux.
+178¦Un cousin des dauphins et des narvals à tête de morse, avec deux défenses vers l'arrière, l'une bien plus longue que l'autre.¦Cétacé qui semble marcher avec ses dents¦Chez une espèce proche, la défense droite du mâle mesurait 1,35 m ; la gauche, seulement 25 cm environ.¦Il cherchait probablement sa nourriture au fond de la mer, comme les morses.¦Il ne ressemble à aucune baleine vivante : sa tête est unique.
+179¦Le plus grand kangourou connu, à la face courte et au corps très robuste.¦Dent pliée vers l'avant¦À chaque pied arrière, il n'avait qu'un seul grand doigt, semblable à un sabot.¦Il marchait peut-être au lieu de sauter, en s'appuyant sur une jambe puis sur l'autre. On en discute encore.¦Avec ses longs bras, il pouvait atteindre des branches hautes.
+180¦L'un des plus grands mammifères de l'époque des dinosaures, de la taille d'un blaireau. Il mangeait des bébés dinosaures.¦Mammifère reptile géant¦Un fossile d'une espèce plus petite garde dans l'estomac les os d'un jeune Psittacosaurus.¦Un autre fossile le montre agrippé à un Psittacosaurus plus grand que lui : un volcan les a ensevelis en plein combat.¦Il prouve que tous les mammifères ne vivaient pas cachés des dinosaures.
+181¦Un reptile herbivore au corps de taureau et à la peau couverte de plaques d'os.¦Lézard bouclier¦Il avait de grandes excroissances d'os sur les joues.¦Il vivait à côté d'Inostrancevia, le grand prédateur à dents de sabre de l'époque.¦Son groupe a disparu lors de la grande extinction de la fin du Permien.
+182¦Un poisson semblable à un requin, avec sur le dos une nageoire en forme d'enclume ou de planche à repasser.¦Épine de la poitrine¦Seuls les mâles adultes avaient cette étrange nageoire : elle servait peut-être à attirer les femelles.¦Le dessus de la nageoire et le front étaient couverts de petites dents.¦On l'appelle souvent requin, mais on le croit aujourd'hui plus proche des chimères.
+183¦Le scorpion de mer le plus abondant : plus de 95 % des fossiles de son groupe appartiennent à ce genre.¦Aile large, à cause de ses pattes en forme de rame¦Il nageait avec deux pattes arrière larges comme des pagaies.¦Le premier fossile a été trouvé en 1818 et on l'a pris pour un poisson-chat.¦C'est le fossile officiel de l'État de New York depuis 1984.
+184¦Un cousin des nautiles à la coquille droite, comme un cornet très long. C'est le plus long céphalopode fossile connu.¦Corne intérieure¦Le plus grand fossile mesure 3 m, mais il lui manque la fin : entier, il mesurerait environ 5,7 m.¦Beaucoup de livres l'appellent Cameroceras ; les plus grands exemplaires sont aujourd'hui classés comme Endoceras.¦Malgré sa longueur, il était étroit et devait peser environ 100 kg.
+185¦Une grande grenouille cuirassée qui a vécu avec les dinosaures à Madagascar. On la surnomme « grenouille du diable ».¦Crapaud démon à bouclier¦On a d'abord calculé qu'elle mesurait 40 cm ; en 2014, avec plus d'os, on est descendu à environ 20.¦Son crâne était couvert d'os rugueux, comme un casque.¦Elle ressemblait aux grenouilles cornues d'Amérique du Sud, qui attendent sans bouger et avalent ce qui passe.
+186¦Une tortue d'eau douce de la taille d'une voiture. Sa carapace est la plus grande jamais trouvée entière.¦Tortue stupéfiante¦La carapace mesurait 2,4 m de long.¦Les mâles avaient deux cornes sur la carapace, de chaque côté du cou, peut-être pour se battre.¦Elle partageait les fleuves avec des caïmans géants.
+187¦Un « oiseau de la terreur » : il ne volait pas et chassait en courant. C'est le seul de sa famille trouvé en Amérique du Nord.¦Titan, à cause de sa grande taille¦Sa famille vient d'Amérique du Sud : Titanis a traversé vers le nord.¦Des plongeurs ont trouvé les premiers os dans une rivière de Floride.¦On a dit qu'il avait des griffes aux ailes, mais on ne le pense plus aujourd'hui.
+188¦Un stégosaure au cou très long, qui imitait les sauropodes.¦De Miragaia, le village portugais où on l'a trouvé¦Il avait au moins 17 vertèbres dans le cou, plus que la plupart des sauropodes.¦Plusieurs de ces vertèbres venaient du dos et se sont ajoutées au cou.¦Avec lui, on a trouvé les premiers os de crâne d'un stégosaure européen.
+189¦L'un des plus grands prédateurs terrestres trouvés en Europe. Une autre espèce du même genre vivait en Amérique du Nord.¦Lézard sauvage¦Ses dents pouvaient mesurer 10 cm.¦L'espèce portugaise se distingue de l'américaine par un nombre plus petit de dents à la mâchoire supérieure.¦Le nom « gurneyi » vient de James Gurney, l'auteur des livres Dinotopia.
+190¦Un petit théropode aux dents de devant penchées vers l'extérieur, différentes de celles de tout autre dinosaure carnivore.¦Lézard méchant, en malgache¦Le nom « knopfleri » vient de Mark Knopfler, le guitariste de Dire Straits : on écoutait sa musique pendant les fouilles.¦Ses dents servaient à attraper de petites proies, pas à arracher la viande.¦Il partageait l'île avec Majungasaurus, bien plus grand.
 `,
 /* id¦nombre (solo los que cambian) */
 nombres: `
@@ -196,6 +221,9 @@ nombres: `
 147¦Ours à face courte
 148¦Loup sinistre
 149¦Mastodonte américain
+166¦Ours des cavernes
+167¦Lion des cavernes
+169¦Aurochs
 `,
 /* id¦título¦resumen */
 noticias: `
@@ -260,6 +288,21 @@ noticias: `
 67¦Lokiceratops, un cousin de Triceratops aux cornes dignes de Loki¦On l'a trouvé dans le Montana (États-Unis) et il vivait il y a environ 78 millions d'années. Il n'avait pas de corne sur le nez, mais deux grandes lames courbes en haut de la collerette. Les auteurs ont compté plusieurs espèces à cornes vivant dans la même région.
 68¦Ichthyotitan, peut-être le plus grand reptile marin connu¦Un père et sa fille de 11 ans ont trouvé sur une plage anglaise des morceaux d'une mâchoire de plus de 2 m. On calcule ainsi que l'animal mesurait environ 25 m, presque comme une baleine bleue. Il vivait à la fin du Trias, il y a environ 202 millions d'années.
 69¦Perucetus, la baleine ancienne qui a failli prendre le record à la baleine bleue¦Elle vivait au Pérou il y a environ 39 millions d'années et avait des os très denses. La première étude a calculé qu'elle pouvait peser plus qu'une baleine bleue. Une autre, en 2024, l'a ramenée entre 60 et 114 tonnes : énorme, mais pas de record.
+70¦Vividavenatrix, un cousin des oiseaux de la taille d'un poney aux bras courts¦Il vivait en Mongolie au Crétacé supérieur et on connaît presque tout son squelette, sauf la tête. C'est un troodontidé, un groupe très proche des oiseaux. L'étude montre que plus ces animaux étaient grands, plus leurs bras étaient courts, comme chez les tyrannosaures.
+71¦Le Velociraptor serait en réalité quatre espèces¦Une méthode qui mesure combien les os varient au sein d'une même espèce a été testée sur les fossiles de Velociraptor mongoliensis. Résultat : il y aurait trois espèces de Velociraptor et un nouveau genre, appelé Pterolestes. D'autres experts devront dire s'ils sont d'accord.
+72¦Une deuxième espèce de Tarbosaurus, le grand tyrannosaure d'Asie, est proposée¦Elle s'appelle Tarbosaurus khaan et vient de la formation de Nemegt, en Mongolie. Elle se distingue de Tarbosaurus bataar surtout par la forme de l'os de la mâchoire supérieure. Si cela se confirme, deux espèces de tyrannosaures géants ont vécu dans la même région.
+73¦Un lis de mer conserve ses minuscules pieds depuis l'Ordovicien¦Les lis de mer sont des cousins des étoiles de mer et des oursins. Ce fossile du Québec, au Canada, garde en pyrite les petits tubes mous avec lesquels il attrapait sa nourriture. C'est l'exemple le plus ancien connu dans son groupe.
+74¦Breugnathair, un reptile écossais aux dents de serpent et au corps de lézard¦Il vivait sur l'île de Skye il y a environ 167 millions d'années et mesurait environ 40 cm. Il avait des dents courbées comme celles d'un python, mais des pattes de lézard. On ne sait pas encore si c'est un proche cousin des serpents ou quelque chose de plus ancien.
+75¦Mirasaura, le reptile des arbres à la crête semblable à des plumes¦Il vivait dans le nord-est de la France il y a environ 247 millions d'années. Il portait sur le dos un éventail de longues lames. Ce n'étaient pas des plumes, mais elles leur ressemblaient par certains détails : les reptiles pouvaient donc déjà former de tels ornements bien avant les oiseaux.
+76¦Baminornis, un oiseau à queue courte du Jurassique¦Trouvé dans le Fujian, en Chine, il a environ 149 millions d'années, presque comme Archaeopteryx. Mais sa queue était déjà courte, comme celle des oiseaux actuels, et non longue comme celle d'un reptile. Certains chercheurs discutent la façon d'interpréter cet os.
+77¦Gaiasia, le géant des marécages glacés de Namibie¦Il vivait il y a environ 280 millions d'années, avant les dinosaures. Son crâne à lui seul mesurait plus de 60 cm et portait de grands crocs. C'était le plus grand chasseur de sa région, alors bien plus proche du pôle Sud qu'aujourd'hui.
+78¦Vasuki, un serpent d'Inde aussi long qu'un autobus¦Il vivait il y a environ 47 millions d'années et mesurait entre 11 et 15 m, selon le calcul fait à partir de ses vertèbres. Il pourrait égaler Titanoboa, le plus grand serpent connu. Il faisait très chaud : environ 28 °C en moyenne.
+79¦Le dernier repas d'un jeune tyrannosaure : deux petits dinosaures¦Un Gorgosaurus d'environ 5 à 7 ans, du Canada, garde dans le ventre les pattes de deux jeunes d'un dinosaure semblable à un oiseau. Les jeunes tyrannosaures chassaient de petites proies et, en grandissant, passaient aux géantes.
+80¦Venetoraptor, un cousin des ptérosaures au bec de rapace et aux grandes griffes¦Il a été trouvé dans le sud du Brésil, dans des roches d'environ 230 millions d'années. Il ne volait pas. Il montre que les cousins des dinosaures et des ptérosaures étaient déjà très variés avant que ces groupes ne dominent.
+81¦Un mammifère et un dinosaure ensevelis en plein combat¦Le fossile vient de Chine et a environ 125 millions d'années. Un Repenomamus, de la taille d'un blaireau, mord un Psittacosaurus plus grand que lui. Une coulée de boue volcanique les a recouverts tous les deux.
+82¦Le T. rex avait peut-être des lèvres¦Les scientifiques ont comparé les dents et les crânes de dinosaures, de crocodiles et de varans. Leur conclusion : bouche fermée, les dents du T. rex étaient probablement couvertes par des lèvres d'écailles, comme chez les lézards, et non à l'air comme chez les crocodiles.
+83¦Un embryon de dinosaure recroquevillé dans son œuf comme un poussin¦On l'appelle « Baby Yingliang » et il vient du sud de la Chine. L'œuf mesure environ 17 cm. Le petit oviraptorosaure avait la tête entre les pattes et le dos courbé, une posture que prennent aujourd'hui les oiseaux avant de naître.
+84¦Elpistostege, le poisson qui avait déjà des doigts dans la nageoire¦Un exemplaire entier de 1,57 m, trouvé à Miguasha, au Canada, a été étudié de l'intérieur aux rayons X. Dans la nageoire, il y avait des os rangés comme ceux d'une main. Il a environ 380 millions d'années : les doigts sont apparus avant les pattes.
 `,
 /* id¦nombre¦país¦descripción¦hallazgo·hallazgo·hallazgo */
 yacimientos: `
@@ -328,6 +371,18 @@ yacimientos: `
 63¦Forêt pétrifiée¦Arizona, États-Unis¦Des troncs de plus de 200 millions d'années changés en pierre de toutes les couleurs. Au même endroit vivaient certains des premiers dinosaures d'Amérique du Nord.¦Araucarioxylon : de grands arbres pétrifiés·Phytosaures : semblables aux crocodiles, très abondants·Chindesaurus : un petit dinosaure ancien·Métoposaures : des amphibiens d'environ 3 m
 64¦White Sands¦Nouveau-Mexique, États-Unis¦Des empreintes humaines au bord d'un lac asséché, datées de 23 000 à 21 000 ans. Elles avancent de milliers d'années l'arrivée des humains en Amérique, et plusieurs méthodes donnent des âges proches.¦Empreintes d'adultes et d'enfants·Paresseux géants suivis par des humains·Traces de mammouth·Empreintes de canidés et de félins
 65¦Florissant¦Colorado, États-Unis¦Il y a environ 34 millions d'années, un volcan a barré un ruisseau et formé un lac. La cendre a recouvert feuilles et insectes avec un détail étonnant.¦Plus de 1 500 espèces d'insectes·Des papillons, très rares comme fossiles·Souches géantes de séquoia changées en pierre·Feuilles, fleurs et fruits
+66¦Cerro de los Batallones¦Madrid, Espagne¦Des grottes qui, il y a environ 9 millions d'années, étaient des pièges naturels : les carnivores entraient et ne pouvaient plus sortir. On les a découvertes en 1991, en cherchant de l'argile dans une mine.¦Machairodus et Promegantereon, des félins à dents de sabre·Bien plus de carnivores que d'herbivores dans deux des grottes·Neuf sites sur la même colline·À environ 30 km au sud de Madrid
+67¦Angeac-Charente¦Charente, France¦Un ancien marécage d'il y a environ 140 millions d'années, découvert dans une carrière en 2010. On y fouille presque chaque été et il a livré des milliers d'os.¦Un fémur de sauropode de plus de 2 m de long·Des centaines d'os de dinosaures à allure d'autruche·Tortues, crocodiles et poissons·Plus de 7 500 fossiles identifiés entre 2010 et 2017
+68¦Plage aux Ptérosaures (Crayssac)¦Lot, France¦Un ancien rivage boueux d'il y a environ 150 millions d'années, couvert d'empreintes. C'est ici qu'on a trouvé les premières traces connues d'un ptérosaure en train d'atterrir.¦Des pistes de ptérosaures qui marchaient à quatre pattes·Les marques d'un atterrissage·Des empreintes de dinosaures et de crocodiles·Un musée construit au-dessus pour les protéger
+69¦Ashfall¦Nebraska, États-Unis¦Une mare où des troupeaux entiers sont morts il y a environ 12 millions d'années : ils ont respiré la cendre d'un volcan situé à environ 1 500 km. Les squelettes sont encore entiers dans le sol.¦Plus de cent rhinocéros Teleoceras·De petits chevaux et chameaux·Des oiseaux, morts les premiers·Un bâtiment couvre les os, visibles là où on les a trouvés
+70¦The Mammoth Site¦Dakota du Sud, États-Unis¦Un trou d'eau tiède aux parois glissantes où les mammouths tombaient sans pouvoir ressortir. Une pelleteuse qui préparait le terrain pour des maisons l'a découvert en 1974.¦Plus de 60 mammouths, presque tous de Colomb·Quelques mammouths laineux aussi·Ceux qu'on a identifiés sont des mâles, presque tous jeunes·On peut le visiter pendant les fouilles
+71¦Ardoises de Hunsrück¦Rhénanie-Palatinat, Allemagne¦Des ardoises d'environ 405 millions d'années où la pyrite, un minéral doré, a recouvert les corps des animaux du fond de la mer. Aux rayons X, on les voit de l'intérieur.¦Des étoiles de mer avec tous leurs bras·Des trilobites avec pattes et antennes·Des lis de mer·Plus de 260 espèces décrites
+72¦Formation de Gogo¦Kimberley, Australie¦Un récif du Dévonien, d'il y a environ 380 millions d'années. Les poissons n'ont pas été écrasés : ils sont conservés en trois dimensions, parfois avec des muscles et des nerfs.¦Près de 50 espèces de poissons·Materpiscis, un poisson avec son petit à l'intérieur et le cordon ombilical·De nombreux placodermes, des poissons cuirassés·Des restes de muscles et de nerfs
+73¦Grotte de Rising Star¦Gauteng, Afrique du Sud¦En 2013, deux spéléologues ont trouvé, au bout d'un passage très étroit, les os d'une espèce humaine inconnue : Homo naledi.¦Plus de 1 500 fossiles d'Homo naledi·Au moins 15 individus, des enfants aux personnes âgées·Ils ont entre 335 000 et 236 000 ans·On discute encore de la façon dont les corps sont arrivés là
+74¦Laetoli¦Tanzanie¦Il y a environ 3,66 millions d'années, plusieurs hominines ont marché sur de la cendre volcanique mouillée. Leurs empreintes prouvent qu'ils marchaient déjà sur deux jambes.¦Une piste de près de 27 m avec environ 70 empreintes·Probablement de l'espèce de Lucy, Australopithecus afarensis·Des empreintes de beaucoup d'autres animaux·L'équipe de Mary Leakey a trouvé la piste en 1978
+75¦Koobi Fora¦Lac Turkana, Kenya¦La rive est du lac Turkana, l'un des lieux les plus riches du monde en fossiles humains. Il montre que plusieurs espèces humaines y vivaient il y a près de 2 millions d'années.¦KNM-ER 1470, un crâne d'Homo rudolfensis trouvé en 1972·KNM-ER 3733, un crâne d'Homo erectus presque entier·Plus de 200 fossiles d'hominines dans la région·Au moins trois espèces humaines à la même époque
+76¦Egg Mountain (formation de Two Medicine)¦Montana, États-Unis¦La « montagne aux œufs », d'il y a environ 76 millions d'années. On y a trouvé des nids avec des petits, qui indiquent que certains dinosaures s'occupaient de leurs jeunes.¦Des nids de Maiasaura groupés, comme une colonie·Des petits qui restaient au nid et recevaient de la nourriture·Des œufs et des nids de Troodon·Les premiers os de jeunes sont apparus en 1978
+77¦Sirius Passet¦Nord du Groenland¦L'un des sites les plus au nord du monde. Ses animaux vivaient il y a environ 518 millions d'années, avant ceux des schistes de Burgess.¦Halkieria, un animal couvert d'écailles avec une coquille à chaque bout·Kerygmachela, un cousin ancien des arthropodes·Environ 40 espèces·Découvert en 1984
 `,
 /* id¦artículo de Wikipedia en francés (vacío: solo hay en otro idioma) */
 enlaces: `
@@ -385,6 +440,16 @@ enlaces: `
 63¦https://fr.wikipedia.org/wiki/Parc_national_de_Petrified_Forest
 64¦https://fr.wikipedia.org/wiki/Parc_national_des_White_Sands
 65¦https://fr.wikipedia.org/wiki/Florissant_Fossil_Beds_National_Monument
+66¦https://fr.wikipedia.org/wiki/Cerro_de_los_Batallones
+67¦https://fr.wikipedia.org/wiki/Angeac-Charente
+68¦https://fr.wikipedia.org/wiki/Crayssac
+71¦https://fr.wikipedia.org/wiki/Ardoises_d%27Hunsr%C3%BCck
+72¦https://fr.wikipedia.org/wiki/Formation_de_Gogo
+73¦https://fr.wikipedia.org/wiki/Grottes_de_Rising_Star
+74¦https://fr.wikipedia.org/wiki/Laetoli
+75¦https://fr.wikipedia.org/wiki/Koobi_Fora
+76¦https://fr.wikipedia.org/wiki/Formation_de_Two_Medicine
+77¦https://fr.wikipedia.org/wiki/Sirius_Passet
 `,
 /* id¦descripción¦título pág. 1¦texto pág. 1¦título pág. 2¦texto pág. 2... */
 libros: `
@@ -415,6 +480,49 @@ libros: `
 
 /* Campos cortos que se repiten: primero frases enteras y después palabras sueltas */
 var FR_FRASES = `
+350–600 kg los machos¦350–600 kg les mâles
+~2 m sin la cola¦~2 m sans la queue
+1,55–1,8 m de alto los toros¦1,55–1,8 m de haut pour les taureaux
+Yaoming Hu y su equipo¦Yaoming Hu et son équipe
+Ordovícico (~470–445 Ma)¦Ordovicien (~470–445 Ma)
+Bosques y montañas de Europa¦Forêts et montagnes d'Europe
+Alemania¦Allemagne
+Estepas frías de Europa, Asia y Alaska¦Steppes froides d'Europe, d'Asie et d'Alaska
+Llanuras abiertas de Europa, Asia, África y América¦Plaines ouvertes d'Europe, d'Asie, d'Afrique et d'Amérique
+Inglaterra¦Angleterre
+Bosques y praderas de Europa, Asia y el norte de África¦Forêts et prairies d'Europe, d'Asie et d'Afrique du Nord
+Europa¦Europe
+Llanuras de Sudamérica¦Plaines d'Amérique du Sud
+Patagonia, Argentina¦Patagonie, Argentine
+Bosques y pantanos del norte de África¦Forêts et marécages d'Afrique du Nord
+El Fayum, Egipto¦Le Fayoum, Égypte
+Bosques de Europa¦Forêts d'Europe
+Eppelsheim, Alemania¦Eppelsheim, Allemagne
+Llanuras de Norteamérica¦Plaines d'Amérique du Nord
+Oregón y Nebraska, EE. UU.¦Oregon et Nebraska, États-Unis
+Llanuras y bosques de Norteamérica¦Plaines et forêts d'Amérique du Nord
+Colorado, EE. UU.¦Colorado, États-Unis
+Bosques de Norteamérica¦Forêts d'Amérique du Nord
+Oeste de EE. UU.¦Ouest des États-Unis
+Ríos y charcas del sur de Asia¦Rivières et mares d'Asie du Sud
+Kohat, Pakistán¦Kohat, Pakistan
+Costas del Pacífico de Sudamérica¦Côtes pacifiques d'Amérique du Sud
+Formación Pisco, Perú¦Formation de Pisco, Pérou
+Llanuras secas de Australia¦Plaines sèches d'Australie
+Australia¦Australie
+Bosques de Asia con volcanes¦Forêts volcaniques d'Asie
+Liaoning, China¦Liaoning, Chine
+Llanuras secas de Rusia¦Plaines sèches de Russie
+Río Dviná Septentrional, Rusia¦Rivière Dvina septentrionale, Russie
+Mares poco profundos¦Mers peu profondes
+Illinois y Montana, EE. UU.¦Illinois et Montana, États-Unis
+Costas y lagunas saladas¦Côtes et lagunes salées
+Nueva York, EE. UU.¦New York, États-Unis
+Llanuras semiáridas de Madagascar¦Plaines semi-arides de Madagascar
+Ríos y lagos del norte de Sudamérica¦Fleuves et lacs du nord de l'Amérique du Sud
+Llanuras del sur de Norteamérica¦Plaines du sud de l'Amérique du Nord
+Florida, EE. UU.¦Floride, États-Unis
+Llanuras con ríos de Portugal¦Plaines et rivières du Portugal
 Cretácico tardío (edad exacta discutida)¦Crétacé supérieur (âge exact discuté)
 Ordovícico temprano (~480 Ma)¦Ordovicien inférieur (~480 Ma)
 Ediacárico (~567–550 Ma)¦Édiacarien (~567–550 Ma)

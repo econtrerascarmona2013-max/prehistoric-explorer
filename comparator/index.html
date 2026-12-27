@@ -182,7 +182,7 @@
 
       // Primero se busca la silueta del género; si no hay, la de su familia (un pariente parecido)
       const original = ANIMALES.find(x => x.id === animal.id) || animal;
-      const nombres = [original.cientifico.split(' ')[0]].concat((original.clasificacion || []).filter(c => /idae$|^Trilobita$|^Ammonoidea$|^Titanosauria$|^Sparassodonta$/.test(c)));
+      const nombres = [original.cientifico.split(' ')[0]].concat((original.clasificacion || []).filter(c => /idae$|^Trilobita$|^Ammonoidea$|^Titanosauria$|^Sparassodonta$|^Symmoriiformes$/.test(c)));
       for (const nombre of nombres) {
         try {
           const build = await getBuild();
@@ -321,7 +321,10 @@
       function figHTML(a, url, alto, largo, esHumano, minimo) {
         const h = Math.max(3, Math.round(alto * escala));
         const w = Math.max(3, Math.floor(largo * escala));
-        const img = url
+        // La silueta de Endoceras viene de pie: se tumba
+        const img = url && a.id === 184
+          ? `<span style="display:block;position:relative;width:${w}px;height:${h}px"><img src="${url}" style="position:absolute;left:50%;top:50%;width:${h}px;height:${w}px;max-width:none;transform:translate(-50%,-50%) rotate(90deg)" alt="${a.nombre}"></span>`
+          : url
           ? `<img src="${url}" style="width:${w}px;height:${h}px;" alt="${a.nombre}">`
           : `<span class="figura-emoji-fb">${emo(a.emoji, Math.round(Math.max(16, Math.min(h, w))))}</span>`;
         const medida = esHumano ? `${coma(HUMANO.alto)} m` : `${coma(largo)} × ${coma(alto)} m`;
