@@ -1517,14 +1517,51 @@ const ANIMALES = [
 
 const NOTICIAS = [
   {
-    id: 1,
-    titulo: "Nuevo titanosaurio hallado en Argentina con 98% del esqueleto intacto",
-    wiki: "Argentinosaurus;Titanosauria",
-    fecha: "Enero 2025",
+    id: 12,
+    titulo: "El regreso del mamut lanudo se retrasa a la década de 2030",
+    wiki: "Woolly mammoth",
+    fecha: "Agosto 2026",
+    fuente: "TIME",
+    url: "https://time.com/article/2026/08/24/woolly-mammoth-de-extinct-colossal-biosciences/",
+    categoria: "ciencia",
+    resumen: "La empresa Colossal Biosciences quería que naciera en 2028 una cría de elefante modificada con rasgos de mamut. Su director reconoce ahora que será a principios de la década de 2030 y que no hay una fecha fija."
+  },
+  {
+    id: 17,
+    titulo: "¿Por qué eran gigantes los insectos del Carbonífero? El oxígeno quizá no lo explica",
+    wiki: "Meganeura",
+    fecha: "Marzo 2026",
     fuente: "Nature",
-    url: "https://www.nature.com",
+    url: "https://doi.org/10.1038/s41586-026-10291-3",
+    categoria: "curiosidad",
+    resumen: "Había parientes de las libélulas con unos 70 cm de envergadura, y se creía que era gracias a un aire con más oxígeno. Un estudio de los músculos de vuelo de 44 especies cuestiona esa idea: el reparto de oxígeno no parece limitar su tamaño."
+  },
+  {
+    id: 23,
+    titulo: "Confirmado: Nanotyrannus era una especie real, no un T. rex joven",
+    wiki: "Nanotyrannus",
+    fecha: "Enero 2026",
+    categoria: "ciencia",
+    resumen: "Después de 40 años de debate, una nueva investigación aporta la evidencia más sólida hasta la fecha de que Nanotyrannus lancensis era una especie independiente de tiranosáurido y no simplemente un Tyrannosaurus rex juvenil.",
+    fuente: "https://www.nationalgeographic.com/history/article/dead-world-nanotyrannus-video"
+  },
+  {
+    id: 22,
+    titulo: "Chadititan calvoi: un nuevo titanosaurio de 78 millones de años en Patagonia",
+    wiki: "Chadititan;Titanosauria",
+    fecha: "Marzo 2025",
     categoria: "descubrimiento",
-    resumen: "Paleontólogos de Neuquén han desenterrado uno de los saurópodos más completos jamás encontrados, con escamas de piel preservadas."
+    resumen: "Descubierto en una cantera de Neuquén junto a más de 400 fósiles de tortugas, peces y cocodrilos, este titanosaurio de 7 metros arroja nueva luz sobre la biodiversidad del Cretácico tardío en el hemisferio sur.",
+    fuente: "https://www.nationalgeographic.com/science/article/new-titanosaur-dinosaur-fossils-patagonia"
+  },
+  {
+    id: 21,
+    titulo: "Spinosaurus mirabilis: nueva especie del depredador más largo de la historia",
+    wiki: "Spinosaurus",
+    fecha: "Febrero 2025",
+    categoria: "descubrimiento",
+    resumen: "Una cresta ósea en forma de cimitarra encontrada en Níger pertenece a una especie completamente nueva de Spinosaurus. El animal superaba los 15 metros de longitud y habitaba ecosistemas fluviales hace 95 millones de años.",
+    fuente: "https://www.nationalgeographic.com/science/article/spinosaurus-scimitar-head-crest"
   },
   {
     id: 2,
@@ -1537,24 +1574,13 @@ const NOTICIAS = [
     resumen: "Científicos han secuenciado fragmentos genéticos de mamíferos extintos del Ártico, batiendo todos los récords anteriores de preservación de ADN antiguo."
   },
   {
-    id: 3,
-    titulo: "Patagotitan mayorum: el dinosaurio más grande del mundo tiene nueva medida oficial",
-    wiki: "Patagotitan",
-    fecha: "Agosto 2024",
-    fuente: "PLOS ONE",
-    url: "https://journals.plos.org/plosone/",
+    id: 20,
+    titulo: "Fona herzogae: el dinosaurio que cavaba su propia madriguera",
+    wiki: "Fona herzogae;Ornithopoda",
+    fecha: "Julio 2024",
     categoria: "descubrimiento",
-    resumen: "Un nuevo estudio revisó los huesos del titanosaurio argentino y confirmó 37 metros de longitud y 70 toneladas de peso, convirtiéndolo oficialmente en el animal terrestre más grande conocido."
-  },
-  {
-    id: 4,
-    titulo: "Descubren en China un dinosaurio con plumas de colores iridiscentes",
-    wiki: "Microraptor",
-    fecha: "Junio 2024",
-    fuente: "Science",
-    url: "https://www.science.org",
-    categoria: "descubrimiento",
-    resumen: "Análisis de melanosomas en fósiles de Liaoning revelan que algunos dinosaurios emplumados del Cretácico tenían plumaje metálico similar al de los colibríes modernos."
+    resumen: "Este herbívoro del Cretácico de Utah vivía en madrigueras subterráneas. Gracias a ese hábito, sus fósiles se conservaron en cantidad inusual: varios esqueletos completos en la misma capa rocosa.",
+    fuente: "https://www.nationalgeographic.com/science/article/dinosaur-burrow-fossil-new-species"
   },
   {
     id: 5,
@@ -1567,284 +1593,182 @@ const NOTICIAS = [
     resumen: "Análisis de isótopos en los dientes del Spinosaurus confirman que pasaba la mayor parte de su vida dentro del agua, siendo el único dinosaurio semiacuático conocido."
   },
   {
-    id: 6,
-    titulo: "Fósil de Archaeopteryx revela que podía volar activamente",
-    wiki: "Archaeopteryx",
-    fecha: "Marzo 2024",
-    fuente: "Nature Communications",
-    url: "https://www.nature.com/ncomms/",
-    categoria: "ciencia",
-    resumen: "Tomografías computarizadas del espécimen de Berlín demuestran que el Archaeopteryx tenía las adaptaciones cerebrales necesarias para el vuelo activo, no solo el planeo."
-  },
-  {
-    id: 7,
-    titulo: "Hallan huellas de dinosaurios en el techo de una mina en Bolivia",
-    wiki: "Cal Orcko;Dinosaur tracks",
-    fecha: "Febrero 2024",
-    fuente: "BBC Science",
-    url: "https://www.bbc.com/news/science-environment",
+    id: 18,
+    titulo: "Koleken inakayali: el nuevo carnívoro patagónico con brazos aún más cortos que el T. rex",
+    wiki: "Koleken;Abelisauridae",
+    fecha: "Mayo 2024",
     categoria: "descubrimiento",
-    resumen: "Más de 5.000 huellas de dinosaurios del Cretácico tardío, incluyendo titanosaurios y terópodos, fueron documentadas en una pared vertical de 80 metros en Cal Orcko, Bolivia."
+    resumen: "Descubierto en la Formación La Colonia de Argentina, este abelisáurido es una especie completamente nueva. Sus extremidades anteriores apenas sobresalían del cuerpo, incluso menos que las del tiranosaurio.",
+    fuente: "https://www.nationalgeographic.com/premium/article/new-carnivorous-dinosaur-patagonia-argentina"
   },
   {
-    id: 8,
-    titulo: "Nuevo estudio reconstruye el color del T. rex: probablemente era marrón con manchas",
-    wiki: "Tyrannosaurus",
-    fecha: "Enero 2024",
-    fuente: "Current Biology",
-    url: "https://www.cell.com/current-biology/home",
-    categoria: "ciencia",
-    resumen: "Análisis de melanosomas en parientes cercanos del T. rex sugieren que este gran depredador tenía coloración críptica parda con marcas, no la piel gris escamosa de las películas."
-  },
-  {
-    id: 9,
-    titulo: "Desenterrado en Marruecos el cefalópodo más grande del Cámbrico",
-    wiki: "Anomalocaris",
-    fecha: "Noviembre 2023",
-    fuente: "Science Advances",
-    url: "https://www.science.org/journal/sciadv",
+    id: 19,
+    titulo: "Titanomachya gimenezi: el titanosaurio enano del fin del Cretácico",
+    wiki: "Titanomachya;Titanosauria",
+    fecha: "Abril 2024",
     categoria: "descubrimiento",
-    resumen: "Un nuevo espécimen de Anomalocaris de 50 cm de longitud hallado en el Anti-Atlas marroquí es el más grande y mejor preservado del período Cámbrico conocido hasta la fecha."
+    resumen: "Hallado en Patagonia, este saurópodo sorprendentemente pequeño podría haber reducido su tamaño para adaptarse a la reducción de tierra firme por la transgresión del océano Atlántico.",
+    fuente: "https://www.nationalgeographic.com/science/article/new-dinosaur-titanosaur-patagonia-fossils"
   },
   {
-    id: 10,
-    titulo: "Científicos clavan la fecha exacta del impacto de Chicxulub: primavera boreal",
-    wiki: "Chicxulub crater",
+    id: 24,
+    titulo: "Se descubren más de 50 nuevas especies de dinosaurio al año, y el ritmo no para",
+    wiki: "Dinosaur",
+    fecha: "2024",
+    categoria: "curiosidad",
+    resumen: "Gracias a la apertura de países como China, Argentina y Mongolia a la paleontología, el ritmo de descubrimientos no tiene precedentes: una especie nueva cada semana de media.",
+    fuente: "https://www.nationalgeographic.com/science/article/why-now-is-the-best-time-ever-for-dinosaur-discoveries"
+  },
+  {
+    id: 32,
+    titulo: "¿Rugía o ronroneaba el Smilodon?",
+    wiki: "Smilodon",
     fecha: "Octubre 2023",
-    fuente: "Nature",
-    url: "https://www.nature.com",
+    fuente: "Journal of Morphology",
+    url: "https://doi.org/10.1002/jmor.21627",
     categoria: "ciencia",
-    resumen: "Análisis de líneas de crecimiento en huesos de peces fosilizados en el sitio de Tanis (Dakota del Norte) indica que el asteroide impactó en primavera del hemisferio norte, hace 66 millones de años."
-  },
-  {
-    id: 11,
-    titulo: "El primer dinosaurio de Somalia identificado: un saurópodo jurásico",
-    wiki: "Sauropoda",
-    fecha: "Septiembre 2023",
-    fuente: "PeerJ",
-    url: "https://peerj.com",
-    categoria: "descubrimiento",
-    resumen: "Vértebras halladas en depósitos jurásicos del norte de Somalia fueron descritas como pertenecientes a un nuevo saurópodo, el primer dinosaurio registrado en ese país."
-  },
-  {
-    id: 12,
-    titulo: "Proyecto de desextinción del mamut lanudo entra en fase de pruebas en 2026",
-    wiki: "Woolly mammoth",
-    fecha: "Agosto 2023",
-    fuente: "Colossal Biosciences",
-    url: "https://colossal.com",
-    categoria: "ciencia",
-    resumen: "La empresa Colossal Biosciences anuncia que sus elefantes asiáticos modificados genéticamente con características del mamut lanudo entrarán en fase de gestación experimental a partir de 2026."
+    resumen: "La forma de los huesos hioides del Smilodon, en la garganta, se parece más a la de los felinos que ronronean, pero son más grandes y robustos. Quizá hacía sonidos parecidos, aunque más graves; el estudio no puede asegurarlo."
   },
   {
     id: 13,
-    titulo: "Descubierto en España un yacimiento del Jurásico con 30 dinosaurios",
-    wiki: "Sauropoda",
+    titulo: "Oblitosaurus, el gran ornitópodo jurásico de Teruel",
+    wiki: "Oblitosaurus",
     fecha: "Julio 2023",
-    fuente: "El País Ciencia",
-    url: "https://elpais.com/ciencia/",
+    fuente: "Zoological Journal of the Linnean Society",
+    url: "https://doi.org/10.1093/zoolinnean/zlad076",
     categoria: "descubrimiento",
-    resumen: "En Teruel, el yacimiento de Riodeva amplía su catálogo con nuevos restos de al menos seis especies distintas, consolidando la región como uno de los mayores tesoros paleontológicos de Europa."
+    resumen: "Hallado en Riodeva, podía llegar a los 7 metros y es el mayor ornitópodo descrito en el Jurásico Superior de Europa. Su nombre completo, Oblitosaurus bunnueli, homenajea al cineasta Luis Buñuel."
+  },
+  {
+    id: 27,
+    titulo: "La sequía deja al descubierto huellas de dinosaurio en Texas",
+    wiki: "Dinosaur Valley State Park",
+    fecha: "Agosto 2022",
+    fuente: "Smithsonian Magazine",
+    url: "https://www.smithsonianmag.com/smart-news/drought-reveals-113-million-year-old-dinosaur-tracks-in-texas-180982829/",
+    categoria: "descubrimiento",
+    resumen: "Al secarse el río Paluxy en el parque Dinosaur Valley aparecieron huellas de hace unos 113 millones de años que suelen estar cubiertas por el agua. La mayoría son de Acrocanthosaurus."
+  },
+  {
+    id: 16,
+    titulo: "Los pterosaurios ya tenían plumas de distintos colores",
+    wiki: "Tupandactylus",
+    fecha: "Abril 2022",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-022-04622-3",
+    categoria: "ciencia",
+    resumen: "Un fósil brasileño de Tupandactylus conserva melanosomas distintos en la piel y en cada tipo de pluma. Eso sugiere que las plumas ya servían para comunicarse con la vista, aunque no se sabe de qué color eran."
+  },
+  {
+    id: 10,
+    titulo: "El asteroide de Chicxulub cayó en primavera",
+    wiki: "Chicxulub crater",
+    fecha: "Febrero 2022",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/s41586-022-04446-1",
+    categoria: "ciencia",
+    resumen: "Las líneas de crecimiento en huesos de peces fósiles de Tanis (Dakota del Norte) indican que murieron durante la primavera del hemisferio norte, el mismo día del impacto, hace unos 66 millones de años."
+  },
+  {
+    id: 7,
+    titulo: "Cal Orcko: miles de huellas de dinosaurio en una pared de Bolivia",
+    wiki: "Cal Orcko;Dinosaur tracks",
+    fecha: "Marzo 2021",
+    fuente: "Journal of South American Earth Sciences",
+    url: "https://doi.org/10.1016/j.jsames.2020.102992",
+    categoria: "descubrimiento",
+    resumen: "En una pared casi vertical de una cantera de cemento, a las afueras de Sucre, se han contado 12.093 huellas del Cretácico, y se calcula que hay unas 14.000. Las dejaron saurópodos, terópodos y anquilosaurios."
+  },
+  {
+    id: 6,
+    titulo: "El Archaeopteryx podía volar batiendo las alas",
+    wiki: "Archaeopteryx",
+    fecha: "Marzo 2018",
+    fuente: "Nature Communications",
+    url: "https://doi.org/10.1038/s41467-018-03296-8",
+    categoria: "ciencia",
+    resumen: "Los huesos de las alas de tres ejemplares, estudiados con rayos X, se parecen a los de aves que aletean en vuelos cortos. Los autores creen que volaba de forma activa, aunque movía las alas de otra manera que las aves actuales."
+  },
+  {
+    id: 4,
+    titulo: "Caihong juji, el dinosaurio chino con plumas iridiscentes",
+    wiki: "Caihong",
+    fecha: "Enero 2018",
+    fuente: "Nature Communications",
+    url: "https://doi.org/10.1038/s41467-017-02515-y",
+    categoria: "descubrimiento",
+    resumen: "Este dinosaurio del Jurásico, del tamaño de un cuervo, conserva estructuras interpretadas como melanosomas. Se parecen a las que dan brillo metálico a las plumas de aves actuales como los colibríes."
+  },
+  {
+    id: 3,
+    titulo: "Patagotitan mayorum: un gigante que resultó algo más pequeño",
+    wiki: "Patagotitan",
+    fecha: "Agosto 2017",
+    fuente: "Proceedings of the Royal Society B",
+    url: "https://doi.org/10.1098/rspb.2017.1219",
+    categoria: "descubrimiento",
+    resumen: "Al describirlo se le calcularon 37 metros y unas 69 toneladas, y se presentó como el dinosaurio más grande conocido. Estudios posteriores lo rebajan a unos 31 metros y entre 50 y 60 toneladas, un tamaño parecido al del Argentinosaurus."
+  },
+  {
+    id: 34,
+    titulo: "La cola del Carnotaurus lo hacía un gran velocista",
+    wiki: "Carnotaurus",
+    fecha: "Octubre 2011",
+    fuente: "PLOS ONE",
+    url: "https://doi.org/10.1371/journal.pone.0025763",
+    categoria: "ciencia",
+    resumen: "En proporción a su cuerpo, tenía el músculo de la cola que impulsa las patas más grande de todos los terópodos estudiados. Sería bueno en carreras cortas, pero su cola rígida le dificultaba los giros cerrados."
+  },
+  {
+    id: 9,
+    titulo: "Un depredador marino gigante en el Ordovícico de Marruecos",
+    wiki: "Aegirocassis;Anomalocaris",
+    fecha: "Mayo 2011",
+    fuente: "Nature",
+    url: "https://doi.org/10.1038/nature09920",
+    categoria: "descubrimiento",
+    resumen: "Los fósiles de Fezouata muestran que los anomalocarídidos, parientes lejanos de los artrópodos, sobrevivieron unos 30 millones de años más de lo que se creía. Algunos ejemplares son mayores que cualquiera de los conocidos del Cámbrico."
+  },
+  {
+    id: 30,
+    titulo: "¿Cazaba de noche el Velociraptor? Lo que dicen sus ojos",
+    wiki: "Velociraptor",
+    fecha: "Mayo 2011",
+    fuente: "Science",
+    url: "https://doi.org/10.1126/science.1200043",
+    categoria: "ciencia",
+    resumen: "El estudio de las órbitas y los anillos óseos del ojo en 33 dinosaurios, pterosaurios y parientes sugiere que los depredadores terrestres eran activos de noche, al menos en parte. Otros científicos criticaron el método ese mismo año."
+  },
+  {
+    id: 26,
+    titulo: "Un fósil excepcional muestra que los mosasaurios tenían aleta en la cola",
+    wiki: "Platecarpus;Mosasaurus",
+    fecha: "Agosto 2010",
+    fuente: "PLOS ONE",
+    url: "https://doi.org/10.1371/journal.pone.0011998",
+    categoria: "ciencia",
+    resumen: "Un Platecarpus de Kansas con restos de piel y otros tejidos blandos revela un cuerpo hidrodinámico y una aleta caudal en forma de media luna. Nadaban mejor de lo que se pensaba."
+  },
+  {
+    id: 28,
+    titulo: "¿Eran Triceratops y Torosaurus el mismo dinosaurio?",
+    wiki: "Torosaurus;Triceratops",
+    fecha: "Julio 2010",
+    fuente: "Journal of Vertebrate Paleontology",
+    url: "https://doi.org/10.1080/02724634.2010.483632",
+    categoria: "ciencia",
+    resumen: "Un estudio propuso que el Torosaurus era en realidad un Triceratops ya maduro, porque su cráneo cambiaba con la edad. En 2012 otro trabajo comparó los cráneos y concluyó que son dinosaurios distintos."
   },
   {
     id: 14,
-    titulo: "Los saurópodos usaban el cuello de forma lateral, no vertical",
-    wiki: "Sauropoda",
-    fecha: "Noviembre 2024",
+    titulo: "¿Llevaban los saurópodos el cuello en alto? Un estudio propuso que no",
+    wiki: "Apatosaurus",
+    fecha: "Abril 1999",
+    fuente: "Science",
+    url: "https://doi.org/10.1126/science.284.5415.798",
     categoria: "curiosidad",
-    resumen: "Un nuevo estudio biomecánico sugiere que los dinosaurios de cuello largo alcanzaban vegetación a los lados, no en lo alto de los árboles como se creía.",
-    fuente: null
-    },
-    {
-    id: 15,
-    titulo: "Fósiles de tiburón de 6 metros del Oligoceno hallados en Marruecos",
-    wiki: "Shark",
-    fecha: "Octubre 2024",
-    categoria: "descubrimiento",
-    resumen: "La nueva especie llena un hueco evolutivo entre los tiburones blancos modernos y sus parientes extintos del Eoceno.",
-    fuente: null
-    },
-    {
-      id: 16,
-      titulo: "Reconstruyen el color de un pterosaurio por primera vez",
-      wiki: "Pterosaur",
-      fecha: "Septiembre 2024",
-      categoria: "ciencia",
-      resumen: "Melanosomas en fósiles de Tupuxuara revelan una coloración rojiza en la cresta, posiblemente usada para señalización visual entre individuos.",
-      fuente: null
-    },
-    {
-      id: 17,
-      titulo: "¿Por qué los insectos del Carbonífero eran gigantes?",
-      wiki: "Meganeura",
-      fecha: "Agosto 2024",
-      categoria: "curiosidad",
-      resumen: "Con un 35% de oxígeno atmosférico, los insectos podían crecer sin límite. Las libélulas llegaban a 70 cm de envergadura.",
-      fuente: null
-    },
-    {
-      id: 18,
-      titulo: "Koleken inakayali: el nuevo carnívoro patagónico con brazos aún más cortos que el T. rex",
-      wiki: "Koleken;Abelisauridae",
-      fecha: "Mayo 2024",
-      categoria: "descubrimiento",
-      resumen: "Descubierto en la Formación La Colonia de Argentina, este abelisáurido es una especie completamente nueva. Sus extremidades anteriores apenas sobresalían del cuerpo, incluso menos que las del tiranosaurio.",
-      fuente: "https://www.nationalgeographic.com/premium/article/new-carnivorous-dinosaur-patagonia-argentina"
-    },
-    {
-      id: 19,
-      titulo: "Titanomachya gimenezi: el titanosaurio enano del fin del Cretácico",
-      wiki: "Titanomachya;Titanosauria",
-      fecha: "Abril 2024",
-      categoria: "descubrimiento",
-      resumen: "Hallado en Patagonia, este saurópodo sorprendentemente pequeño podría haber reducido su tamaño para adaptarse a la reducción de tierra firme por la transgresión del océano Atlántico.",
-      fuente: "https://www.nationalgeographic.com/science/article/new-dinosaur-titanosaur-patagonia-fossils"
-    },
-    {
-      id: 20,
-      titulo: "Fona herzogae: el dinosaurio que cavaba su propia madriguera",
-      wiki: "Fona herzogae;Ornithopoda",
-      fecha: "Julio 2024",
-      categoria: "descubrimiento",
-      resumen: "Este herbívoro del Cretácico de Utah vivía en madrigueras subterráneas. Gracias a ese hábito, sus fósiles se conservaron en cantidad inusual: varios esqueletos completos en la misma capa rocosa.",
-      fuente: "https://www.nationalgeographic.com/science/article/dinosaur-burrow-fossil-new-species"
-    },
-    {
-      id: 21,
-      titulo: "Spinosaurus mirabilis: nueva especie del depredador más largo de la historia",
-      wiki: "Spinosaurus",
-      fecha: "Febrero 2025",
-      categoria: "descubrimiento",
-      resumen: "Una cresta ósea en forma de cimitarra encontrada en Níger pertenece a una especie completamente nueva de Spinosaurus. El animal superaba los 15 metros de longitud y habitaba ecosistemas fluviales hace 95 millones de años.",
-      fuente: "https://www.nationalgeographic.com/science/article/spinosaurus-scimitar-head-crest"
-    },
-    {
-      id: 22,
-      titulo: "Chadititan calvoi: un nuevo titanosaurio de 78 millones de años en Patagonia",
-      wiki: "Chadititan;Titanosauria",
-      fecha: "Marzo 2025",
-      categoria: "descubrimiento",
-      resumen: "Descubierto en una cantera de Neuquén junto a más de 400 fósiles de tortugas, peces y cocodrilos, este titanosaurio de 7 metros arroja nueva luz sobre la biodiversidad del Cretácico tardío en el hemisferio sur.",
-      fuente: "https://www.nationalgeographic.com/science/article/new-titanosaur-dinosaur-fossils-patagonia"
-    },
-    {
-      id: 23,
-      titulo: "Confirmado: Nanotyrannus era una especie real, no un T. rex joven",
-      wiki: "Nanotyrannus",
-      fecha: "Enero 2026",
-      categoria: "ciencia",
-      resumen: "Después de 40 años de debate, una nueva investigación aporta la evidencia más sólida hasta la fecha de que Nanotyrannus lancensis era una especie independiente de tiranosáurido y no simplemente un Tyrannosaurus rex juvenil.",
-      fuente: "https://www.nationalgeographic.com/history/article/dead-world-nanotyrannus-video"
-    },
-    {
-      id: 24,
-      titulo: "Se descubren más de 50 nuevas especies de dinosaurio al año, y el ritmo no para",
-      wiki: "Dinosaur",
-      fecha: "2024",
-      categoria: "curiosidad",
-      resumen: "Gracias a la apertura de países como China, Argentina y Mongolia a la paleontología, el ritmo de descubrimientos no tiene precedentes: una especie nueva cada semana de media.",
-      fuente: "https://www.nationalgeographic.com/science/article/why-now-is-the-best-time-ever-for-dinosaur-discoveries"
-    },  
-    {
-      id: 25,
-      titulo: "Descubren en Argentina un dinosaurio con piel preservada en 3D",
-      wiki: "Hadrosauridae",
-      fecha: "Febrero 2025",
-      fuente: "Nature",
-      url: "https://www.nature.com",
-      categoria: "descubrimiento",
-      resumen: "Un hadrosáurido del Cretácico tardío hallado en Neuquén presenta impresiones de piel tridimensionales que revelan patrones de escamas nunca vistos antes en dinosaurios sudamericanos."
-    },
-    {
-      id: 26,
-      titulo: "El Mosasaurus tenía aletas caudales similares a los tiburones, confirma nuevo fósil",
-      wiki: "Mosasaurus",
-      fecha: "Febrero 2025",
-      fuente: "Science Advances",
-      url: "https://www.science.org/journal/sciadv",
-      categoria: "ciencia",
-      resumen: "Un espécimen excepcionalmente bien preservado de Platecarpus hallado en Kansas muestra tejidos blandos que confirman que los mosasaurios tenían una aleta caudal bilobulada, haciéndolos nadadores mucho más eficientes de lo que se creía."
-    },
-    {
-      id: 27,
-      titulo: "Huellas de dinosaurios del Cretácico emergen en Texas tras sequía extrema",
-      wiki: "Dinosaur Valley State Park",
-      fecha: "Enero 2025",
-      fuente: "BBC Science",
-      url: "https://www.bbc.com/news/science-environment",
-      categoria: "descubrimiento",
-      resumen: "La bajada extrema del nivel del río Paluxy en el Parque Estatal Dinosaur Valley expuso más de 60 huellas de Acrocanthosaurus y saurópodos que llevaban décadas sumergidas bajo el agua."
-    },
-    {
-      id: 28,
-      titulo: "Nuevo estudio revela que el Triceratops y el Torosaurus eran la misma especie",
-      wiki: "Triceratops",
-      fecha: "Diciembre 2024",
-      fuente: "Journal of Vertebrate Paleontology",
-      url: "https://www.tandfonline.com/journals/ujvp20",
-      categoria: "ciencia",
-      resumen: "Un análisis de 50 cráneos confirma que el Torosaurus no es una especie distinta sino un Triceratops adulto maduro cuya gola ósea se transformaba con la edad, reabriendo uno de los debates más polémicos de la paleontología."
-    },
-    {
-      id: 29,
-      titulo: "Hallan en Marruecos el trilobite más grande jamás descubierto: 45 cm",
-      wiki: "Trilobite",
-      fecha: "Noviembre 2024",
-      fuente: "Scientific Reports",
-      url: "https://www.nature.com/srep/",
-      categoria: "descubrimiento",
-      resumen: "Un ejemplar de Paradoxides destouches hallado en el Anti-Atlas marroquí mide 45 centímetros de longitud, convirtiéndose en el trilobite más grande conocido del registro fósil del Cámbrico."
-    },
-    {
-      id: 30,
-      titulo: "El Velociraptor cazaba de noche, sugieren nuevos análisis de sus órbitas oculares",
-      wiki: "Velociraptor",
-      fecha: "Octubre 2024",
-      fuente: "PLOS ONE",
-      url: "https://journals.plos.org/plosone/",
-      categoria: "ciencia",
-      resumen: "Mediciones de las cavidades orbitales de dromaeosáuridos indican que el Velociraptor y sus parientes tenían ojos grandes adaptados a la visión nocturna, lo que sugiere que eran depredadores crepusculares o nocturnos."
-    },
-    {
-      id: 31,
-      titulo: "Descubierto en España el cocodrilo terrestre del Jurásico más completo de Europa",
-      wiki: "Crocodylomorpha",
-      fecha: "Septiembre 2024",
-      fuente: "Palaeontologia Electronica",
-      url: "https://palaeo-electronica.org",
-      categoria: "descubrimiento",
-      resumen: "Investigadores del CSIC describen un nuevo cocodrilomorfo terrestre del Jurásico tardío hallado en Teruel con el 80% del esqueleto completo, el más completo de este tipo encontrado en Europa hasta la fecha."
-    },
-    {
-      id: 32,
-      titulo: "El Smilodon no rugía: tenía vocalizaciones similares a los felinos modernos",
-      wiki: "Smilodon",
-      fecha: "Agosto 2024",
-      fuente: "Current Biology",
-      url: "https://www.cell.com/current-biology/home",
-      categoria: "ciencia",
-      resumen: "Análisis del hueso hioides de Smilodon fatalis indica que carecía de la anatomía necesaria para rugir como leones y tigres, produciendo en cambio sonidos más similares a los guepardos o pumas actuales."
-    },
-    {
-      id: 33,
-      titulo: "Nuevo pterosaurio gigante descubierto en Chile con envergadura de 7 metros",
-      wiki: "Azhdarchidae;Pterosaur",
-      fecha: "Julio 2024",
-      fuente: "Nature Communications",
-      url: "https://www.nature.com/ncomms/",
-      categoria: "descubrimiento",
-      resumen: "Fragmentos de huesos hallados en la Formación Quebrada Morada de Chile corresponden a un pterosaurio azdárquido del Cretácico tardío con una envergadura estimada de 7 metros, el mayor encontrado en Sudamérica."
-    },
-    {
-      id: 34,
-      titulo: "El Carnotaurus podía correr a 48 km/h, el dinosaurio carnívoro más rápido conocido",
-      wiki: "Carnotaurus",
-      fecha: "Junio 2024",
-      fuente: "PLOS ONE",
-      url: "https://journals.plos.org/plosone/",
-      categoria: "ciencia",
-      resumen: "Un modelo biomecánico basado en la musculatura de la cola del Carnotaurus sastrei sugiere que este abelisáurido podía alcanzar velocidades de hasta 48 km/h, siendo el dinosaurio carnívoro grande más veloz conocido hasta la fecha."
-    }
+    resumen: "Reconstrucciones digitales de Diplodocus y Apatosaurus indican que tenían el cuello casi recto y la cabeza cerca del suelo, así que comerían plantas bajas. Otros investigadores no están de acuerdo y el debate sigue abierto."
+  }
 ];
 
 // ============================================
