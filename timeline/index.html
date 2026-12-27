@@ -392,9 +392,9 @@ function periodo(i) {
   return { ...p, nombre: f[0], era: f[1], ma: f[2], evento: f[3], fauna: p.fauna.map((e, k) => e.split(' ')[0] + ' ' + (fauna[k] || '')), eventos: f[5].split('·'), clima: f[6], saber: f[7] };
 }
 // Animales del explorador que vivieron en cada período (se busca en el texto en español de su ficha)
-const BUSCA = { cambrico: /Cámbrico/, ordovicico: /Ordovícico/, silurico: /Silúrico/, devonico: /Devónico/, carbonifero: /Carbonífero/, permico: /Pérmico/, triasico: /Triásico/, jurasico: /Jurásico/, cretacico: /Cretácico/,
+const BUSCA = { 'ediacárico': /Ediacárico/, cambrico: /Cámbrico/, ordovicico: /Ordovícico/, silurico: /Silúrico/, devonico: /Devónico/, carbonifero: /Carbonífero/, permico: /Pérmico/, triasico: /Triásico/, jurasico: /Jurásico/, cretacico: /Cretácico/,
   paleogeno: /Paleoceno|Eoceno|Oligoceno/, neogeno: /Mioceno|Plioceno/, pleistoceno: /Pleistoceno/, holoceno: /Holoceno|Actual/ };
-const EN_EXPLORADOR = { cambrico: 'Paleozoico', ordovicico: 'Paleozoico', silurico: 'Paleozoico', devonico: 'Paleozoico', carbonifero: 'Paleozoico', permico: 'Paleozoico', triasico: 'Triásico', jurasico: 'Jurásico', cretacico: 'Cretácico', paleogeno: 'Cenozoico', neogeno: 'Cenozoico', pleistoceno: 'Cenozoico', holoceno: 'Cenozoico' };
+const EN_EXPLORADOR = { 'ediacárico': 'Precámbrico', cambrico: 'Paleozoico', ordovicico: 'Paleozoico', silurico: 'Paleozoico', devonico: 'Paleozoico', carbonifero: 'Paleozoico', permico: 'Paleozoico', triasico: 'Triásico', jurasico: 'Jurásico', cretacico: 'Cretácico', paleogeno: 'Cenozoico', neogeno: 'Cenozoico', pleistoceno: 'Cenozoico', holoceno: 'Cenozoico' };
 
 // ── THREE.JS ──
 const canvas = document.getElementById('globoCanvas');

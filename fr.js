@@ -129,6 +129,46 @@ animales: `
 123¦Le plus grand mammifère carnivore d'Australie. Ce n'était pas un lion, mais un cousin des koalas et des wombats.¦Lion à poche et bourreau¦Pour sa taille, sa morsure était l'une des plus fortes chez les mammifères.¦À la place des canines, il se servait de deux grandes incisives et de longues molaires en forme de lames.¦Des marques de griffes dans des grottes montrent qu'il grimpait très bien.
 124¦Le plus grand marsupial de tous les temps : un cousin des wombats de la taille d'un hippopotame.¦Deux dents de devant¦D'après l'analyse d'une dent, il migrait chaque année, ce qu'aucun marsupial actuel ne fait.¦Il portait ses petits dans une poche, comme les kangourous.¦Il a côtoyé pendant des milliers d'années les premiers humains d'Australie.
 125¦Le plus grand singe connu. C'était un cousin des orangs-outans.¦Singe géant¦On l'a découvert dans une pharmacie de Hong Kong, où l'on vendait ses dents comme « os de dragon ».¦On ne connaît que quatre mâchoires et près de 2 000 dents : sa taille est donc une estimation.¦Il a disparu quand les forêts ont changé et qu'il n'a pas su s'adapter à une autre nourriture, selon une étude de 2024.
+126¦Théropode au museau court et aux bras minuscules. C'était le grand prédateur de Madagascar à la fin du Crétacé.¦Lézard de Mahajanga (Madagascar)¦Plusieurs os de Majungasaurus portent des marques de dents de sa propre espèce : ils se mangeaient entre eux, vivants ou déjà morts.¦Il avait une bosse d'os, comme une corne courte, au sommet de la tête.¦Pendant des années, un morceau de son crâne a été attribué à un dinosaure à tête bombée.
+127¦Le premier dinosaure à recevoir un nom scientifique, en 1824, quand le mot « dinosaure » n'existait pas encore.¦Grand lézard¦Au début, on l'imaginait comme un énorme lézard marchant à quatre pattes.¦C'est l'un des trois animaux avec lesquels Richard Owen a créé le groupe des dinosaures en 1842.¦Pendant plus d'un siècle, on a appelé Megalosaurus presque tous les grands théropodes mal connus.
+128¦Cousin d'Oviraptor, à bec et sans dents. On a trouvé des spécimens fossilisés assis sur leurs œufs.¦Seigneur du bûcher funéraire, une figure bouddhiste¦Le spécimen le plus célèbre, surnommé « Big Mama », est mort les bras ouverts autour du nid.¦Il plaçait les œufs en cercles et laissait le centre libre pour ne pas les écraser.¦Beaucoup de dessins d'Oviraptor s'inspirent en fait de fossiles de Citipati ou de ses cousins.
+129¦Le plus grand des dinosaures à bec proches d'Oviraptor. Presque tous ses cousins avaient la taille d'une personne ou moins.¦Voleur géant¦On l'a découvert par hasard en 2005, pendant le tournage d'un documentaire sur un autre dinosaure.¦Les lignes de croissance de ses os indiquent qu'il est mort vers 11 ans et n'avait pas fini de grandir.¦Il a peut-être pondu les œufs énormes, de presque un demi-mètre, trouvés en Asie.
+130¦Petit dinosaure à plumes, aux longues pattes et aux bras très courts terminés par une seule grande griffe.¦Une seule griffe¦Chaque main avait une griffe d'environ 7,5 cm ; les autres doigts avaient presque disparu.¦On pense qu'il ouvrait avec sa griffe les nids de termites, comme un fourmilier.¦Au début, il s'appelait Mononychus, mais un scarabée portait déjà ce nom.
+131¦L'un des titanosaures géants les mieux connus : on conserve environ la moitié de son squelette.¦Il ne craint rien¦La première étude lui donnait 59 tonnes ; d'autres, avec des modèles en 3D, descendent bien en dessous de 40.¦Le spécimen le plus complet grandissait encore quand il est mort.¦On n'a pas trouvé le crâne, ce qui est courant chez les sauropodes.
+132¦Sauropode chinois célèbre pour son cou, qui pouvait représenter la moitié de tout son corps.¦Lézard de Mamenxi, à cause d'une erreur en notant le lieu¦Une étude de 2023 a calculé que le cou de l'une de ses espèces, M. sinocanadorum, mesurait environ 15 m.¦Ses vertèbres étaient pleines d'air, ce qui rendait le cou bien plus léger.¦Le premier squelette est apparu sur le chantier d'une route.
+133¦Sauropode au cou court pour son groupe, avec une massue d'os au bout de la queue.¦Lézard de Shu, l'ancien nom du Sichuan¦La massue portait deux paires de pointes courtes. On l'a découverte des années après le reste de l'animal.¦On en connaît une vingtaine de spécimens, dont plusieurs presque complets : c'est l'un des sauropodes les mieux connus.¦Des étudiants ont trouvé les premiers os en 1977, au bord d'une route.
+134¦L'un des plus anciens stégosaures, bien plus petit que Stegosaurus, qui a vécu 10 ou 15 millions d'années plus tard.¦Lézard de Huayang, un autre nom ancien du Sichuan¦Il avait des dents au bout du museau, là où Stegosaurus n'avait qu'un bec.¦Ses pattes avant étaient presque aussi longues que ses pattes arrière.¦Il portait des plaques étroites sur le dos et des pointes sur la queue.
+135¦Cousin de Triceratops qui, à la place d'une corne sur le nez, avait une épaisse bosse d'os rugueuse.¦Lézard au nez épais¦On connaît trois espèces. L'une vivait en Alaska, où l'hiver apportait des mois d'obscurité.¦L'une des espèces porte le nom d'Al Lakusta, le professeur qui a trouvé en 1974 un gisement avec beaucoup d'individus réunis.¦C'est le héros du film « Sur la terre des dinosaures » (2013).
+136¦Cousin d'Iguanodon avec une voile ou une bosse le long du dos, portée par de très hautes épines des vertèbres.¦Lézard courageux¦On ne sait pas si les épines portaient une fine voile ou une bosse avec des réserves de graisse.¦Il partageait son territoire avec Suchomimus et le crocodile géant Sarcosuchus.¦Il avait le museau large et plat, semblable à celui d'un canard.
+137¦Le plus grand dinosaure à bec de canard connu, et l'un des plus grands animaux terrestres en dehors des sauropodes.¦Lézard du Shandong¦Son crâne mesurait à lui seul 1,63 m de long.¦Les premiers os sont apparus en 1964, alors qu'on cherchait du pétrole.¦Comme les autres hadrosaures, il broyait les plantes avec des centaines de dents serrées les unes contre les autres.
+138¦Petit herbivore qui vivait à l'intérieur du cercle polaire, quand l'Australie était bien plus au sud et passait une partie de l'hiver dans le noir.¦Lézard de Leaellyn¦Il porte le nom de Leaellyn, la fille des scientifiques qui l'ont décrit.¦Ses yeux étaient grands, peut-être pour voir avec peu de lumière, mais le crâne connu est celui d'un jeune.¦Il avait une queue immense par rapport à la taille de son corps.
+139¦Reptile qui vivait entre la mer et la côte, un peu comme un phoque, ancien cousin des plésiosaures.¦Faux lézard¦Il avait des dents fines qui s'emboîtaient comme un piège pour retenir les poissons.¦En Chine, on a trouvé les marques de ses « rames » au fond d'une mer du Trias.¦Ses pattes avaient encore des doigts, peut-être unis par une membrane.
+140¦Reptile marin robuste qui mangeait des animaux à coquille : il les arrachait avec les dents de devant et les broyait avec celles du fond.¦Dent plate¦Ses dents étaient si étranges qu'on les a d'abord prises pour celles d'un poisson.¦Ses os épais l'aidaient à couler et à rester au fond.¦D'autres placodontes, ses cousins, ont fini par avoir une carapace semblable à celle des tortues.
+141¦Ptérosaure à longue queue, terminée par un petit gouvernail de peau, avec des dents vers l'avant pour attraper les poissons.¦Museau à bec¦Un fossile célèbre montre un Rhamphorhynchus accroché à un grand poisson, Aspidorhynchus : ils sont morts ensemble.¦Certains fossiles gardent des restes de poissons dans l'estomac.¦On en connaît plus de cent spécimens, des petits aux adultes.
+142¦Ptérosaure à l'énorme crête sur la tête, portée par deux tiges d'os et faite surtout de tissus mous.¦Doigt de Tupã, le tonnerre dans la tradition tupi¦La crête occupait environ cinq sixièmes de la tête vue de profil.¦En 2022, on a étudié un spécimen avec des plumes de types et de couleurs différents sur la crête.¦De cette espèce, on ne connaît presque que des crânes : sa taille est donc une estimation.
+143¦Il mangeait comme un flamant : il filtrait l'eau avec un millier de dents fines comme des soies.¦Aile du sud¦Les dents de la mâchoire inférieure étaient longues et souples, et le bec se courbait vers le haut.¦On a trouvé des centaines de fossiles, dont des petits et même un œuf avec son embryon.¦On le dessine parfois en rose, comme les flamants, mais rien ne le prouve.
+144¦L'un des « oiseaux de terreur » : de grands chasseurs incapables de voler qui ont vécu en Amérique du Sud pendant des millions d'années.¦D'un esprit en forme d'oiseau des Tehuelches¦Il a le plus grand crâne connu chez un oiseau : 71,6 cm.¦Les os de ses pattes, longs et fins, indiquent qu'il courait bien.¦Ses plus proches cousins vivants sont les cariamas, des oiseaux sud-américains à longues pattes.
+145¦Oiseau incapable de voler et l'un des plus lourds de tous les temps. Il a disparu des siècles après l'arrivée des humains à Madagascar.¦Oiseau haut (Aepyornis)¦Il pondait les plus gros œufs connus : certains valent environ 150 œufs de poule.¦Son plus proche cousin vivant est le kiwi de Nouvelle-Zélande, d'après l'ADN.¦On trouve encore des coquilles de ses œufs sur les plages de Madagascar.
+146¦Mammifère connu par un seul crâne géant, de 83 cm. Pendant des décennies, on l'a dessiné comme un énorme loup.¦Chef d'Andrews, pour Roy Chapman Andrews¦C'était un cousin des hippopotames, des baleines et des entélodontes, pas des loups.¦Le crâne a été trouvé en 1923 et reste le seul certain.¦Comme le reste du corps manque, les tailles que l'on donne ne sont que des suppositions.
+147¦L'un des plus grands ours ayant existé. Dressé sur ses pattes arrière, il dépassait 3 mètres.¦Dent d'ours (Arctodus)¦On l'imaginait comme un chasseur très rapide, mais une étude de 2010 a conclu qu'il mangeait de tout.¦Les mâles pouvaient peser presque le double des femelles.¦Son plus proche cousin vivant est l'ours à lunettes, des Andes.
+148¦Canidé robuste, un peu plus lourd que le loup gris. Rien qu'à La Brea, on a trouvé les restes de milliers d'individus.¦Loup sinistre¦En 2021, son ADN a montré que ce n'était pas un vrai loup : sa branche s'est séparée il y a plus de 5 millions d'années.¦En 2025, une entreprise a présenté comme « loups sinistres » trois loups gris avec quelques gènes modifiés.¦Sa morsure était plus forte que celle du loup gris.
+149¦Cousin lointain des éléphants et des mammouths. Plus bas et plus robuste qu'un mammouth, il vivait surtout dans les forêts.¦Dent en forme de mamelon (mastodonte)¦Ses molaires avaient des pointes pour broyer branches et feuilles ; celles des mammouths étaient plates, pour l'herbe.¦En 1739, des soldats français ont ramassé ses os dans le Kentucky et les ont envoyés à Paris.¦Thomas Jefferson croyait qu'il pouvait en rester des vivants dans l'ouest de l'Amérique du Nord.
+150¦Rhinocéros géant surnommé « licorne de Sibérie » à cause de la grande corne qu'on lui prêtait sur le front.¦Bête à plaques, pour ses dents¦On n'a jamais trouvé la corne. Une étude de 2021 propose qu'il n'avait sur le front qu'un coussinet dur.¦On le croyait disparu depuis 200 000 ans, jusqu'à ce qu'en 2018 on date des os de 39 000 ans : il a côtoyé des humains.¦Ses molaires poussaient toute sa vie, car l'herbe les usait beaucoup.
+151¦Cousin de la girafe au cou court, au corps robuste et aux grandes cornes larges sur la tête.¦Bête de Shiva, le dieu hindou¦Au début, on pensait qu'il reliait les ruminants aux éléphants.¦Il avait deux petites cornes au-dessus des yeux et deux autres, d'environ 70 cm, plus en arrière.¦Un modèle de 2016 a calculé qu'il pesait plus d'une tonne : l'un des plus grands ruminants connus.
+152¦L'espèce humaine qui a existé le plus longtemps : presque deux millions d'années. Son corps ressemblait au nôtre et elle fut l'une des premières à sortir d'Afrique.¦Humain dressé¦Le « garçon du Turkana », trouvé au Kenya en 1984, est l'un des squelettes humains anciens les plus complets.¦Il fabriquait des haches de pierre taillées sur les deux faces.¦Les derniers connus ont vécu à Java il y a 117 000 à 108 000 ans.
+153¦Une espèce humaine d'un mètre de haut qui vivait sur une île d'Indonésie. On l'a surnommée « hobbit ».¦Humain de Flores¦Son cerveau avait la taille de celui d'un chimpanzé, mais il utilisait des outils de pierre.¦Il vivait avec des éléphants nains, des cigognes géantes et des dragons de Komodo.¦Il descend sans doute d'Homo erectus, devenu petit en vivant sur une île.
+154¦Sans doute le plus grand poisson osseux de tous les temps. Il était paisible : il filtrait l'eau pour manger du plancton, comme le requin-baleine.¦Poisson de Leeds, pour Alfred Leeds¦On n'a jamais trouvé de squelette complet, et on lui a donné jusqu'à presque 30 m.¦Les anneaux de croissance de ses os indiquent qu'il vivait au moins 40 ans.¦« Problematicus » vient de la difficulté à comprendre ses os brisés.
+155¦Poisson prédateur au corps allongé et aux dents comme des crocs, visibles même la bouche fermée.¦Rayon en forme d'épée, pour sa nageoire¦Un fossile célèbre garde à l'intérieur un autre poisson entier de presque 2 m : il est peut-être mort de l'avoir avalé.¦Il vivait dans la mer qui coupait l'Amérique du Nord en deux, avec mosasaures et plésiosaures.¦On a aussi trouvé ses restes en Europe et en Australie.
+156¦L'un des premiers animaux à pattes. Il passait beaucoup de temps dans l'eau, mais pouvait se traîner sur la terre.¦Toit de poisson, pour les os de son crâne¦Ses pattes arrière avaient sept doigts, et non cinq.¦Un modèle 3D de 2012 a montré qu'il ne pouvait pas marcher comme une salamandre : il avançait en s'appuyant sur ses pattes avant.¦Il gardait une nageoire à la queue, comme les poissons.
+157¦Cousin géant d'Anomalocaris qui ne chassait pas : il filtrait l'eau pour manger du plancton, comme certaines baleines aujourd'hui.¦Casque d'Ægir, le dieu nordique de la mer¦Ce fut l'un des plus grands animaux de son époque.¦Le nom de l'espèce rend hommage à Mohamed Ben Moula, le chercheur de fossiles qui l'a trouvé.¦Il avait deux rangées de nageoires sur les côtés, un indice sur l'origine des pattes des arthropodes.
+158¦Animal semblable à un ver plat qui nageait en ondulant. C'est un ancien cousin de tous les animaux à colonne vertébrale.¦Du mont Pika, au Canada¦Au début, on l'a classé comme un ver, cousin des lombrics.¦Il avait des muscles en blocs, comme ceux des poissons.¦Il avait deux petits tentacules sur la tête, et on ne lui a pas vu d'yeux.
+159¦Un ovale plat à rayures, comme un paillasson. C'est l'un des plus anciens animaux connus.¦De Ben Dickinson, directeur des mines d'Australie-Méridionale¦En 2018, on a trouvé dans un fossile des restes de cholestérol, la graisse typique des animaux : cela a confirmé que c'en était un.¦On ne lui voit ni bouche, ni yeux, ni pattes. Il absorbait peut-être sa nourriture par-dessous.¦Des marques indiquent qu'il se posait à un endroit, mangeait, puis allait ailleurs.
+160¦Grand chasseur du Trias. Il ressemblait à un dinosaure carnivore, mais c'était un cousin des crocodiles.¦Crocodile de Post, une ville du Texas¦Il a côtoyé les premiers dinosaures, alors bien plus petits que lui.¦Ses bras courts font penser qu'il marchait surtout sur deux pattes.¦Son groupe a disparu à la fin du Trias, et les dinosaures ont pris sa place.
+161¦Il ressemblait à un félin à dents de sabre, mais c'était un cousin des marsupiaux. Les deux groupes sont arrivés à la même forme séparément.¦Couteau à poche¦Les racines de ses canines montaient au-dessus des yeux.¦La mâchoire inférieure avait deux étuis d'os où reposaient les canines.¦Une étude de 2020 propose qu'il ne chassait pas avec ses canines, mais ouvrait des animaux déjà morts.
+162¦Le plus grand rongeur connu. On n'a trouvé que son crâne, long de 53 cm.¦De José Artigas, héros national de l'Uruguay¦C'était un cousin du pacarana, un rongeur sud-américain de la taille d'un petit chien.¦Ses incisives supportaient bien plus de force que celle de sa morsure : il s'en servait peut-être pour creuser ou se défendre, comme des défenses d'éléphant.¦Le crâne est apparu en 1987 et a passé des années dans un musée avant d'être étudié.
+163¦Le plus grand lézard terrestre connu, cousin du dragon de Komodo. Il vivait en Australie avec des marsupiaux géants.¦Grand vagabond (Megalania)¦Il n'existe aucun squelette complet, et les estimations de sa taille varient donc beaucoup.¦Il avait peut-être du venin, comme le dragon de Komodo, mais on n'a pas pu le démontrer.¦Les premiers habitants de l'Australie l'ont peut-être vu.
+164¦Cousin lointain des mammifères, de la taille d'un taureau, avec des cornes d'os sur les côtés et le dessus de la tête.¦Crocodile couronné¦On conserve des marques de sa peau : elle était lisse, sans écailles ni poils.¦Son crâne mesurait environ 65 cm.¦Les cornes servaient sans doute à parader ou à se mesurer aux rivaux.
+165¦Herbivore trapu, cousin lointain des mammifères, à l'os du front très épais.¦Visage de veau¦Ils se poussaient peut-être avec la tête, comme certains animaux à cornes aujourd'hui.¦En 2017, on a scanné un crâne avec des rayons X très puissants pour voir comment il protégeait le cerveau des chocs.¦Il a vécu en Afrique du Sud des millions d'années avant les premiers dinosaures.
 `,
 /* id¦nombre (solo los que cambian) */
 nombres: `
@@ -152,6 +192,10 @@ nombres: `
 71¦Baleine bleue
 72¦Grand requin blanc
 99¦Néandertal
+145¦Oiseau-éléphant
+147¦Ours à face courte
+148¦Loup sinistre
+149¦Mastodonte américain
 `,
 /* id¦título¦resumen */
 noticias: `
@@ -198,6 +242,24 @@ noticias: `
 26¦Un fossile exceptionnel montre que les mosasaures avaient une nageoire à la queue¦Un Platecarpus du Kansas, avec des restes de peau et d'autres tissus mous, révèle un corps hydrodynamique et une nageoire caudale en croissant de lune. Ils nageaient mieux qu'on ne le pensait.
 28¦Triceratops et Torosaurus étaient-ils le même dinosaure ?¦Une étude a proposé que Torosaurus soit en fait un Triceratops mûr, car son crâne changeait avec l'âge. En 2012, un autre travail a comparé les crânes et conclu que ce sont des dinosaures distincts.
 14¦Les sauropodes tenaient-ils le cou en l'air ? Une étude proposait que non¦Des reconstructions numériques de Diplodocus et d'Apatosaurus indiquent un cou presque droit et une tête près du sol : ils auraient donc mangé des plantes basses. D'autres chercheurs ne sont pas d'accord et le débat reste ouvert.
+52¦Nyana, un cousin des géants au long cou au crâne presque complet¦Il vivait en Afrique du Sud il y a plus de 210 millions d'années, au Trias. C'est le premier crâne presque complet trouvé dans ces roches. L'animal était jeune, mais pesait déjà environ 400 kg : son groupe a vite commencé à grandir rapidement.
+53¦Un fossile gardé cent ans se révèle être un chasseur à grandes griffes inconnu en Europe¦Ce morceau de crâne a été trouvé sur l'île de Wight en 1924 et se trouvait au Muséum d'histoire naturelle de Londres. Il s'appelle maintenant Invictibellatrix. Long d'environ 5 m, il vivait il y a environ 120 millions d'années et c'est le premier mégaraptor identifié en Europe.
+54¦Plus de 700 fossiles de Chine montrent des animaux complexes avant le Cambrien¦La faune de Jiangchuan, au Yunnan, a entre 554 et 539 millions d'années. Elle mêle les êtres étranges de l'Édiacarien à des animaux que l'on croyait plus tardifs, comme de possibles cousins des étoiles de mer. Certains scientifiques demandent plus de preuves.
+55¦Prototaxites, le géant d'il y a 400 millions d'années, n'était peut-être pas un champignon¦C'étaient des colonnes de jusqu'à 8 mètres, quand les plantes ne dépassaient guère quelques centimètres. L'analyse de fossiles écossais de 407 millions d'années ne correspond pas aux champignons. Les auteurs proposent une branche de la vie aujourd'hui disparue.
+56¦Dasosaurus, un géant brésilien qui a de la famille en Espagne¦Il mesurait environ 20 m et vivait il y a environ 120 millions d'années. Ses os, dont un fémur d'un mètre et demi, sont apparus sur un chantier du Maranhão. Son plus proche cousin, Garumbatitan, a été trouvé en Espagne, signe que les deux continents ont été reliés.
+57¦Une longue sécheresse a pu faire disparaître les « hobbits » de Flores¦Les stalagmites d'une grotte voisine gardent la trace des pluies. Elles indiquent qu'il y a environ 61 000 ans ont commencé des étés très secs, pendant des milliers d'années. Les éléphants nains que chassait Homo floresiensis se sont raréfiés, et la grotte a été abandonnée.
+58¦Le plus ancien ARN connu vient d'un mammouth vieux de 39 000 ans¦L'ARN se dégrade bien avant l'ADN et montre quels gènes étaient actifs. Dans les muscles du jeune mammouth Yuka, il restait des signes de stress de ses derniers moments. On a aussi vu que Yuka était un mâle, et non une femelle comme on le pensait.
+59¦Joaquinraptor, un grand chasseur trouvé avec un os de crocodile près de la gueule¦Il vivait en Patagonie il y a environ 70 millions d'années, mesurait environ 7 m et pesait plus d'une tonne. L'os de patte d'un cousin des crocodiles, collé à ses mâchoires, fut peut-être son dernier repas, mais ce n'est pas certain.
+60¦Le crâne de l'« Homme-dragon » était celui d'un Dénisovien¦Des Dénisoviens, on ne connaissait que l'ADN et quelques os isolés. Le tartre d'une dent du crâne de Harbin (Chine), vieux de plus de 146 000 ans, conservait de l'ADN de ce groupe. On sait enfin à quoi ressemblait leur visage, même si certains experts demandent plus de preuves.
+61¦Un crâne de l'Antarctique révèle un cousin des canards qui a côtoyé les dinosaures¦Vegavis nageait sur la côte antarctique il y a environ 69 millions d'années. Son crâne, presque complet, a un bec fin et des muscles de mâchoire puissants, utiles pour plonger et pêcher. Sa place exacte dans l'arbre des oiseaux est encore discutée.
+62¦Punk et Emo : deux mollusques à piquants vieux de 430 millions d'années¦On les a trouvés dans le Herefordshire (Angleterre) et reconstitués en 3D. Leurs noms viennent des piquants, qui rappellent des coiffures de musiciens. Ce sont des cousins des chitons, et Emo avançait peut-être en se repliant et en s'étirant, comme une chenille.
+63¦Un petit félin à dents de sabre, congelé avec sa peau et ses poils¦Il est apparu dans la glace de Yakoutie (Russie). Il avait environ trois semaines quand il est mort, il y a près de 35 000 ans. C'est la première fois que l'on voit le véritable aspect d'Homotherium : poil sombre, cou épais et pattes larges.
+64¦Le plus ancien têtard du monde vivait en Patagonie¦C'est celui de la grenouille Notobatrachus, et il a entre 168 et 161 millions d'années. Il était presque aussi grand qu'un adulte. Il prouve que les grenouilles passaient déjà par le stade de têtard au Jurassique.
+65¦On connaît enfin la tête d'Arthropleura, le mille-pattes géant¦Pendant plus d'un siècle, on a trouvé ses plaques, mais jamais une tête complète. Deux jeunes spécimens de Montceau-les-Mines (France) la conservent. Elle mêle des traits d'iules et de scolopendres, et aide à comprendre la parenté des deux groupes.
+66¦Les ancêtres du « hobbit » étaient encore plus petits¦Un os du bras trouvé à Mata Menge (Flores) vient d'un adulte plus petit qu'Homo floresiensis lui-même, et bien plus ancien. Il indique que ces humains ont vite rapetissé, peut-être à partir d'Homo erectus, et sont restés petits très longtemps.
+67¦Lokiceratops, un cousin de Triceratops aux cornes dignes de Loki¦On l'a trouvé dans le Montana (États-Unis) et il vivait il y a environ 78 millions d'années. Il n'avait pas de corne sur le nez, mais deux grandes lames courbes en haut de la collerette. Les auteurs ont compté plusieurs espèces à cornes vivant dans la même région.
+68¦Ichthyotitan, peut-être le plus grand reptile marin connu¦Un père et sa fille de 11 ans ont trouvé sur une plage anglaise des morceaux d'une mâchoire de plus de 2 m. On calcule ainsi que l'animal mesurait environ 25 m, presque comme une baleine bleue. Il vivait à la fin du Trias, il y a environ 202 millions d'années.
+69¦Perucetus, la baleine ancienne qui a failli prendre le record à la baleine bleue¦Elle vivait au Pérou il y a environ 39 millions d'années et avait des os très denses. La première étude a calculé qu'elle pouvait peser plus qu'une baleine bleue. Une autre, en 2024, l'a ramenée entre 60 et 114 tonnes : énorme, mais pas de record.
 `,
 /* id¦nombre¦país¦descripción¦hallazgo·hallazgo·hallazgo */
 yacimientos: `
@@ -251,6 +313,21 @@ yacimientos: `
 48¦Rhynie¦Aberdeenshire, Écosse¦Une source volcanique a pétrifié un écosystème entier il y a environ 410 millions d'années. On voit jusqu'aux cellules de certaines des premières plantes terrestres.¦Rhynia et Aglaophyton : plantes sans feuilles·Champignons et lichens·Arachnides primitifs
 49¦Cal Orcko¦Sucre, Bolivie¦Un mur presque vertical avec 12 092 empreintes de dinosaures réparties en 465 pistes. C'était le bord d'un lac ; les mouvements de la croûte terrestre l'ont redressé.¦Pistes de sauropodes·Pistes de théropodes·Empreintes d'ankylosaures et d'ornithopodes
 50¦Berlin–Ichthyosaur¦Nevada, États-Unis¦Dans ces montagnes, à 2 100 m d'altitude, il y avait un océan il y a environ 227 millions d'années. Les ichtyosaures géants sont conservés là où on les a trouvés.¦Shonisaurus popularis : au moins 37 spécimens
+51¦Empreintes d'Enciso¦La Rioja, Espagne¦L'un des meilleurs endroits d'Europe pour voir des empreintes de dinosaures en plein air. La commune en compte plus de 1 400, laissées dans la boue il y a environ 120 millions d'années.¦Valdecevillo : 168 empreintes, dont celles d'un grand carnivore·Pas de théropodes à trois doigts·Empreintes d'ornithopodes et de sauropodes·Un sentier d'environ 7 km qui relie plusieurs sites
+52¦Côte des Dinosaures¦Asturies, Espagne¦Les falaises entre Gijón et Ribadesella gardent des empreintes du Jurassique supérieur. Elles sont classées Monument naturel depuis 2001, et le musée MUJA, à Colunga, a la forme d'une empreinte à trois doigts.¦Empreintes de sauropodes, théropodes, ornithopodes et stégosaures·Traces de ptérosaures·Empreintes de crocodiles, de tortues et de lézards·Plus de 500 empreintes de dinosaures étudiées dans la collection du MUJA
+53¦Gisements d'Orce¦Grenade, Espagne¦Au bord d'un ancien lac vivaient des mammouths, des hippopotames et certains des premiers humains d'Europe occidentale, il y a entre 1,4 et 1,2 million d'années.¦Une dent de lait humaine, à Barranco León·Des milliers d'outils de pierre très simples·Restes de mammouth à Fuente Nueva 3·Des os marqués de coupures, signe qu'ils mangeaient de la viande
+54¦Holzmaden¦Bade-Wurtemberg, Allemagne¦Des schistes noirs du fond d'une mer d'il y a environ 180 millions d'années. Il n'y avait presque pas d'oxygène, et certains ichtyosaures ont donc conservé jusqu'à leur peau.¦Stenopterygius : ichtyosaures avec la silhouette du corps·Femelles d'ichtyosaures avec des petits à l'intérieur·Crocodiles marins·Lis de mer qui vivaient accrochés à des troncs flottants
+55¦Monte Bolca¦Vérone, Italie¦Des poissons d'une mer tropicale d'il y a environ 50 millions d'années, si bien conservés que l'on voit parfois des taches de couleur. On les récolte depuis le XVIe siècle.¦Environ 250 espèces de poissons·Eoplatax : un poisson chauve-souris aux très hautes nageoires·Un ancien cousin des baudroies·Plantes et insectes de la côte voisine
+56¦Monte San Giorgio¦Suisse et Italie¦Le meilleur témoignage de la vie marine du Trias, il y a entre 245 et 230 millions d'années. Il est inscrit au patrimoine mondial depuis 2003.¦Environ 30 espèces de reptiles, presque tous marins·Tanystropheus : un reptile au cou immense·Environ 80 espèces de poissons·Plus de 10 000 fossiles récoltés
+57¦Dmanissi¦Géorgie¦Sous les ruines d'une ville médiévale sont apparus les plus anciens humains connus hors d'Afrique avec des crânes complets : ils ont environ 1,8 million d'années.¦Cinq crânes très différents entre eux·Le crâne 5 : un cerveau d'un tiers du nôtre·Un ancien qui a vécu des années sans dents·Outils de pierre simples
+58¦Zhucheng¦Shandong, Chine¦L'un des plus grands dépôts d'os de dinosaures du monde. Rien que depuis 2008, on en a sorti plus de 7 600 os, presque tous d'hadrosaures géants.¦Shantungosaurus : le plus grand hadrosaure connu·Zhuchengtyrannus : un tyrannosaure aussi grand que Tarbosaurus·Sinoceratops : un dinosaure à cornes, rare en Asie·Zhuchengceratops : un petit cousin de Triceratops
+59¦Sangiran¦Java, Indonésie¦On a trouvé ici les restes de plus de 100 individus d'Homo erectus, vieux de 1,5 à 0,4 million d'années. Le site est inscrit au patrimoine mondial depuis 1996.¦Crânes d'Homo erectus·Outils de pierre·Anciens cousins des éléphants·Hippopotames, cerfs et buffles
+60¦Liang Bua¦Flores, Indonésie¦La grotte où Homo floresiensis, le « hobbit », est apparu en 2003. Il a vécu dans la grotte et ses environs jusqu'à il y a environ 50 000 ans.¦Homo floresiensis : squelette d'une femme de 1,06 m·Stegodon : éléphants nains·Dragons de Komodo·Des milliers d'outils de pierre
+61¦Grottes de Naracoorte¦Australie-Méridionale, Australie¦Pendant au moins 500 000 ans, des animaux sont tombés par des trous du sol sans pouvoir ressortir. En 1969, des explorateurs ont découvert la grande salle pleine d'os.¦Thylacoleo : le lion marsupial·Kangourous géants à face courte·Thylacines·Zygomaturus : un marsupial de la taille d'un taureau
+62¦Miguasha¦Québec, Canada¦Une falaise pleine de poissons du Dévonien, d'il y a environ 380 millions d'années, quand certains commençaient à avoir des nageoires semblables à des pattes. Elle est inscrite au patrimoine mondial depuis 1999.¦Eusthenopteron : plus de 2 000 spécimens·Elpistostege : un poisson de 1,57 m avec des os de doigts dans la nageoire·Bothriolepis : un poisson cuirassé·Plantes anciennes du rivage
+63¦Forêt pétrifiée¦Arizona, États-Unis¦Des troncs de plus de 200 millions d'années changés en pierre de toutes les couleurs. Au même endroit vivaient certains des premiers dinosaures d'Amérique du Nord.¦Araucarioxylon : de grands arbres pétrifiés·Phytosaures : semblables aux crocodiles, très abondants·Chindesaurus : un petit dinosaure ancien·Métoposaures : des amphibiens d'environ 3 m
+64¦White Sands¦Nouveau-Mexique, États-Unis¦Des empreintes humaines au bord d'un lac asséché, datées de 23 000 à 21 000 ans. Elles avancent de milliers d'années l'arrivée des humains en Amérique, et plusieurs méthodes donnent des âges proches.¦Empreintes d'adultes et d'enfants·Paresseux géants suivis par des humains·Traces de mammouth·Empreintes de canidés et de félins
+65¦Florissant¦Colorado, États-Unis¦Il y a environ 34 millions d'années, un volcan a barré un ruisseau et formé un lac. La cendre a recouvert feuilles et insectes avec un détail étonnant.¦Plus de 1 500 espèces d'insectes·Des papillons, très rares comme fossiles·Souches géantes de séquoia changées en pierre·Feuilles, fleurs et fruits
 `,
 /* id¦artículo de Wikipedia en francés (vacío: solo hay en otro idioma) */
 enlaces: `
@@ -296,6 +373,18 @@ enlaces: `
 48¦https://fr.wikipedia.org/wiki/Chert_de_Rhynie
 49¦
 50¦
+51¦https://fr.wikipedia.org/wiki/Enciso_(La_Rioja)
+53¦https://fr.wikipedia.org/wiki/Orce
+54¦https://fr.wikipedia.org/wiki/Holzmaden
+56¦https://fr.wikipedia.org/wiki/Monte_San_Giorgio
+58¦https://fr.wikipedia.org/wiki/Zhucheng
+59¦https://fr.wikipedia.org/wiki/Site_des_premiers_hommes_de_Sangiran
+60¦https://fr.wikipedia.org/wiki/Liang_Bua
+61¦https://fr.wikipedia.org/wiki/Parc_national_de_Naracoorte_Caves
+62¦https://fr.wikipedia.org/wiki/Parc_national_de_Miguasha
+63¦https://fr.wikipedia.org/wiki/Parc_national_de_Petrified_Forest
+64¦https://fr.wikipedia.org/wiki/Parc_national_des_White_Sands
+65¦https://fr.wikipedia.org/wiki/Florissant_Fossil_Beds_National_Monument
 `,
 /* id¦descripción¦título pág. 1¦texto pág. 1¦título pág. 2¦texto pág. 2... */
 libros: `
@@ -326,6 +415,84 @@ libros: `
 
 /* Campos cortos que se repiten: primero frases enteras y después palabras sueltas */
 var FR_FRASES = `
+Cretácico tardío (edad exacta discutida)¦Crétacé supérieur (âge exact discuté)
+Ordovícico temprano (~480 Ma)¦Ordovicien inférieur (~480 Ma)
+Ediacárico (~567–550 Ma)¦Édiacarien (~567–550 Ma)
+Holoceno (extinta hacia el siglo XI)¦Holocène (disparu vers le XIe siècle)
+Desconocida (quizá omnívoro)¦Inconnu (peut-être omnivore)
+Desconocida (quizá herbívoro)¦Inconnu (peut-être herbivore)
+Desconocida (quizá partículas del agua)¦Inconnu (peut-être des particules dans l'eau)
+Desconocida (quizá microbios del fondo)¦Inconnu (peut-être des microbes du fond)
+Carnívoro (insectos)¦Carnivore (insectes)
+Carnívoro (moluscos)¦Carnivore (mollusques)
+Carnívoro (plancton)¦Carnivore (plancton)
+Carnívoro (animales diminutos del agua)¦Carnivore (animaux minuscules de l'eau)
+13–26 m, según la especie¦13–26 m, selon l'espèce
+~1 m (quizá más, por la cola)¦~1 m (peut-être plus, à cause de la queue)
+Hasta 5–7 m en las especies mayores¦Jusqu'à 5–7 m pour les plus grandes espèces
+Hasta 1,8 m de envergadura¦Jusqu'à 1,8 m d'envergure
+3–4 m de envergadura (estimado)¦3–4 m d'envergure (estimation)
+2,5–3 m de envergadura¦2,5–3 m d'envergure
+Desconocido: solo se conoce el cráneo (83 cm)¦Inconnue : on ne connaît que le crâne (83 cm)
+1,6–1,7 m de alto a los hombros¦1,6–1,7 m de haut au garrot
+~1,8–2,2 m de alto a los hombros¦~1,8–2,2 m de haut au garrot
+~1,5 m (sin la cola)¦~1,5 m (sans la queue)
+De pocos milímetros a más de 1 m¦De quelques millimètres à plus de 1 m
+4,5–7 m (muy discutido)¦4,5–7 m (très discuté)
+3–4,5 m, según la fuente¦3–4,5 m, selon la source
+25.000–59.000 kg (muy discutido)¦25 000–59 000 kg (très discuté)
+480–1.000 kg (muy discutido)¦480–1 000 kg (très discuté)
+Varias decenas de toneladas en las especies mayores¦Plusieurs dizaines de tonnes pour les plus grandes espèces
+Pocos kilos¦Quelques kilos
+Más de 100 kg (estimado)¦Plus de 100 kg (estimation)
+~770 kg los machos grandes¦~770 kg pour les grands mâles
+Llanuras semiáridas con ríos de Madagascar¦Plaines semi-arides et rivières de Madagascar
+Costas y bosques de Inglaterra¦Côtes et forêts d'Angleterre
+Oxfordshire, Inglaterra¦Oxfordshire, Angleterre
+Mongolia Interior, China¦Mongolie-Intérieure, Chine
+Santa Cruz, Patagonia, Argentina¦Santa Cruz, Patagonie, Argentine
+Sichuan, China¦Sichuan, Chine
+Dashanpu, Sichuan, China¦Dashanpu, Sichuan, Chine
+Llanuras costeras de Alberta y Alaska¦Plaines côtières de l'Alberta et de l'Alaska
+Alberta, Canadá, y Alaska, EE. UU.¦Alberta, Canada, et Alaska, États-Unis
+Zhucheng, Shandong, China¦Zhucheng, Shandong, Chine
+Bosques polares del sur de Australia¦Forêts polaires du sud de l'Australie
+Dinosaur Cove, Australia¦Dinosaur Cove, Australie
+Costas y mares someros de Europa y Asia¦Côtes et mers peu profondes d'Europe et d'Asie
+Baviera, Alemania¦Bavière, Allemagne
+Costas y mares someros de Europa¦Côtes et mers peu profondes d'Europe
+Alemania¦Allemagne
+Lagunas del noreste de Brasil¦Lagunes du nord-est du Brésil
+Cuenca de Araripe, Brasil¦Bassin d'Araripe, Brésil
+Lagos del centro de Argentina¦Lacs du centre de l'Argentine
+San Luis, Argentina¦San Luis, Argentine
+Comallo, Río Negro, Argentina¦Comallo, Río Negro, Argentine
+Bosques y sabanas de Madagascar¦Forêts et savanes de Madagascar
+Llanuras de Asia¦Plaines d'Asie
+Praderas y bosques de América del Norte¦Prairies et forêts d'Amérique du Nord
+California, EE. UU.¦Californie, États-Unis
+Indiana, EE. UU.¦Indiana, États-Unis
+Bosques de América del Norte¦Forêts d'Amérique du Nord
+Nueva York y Kentucky, EE. UU.¦New York et Kentucky, États-Unis
+Rusia, Ucrania y Kazajistán¦Russie, Ukraine et Kazakhstan
+Sabanas y bosques del sur de Asia¦Savanes et forêts d'Asie du Sud
+Colinas Siwalik, India¦Collines Siwalik, Inde
+Sabanas y bosques de África y Asia¦Savanes et forêts d'Afrique et d'Asie
+Java, Indonesia¦Java, Indonésie
+Bosques de la isla de Flores¦Forêts de l'île de Flores
+Cueva de Liang Bua, Flores, Indonesia¦Grotte de Liang Bua, Flores, Indonésie
+Peterborough, Inglaterra¦Peterborough, Angleterre
+Ríos y pantanos del Devónico¦Rivières et marais du Dévonien
+Groenlandia¦Groenland
+Mares fríos cerca del polo sur¦Mers froides près du pôle Sud
+Fezouata, Marruecos¦Fezouata, Maroc
+Australia, Rusia y Ucrania¦Australie, Russie et Ukraine
+Post, Texas, EE. UU.¦Post, Texas, États-Unis
+Catamarca, Argentina¦Catamarca, Argentine
+Ríos y bosques de Uruguay¦Rivières et forêts de l'Uruguay
+Bosques abiertos y praderas de Australia¦Forêts claires et prairies d'Australie
+Orillas de ríos y lagos de Pangea¦Bords de rivières et de lacs de la Pangée
+Región de Perm, Rusia¦Région de Perm, Russie
 10–12 m de envergadura (estimado)¦10–12 m d'envergure (estimation)
 Fondo de mares poco profundos¦Fond de mers peu profondes
 Canadá (Burgess Shale)¦Canada (schistes de Burgess)

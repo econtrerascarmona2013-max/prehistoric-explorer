@@ -1,4 +1,4 @@
-Edu's Prehistoric Explorer v1.4 (completo)
+Edu's Prehistoric Explorer v1.5 (completo)
 
 Como usarlo: descomprime ENCIMA de la carpeta de tu proyecto y acepta sobrescribir todo.
 

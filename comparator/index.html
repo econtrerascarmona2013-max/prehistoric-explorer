@@ -182,7 +182,7 @@
 
       // Primero se busca la silueta del género; si no hay, la de su familia (un pariente parecido)
       const original = ANIMALES.find(x => x.id === animal.id) || animal;
-      const nombres = [original.cientifico.split(' ')[0]].concat((original.clasificacion || []).filter(c => /idae$|^Trilobita$|^Ammonoidea$/.test(c)));
+      const nombres = [original.cientifico.split(' ')[0]].concat((original.clasificacion || []).filter(c => /idae$|^Trilobita$|^Ammonoidea$|^Titanosauria$|^Sparassodonta$/.test(c)));
       for (const nombre of nombres) {
         try {
           const build = await getBuild();
@@ -387,25 +387,28 @@
 
       renderEscena(a1, a2, t1, t2);
 
-      const mayor = t1.largo >= t2.largo ? a1 : a2;
-      const menor = t1.largo < t2.largo  ? a1 : a2;
-      const ratio = (Math.max(t1.largo, t2.largo) / Math.min(t1.largo, t2.largo)).toFixed(1);
+      // De las personas y los simios se compara la altura: de pie, el «largo» no dice nada
+      const dePie = a => ANIMALES.find(x => x.id === a.id).clasificacion.includes('Hominidae');
+      const m1 = dePie(a1) ? t1.alto : t1.largo, m2 = dePie(a2) ? t2.alto : t2.largo;
+      const mayor = m1 >= m2 ? a1 : a2;
+      const menor = m1 < m2  ? a1 : a2;
+      const ratio = (Math.max(m1, m2) / Math.min(m1, m2)).toFixed(1);
       document.getElementById('ratioBox').innerHTML = `
         <div class="ratio-box">${+ratio === 1
           ? `<div class="ratio-numero">=</div><div class="ratio-desc">${dos('Miden casi lo mismo de largo', 'Ils ont presque la même longueur')}</div>`
-          : `<div class="ratio-numero">×${coma(ratio)}</div><div class="ratio-desc">${mayor.nombre}: ${coma(ratio)} ${t('comparator_veces')} ${menor.nombre}</div>`}</div>
+          : `<div class="ratio-numero">×${coma(ratio)}</div><div class="ratio-desc">${mayor.nombre}: ${coma(ratio)} ${dePie(a1) || dePie(a2) ? dos('veces más grande que', 'fois plus grand que') : t('comparator_veces')} ${menor.nombre}</div>`}</div>
         ${cajaPeso(id1, id2)}
       `;
 
-      const maxB = Math.max(t1.largo, t2.largo, HUMANO.largo);
+      const maxB = Math.max(m1, m2, HUMANO.largo);
       document.getElementById('barras').innerHTML = `
         <div class="barra-item">
-          <div class="barra-item-header"><span class="barra-item-nombre">${emo(a1.emoji, 16)} ${a1.nombre}</span><span class="barra-item-valor">${coma(t1.largo)} m</span></div>
-          <div class="barra-track"><div class="barra-fill barra-fill-1" style="width:${(t1.largo/maxB*100).toFixed(1)}%"></div></div>
+          <div class="barra-item-header"><span class="barra-item-nombre">${emo(a1.emoji, 16)} ${a1.nombre}</span><span class="barra-item-valor">${coma(m1)} m</span></div>
+          <div class="barra-track"><div class="barra-fill barra-fill-1" style="width:${(m1/maxB*100).toFixed(1)}%"></div></div>
         </div>
         <div class="barra-item">
-          <div class="barra-item-header"><span class="barra-item-nombre">${emo(a2.emoji, 16)} ${a2.nombre}</span><span class="barra-item-valor">${coma(t2.largo)} m</span></div>
-          <div class="barra-track"><div class="barra-fill barra-fill-2" style="width:${(t2.largo/maxB*100).toFixed(1)}%"></div></div>
+          <div class="barra-item-header"><span class="barra-item-nombre">${emo(a2.emoji, 16)} ${a2.nombre}</span><span class="barra-item-valor">${coma(m2)} m</span></div>
+          <div class="barra-track"><div class="barra-fill barra-fill-2" style="width:${(m2/maxB*100).toFixed(1)}%"></div></div>
         </div>
         <div class="barra-item">
           <div class="barra-item-header"><span class="barra-item-nombre">${ico('person-standing', 16)} ${t('comparator_ref')}</span><span class="barra-item-valor">${coma(HUMANO.largo)} m</span></div>

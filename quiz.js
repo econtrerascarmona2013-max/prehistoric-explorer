@@ -2,7 +2,9 @@
 function mezclar(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } return l; }
 function azar(l) { return l[Math.floor(Math.random() * l.length)]; }
 function animalPorId(id) { return ANIMALES.find(function (x) { return x.id === id; }); }
-function mayorDe(a) { var m = medidasDe(a); return m ? Math.max(m.largo, m.alto) : 0; }
+function mayorDe(a) { var m = /^Desconocid/.test(a.tamaño) ? null : medidasDe(a);   /* sin tamaño conocido no se pregunta */ return m ? Math.max(m.largo, m.alto) : 0; }
+// Si la ficha solo dice hasta cuándo vivió, no se sabe cuándo apareció
+function edadSegura(a) { return /hasta hace/.test(a.periodo) ? 0 : edadDe(a); }
 // La descripción solo sirve de pregunta si no dice el nombre del animal
 function descripcionSinNombre(a) {
   var t = trAnimal(a), d = normalizar(t.descripcion);
@@ -11,7 +13,7 @@ function descripcionSinNombre(a) {
 var TIPOS_QUIZ = {
   nombre: { sirve: function (a) { return a.significado; }, distinto: function (a, b) { return a.significado !== b.significado; } },
   grande: { sirve: mayorDe, distinto: function (a, b) { return mayorDe(a) > mayorDe(b) * 1.4; } },
-  antiguo: { sirve: edadDe, distinto: function (a, b) { return edadDe(a) > edadDe(b) * 1.3; } },
+  antiguo: { sirve: edadSegura, distinto: function (a, b) { return edadDe(a) > edadDe(b) * 1.3; } },
   descripcion: { sirve: descripcionSinNombre, distinto: function () { return true; } },
   foto: { sirve: function () { return true; }, distinto: function (a, b) { return iconoAnimal(a) === iconoAnimal(b); } }
 };

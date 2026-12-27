@@ -39,61 +39,66 @@
 // Cada rama: nombre, nombre en francés, explicación, explicación en francés, animales de la web y ramas que salen de ella
 var ARBOL =
 ["Animales", "Animaux", "Los primeros animales vivieron en el mar hace más de 575 millones de años.", "Les premiers animaux vivaient dans la mer il y a plus de 575 millions d'années.", [], [
+  ["Animales del Ediacárico", "Animaux de l'Édiacarien", "Cuerpos blandos y extraños, de antes del Cámbrico. Cuesta saber de quién son parientes.", "Des corps mous et étranges, d'avant le Cambrien. Difficile de savoir de qui ils sont cousins.", [159], []],
   ["Artrópodos y parientes", "Arthropodes et cousins", "Cuerpo por partes y, casi siempre, una cubierta dura. Hoy son la mayoría de los animales.", "Un corps en segments et, presque toujours, une enveloppe dure. Ce sont aujourd'hui la plupart des animaux.", [], [
-    ["Parientes antiguos", "Cousins anciens", "Animales del Cámbrico que se separaron antes que los artrópodos de verdad.", "Des animaux du Cambrien qui se sont séparés avant les vrais arthropodes.", [101,102,96], []],
+    ["Parientes antiguos", "Cousins anciens", "Animales del Cámbrico que se separaron antes que los artrópodos de verdad.", "Des animaux du Cambrien qui se sont séparés avant les vrais arthropodes.", [101,102,96,157], []],
     ["Trilobites", "Trilobites", "Vivieron solo en el mar, durante unos 270 millones de años.", "Ils n'ont vécu que dans la mer, pendant environ 270 millions d'années.", [103], []],
     ["Arañas, escorpiones y euriptéridos", "Araignées, scorpions et euryptérides", "Los euriptéridos, o escorpiones marinos, eran sus parientes acuáticos.", "Les euryptérides, ou scorpions de mer, étaient leurs cousins aquatiques.", [95], []],
     ["Milpiés y ciempiés", "Mille-pattes", "De los primeros animales que vivieron en tierra firme.", "Parmi les premiers animaux à vivre sur la terre ferme.", [94], []],
     ["Insectos y parientes", "Insectes et cousins", "Fueron los primeros animales en volar.", "Ce furent les premiers animaux à voler.", [93], []]
   ]],
   ["Moluscos", "Mollusques", "Caracoles, almejas, calamares y amonites.", "Escargots, palourdes, calmars et ammonites.", [116], []],
+  ["Cordados antiguos", "Chordés anciens", "Animales pequeños del Cámbrico, parientes de los que después tuvieron columna vertebral.", "De petits animaux du Cambrien, cousins de ceux qui ont eu plus tard une colonne vertébrale.", [158], []],
   ["Vertebrados", "Vertébrés", "Animales con columna vertebral. Los primeros eran peces sin mandíbula.", "Les animaux à colonne vertébrale. Les premiers étaient des poissons sans mâchoire.", [], [
     ["Peces acorazados", "Poissons cuirassés", "Placodermos: la cabeza cubierta de placas de hueso. Desaparecieron al final del Devónico.", "Les placodermes : la tête couverte de plaques d'os. Ils ont disparu à la fin du Dévonien.", [57], []],
     ["Tiburones y parientes", "Requins et cousins", "Su esqueleto es de cartílago, y por eso casi solo fosilizan los dientes.", "Leur squelette est en cartilage : presque seules les dents se fossilisent.", [3,72,97], []],
     ["Peces óseos y sus descendientes", "Poissons osseux et leurs descendants", "De un grupo de peces con aletas carnosas salieron todos los animales de cuatro patas.", "D'un groupe de poissons aux nageoires charnues viennent tous les animaux à quatre pattes.", [], [
+      ["Peces de aletas con radios", "Poissons à nageoires rayonnées", "El grupo de casi todos los peces de hoy, de la sardina al atún.", "Le groupe de presque tous les poissons d'aujourd'hui, de la sardine au thon.", [154,155], []],
       ["Celacantos", "Cœlacanthes", "Se creían extintos hasta que en 1938 apareció uno vivo.", "On les croyait disparus jusqu'à ce qu'on en trouve un vivant en 1938.", [70], []],
-      ["Camino a tierra", "Vers la terre", "Peces con aletas parecidas a patas.", "Des poissons aux nageoires semblables à des pattes.", [58], []],
+      ["Camino a tierra", "Vers la terre", "Peces con aletas parecidas a patas y los primeros animales de cuatro patas.", "Des poissons aux nageoires semblables à des pattes et les premiers animaux à quatre pattes.", [58,156], []],
       ["Anfibios antiguos", "Amphibiens anciens", "Dependían del agua, sobre todo para poner los huevos.", "Ils dépendaient de l'eau, surtout pour pondre.", [104,105], []],
       ["Amniotas", "Amniotes", "Su embrión crece protegido por membranas, y así pudieron vivir lejos del agua.", "Leur embryon grandit protégé par des membranes : ils ont ainsi pu vivre loin de l'eau.", [], [
-        ["Sinápsidos", "Synapsides", "Los mamíferos y sus antepasados. Se separaron de los reptiles hace unos 320 millones de años.", "Les mammifères et leurs ancêtres. Ils se sont séparés des reptiles il y a environ 320 millions d'années.", [21,91,92,108], [
+        ["Sinápsidos", "Synapsides", "Los mamíferos y sus antepasados. Se separaron de los reptiles hace unos 320 millones de años.", "Les mammifères et leurs ancêtres. Ils se sont séparés des reptiles il y a environ 320 millions d'années.", [21,91,92,108,164,165], [
           ["Mamíferos", "Mammifères", "Tienen pelo y dan leche a las crías. Aparecieron hace unos 225 millones de años.", "Ils ont des poils et allaitent leurs petits. Ils sont apparus il y a environ 225 millions d'années.", [], [
-            ["Marsupiales", "Marsupiaux", "Las crías nacen muy pequeñas y crecen en una bolsa.", "Les petits naissent minuscules et grandissent dans une poche.", [66,123,124], []],
+            ["Marsupiales y parientes", "Marsupiaux et cousins", "En los marsupiales, las crías nacen muy pequeñas y crecen en una bolsa.", "Chez les marsupiaux, les petits naissent minuscules et grandissent dans une poche.", [66,123,124,161], []],
             ["Perezosos y armadillos", "Paresseux et tatous", "Un grupo que se originó en Sudamérica.", "Un groupe né en Amérique du Sud.", [61,62], []],
-            ["Elefantes y sirenios", "Éléphants et siréniens", "Aunque no lo parezca, los manatíes son parientes de los elefantes.", "Même si cela surprend, les lamantins sont des cousins des éléphants.", [2,23,122,68], []],
-            ["Carnívoros", "Carnivores", "Gatos, perros, osos y focas.", "Chats, chiens, ours et phoques.", [25,32], []],
-            ["Animales con pezuñas y ballenas", "Animaux à sabots et baleines", "Las ballenas vienen de animales terrestres emparentados con los hipopótamos. El lugar de Uintatherium no está claro.", "Les baleines viennent d'animaux terrestres cousins des hippopotames. La place d'Uintatherium n'est pas claire.", [24,63,64,65,121], [
+            ["Elefantes y sirenios", "Éléphants et siréniens", "Aunque no lo parezca, los manatíes son parientes de los elefantes.", "Même si cela surprend, les lamantins sont des cousins des éléphants.", [2,23,122,68,149], []],
+            ["Roedores", "Rongeurs", "Sus dientes de delante no dejan de crecer.", "Leurs dents de devant ne cessent de pousser.", [162], []],
+            ["Carnívoros", "Carnivores", "Gatos, perros, osos y focas.", "Chats, chiens, ours et phoques.", [25,32,147,148], []],
+            ["Animales con pezuñas y ballenas", "Animaux à sabots et baleines", "Las ballenas vienen de animales terrestres emparentados con los hipopótamos. El lugar de Uintatherium no está claro.", "Les baleines viennent d'animaux terrestres cousins des hippopotames. La place d'Uintatherium n'est pas claire.", [24,63,64,65,121,146,150,151], [
               ["Ballenas", "Baleines", "Pasaron de la tierra al mar en unos 10 millones de años.", "Elles sont passées de la terre à la mer en environ 10 millions d'années.", [120,59,60,71], []]
             ]],
-            ["Primates", "Primates", "Monos, simios y humanos.", "Singes et humains.", [125,100,99], []]
+            ["Primates", "Primates", "Monos, simios y humanos.", "Singes et humains.", [125,100,99,152,153], []]
           ]]
         ]],
         ["Reptiles", "Reptiles", "Incluyen a los dinosaurios y, por tanto, a las aves.", "Ils comprennent les dinosaures et donc les oiseaux.", [], [
           ["Mesosaurios", "Mésosaures", "Su lugar exacto en el árbol todavía se discute.", "Leur place exacte dans l'arbre est encore discutée.", [106], []],
           ["Ictiosaurios", "Ichtyosaures", "Reptiles marinos con forma de delfín.", "Reptiles marins en forme de dauphin.", [30,87], []],
+          ["Notosaurios y placodontos", "Nothosaures et placodontes", "Reptiles del Triásico que vivían en la costa. Los primeros eran parientes cercanos de los plesiosaurios.", "Reptiles du Trias qui vivaient sur la côte. Les premiers étaient de proches cousins des plésiosaures.", [139,140], []],
           ["Plesiosaurios y pliosaurios", "Plésiosaures et pliosaures", "Reptiles marinos con cuatro aletas.", "Reptiles marins à quatre nageoires.", [20,54,55,56], []],
-          ["Lagartos y serpientes", "Lézards et serpents", "Los mosasaurios eran lagartos marinos gigantes.", "Les mosasaures étaient des lézards marins géants.", [18,90], []],
+          ["Lagartos y serpientes", "Lézards et serpents", "Los mosasaurios eran lagartos marinos gigantes.", "Les mosasaures étaient des lézards marins géants.", [18,90,163], []],
           ["Tortugas", "Tortues", "El ADN indica que están más cerca de los cocodrilos que de los lagartos.", "L'ADN indique qu'elles sont plus proches des crocodiles que des lézards.", [88], []],
           ["Arcosaurios y parientes", "Archosaures et cousins", "El grupo de los cocodrilos, los pterosaurios y los dinosaurios.", "Le groupe des crocodiles, des ptérosaures et des dinosaures.", [107], [
-            ["Cocodrilos y parientes", "Crocodiles et cousins", "Son los parientes vivos más cercanos de las aves.", "Ce sont les plus proches cousins vivants des oiseaux.", [89,115,26], []],
-            ["Pterosaurios", "Ptérosaures", "Los primeros vertebrados que volaron. No eran dinosaurios.", "Les premiers vertébrés à voler. Ce n'étaient pas des dinosaures.", [53,86,31,5,118], []],
+            ["Cocodrilos y parientes", "Crocodiles et cousins", "Son los parientes vivos más cercanos de las aves.", "Ce sont les plus proches cousins vivants des oiseaux.", [89,115,26,160], []],
+            ["Pterosaurios", "Ptérosaures", "Los primeros vertebrados que volaron. No eran dinosaurios.", "Les premiers vertébrés à voler. Ce n'étaient pas des dinosaures.", [53,86,31,5,118,141,142,143], []],
             ["Dinosaurios", "Dinosaures", "Aparecieron hace más de 230 millones de años. El sitio de los más antiguos se discute.", "Ils sont apparus il y a plus de 230 millions d'années. La place des plus anciens est discutée.", [41,40], [
-              ["Ornitisquios", "Ornithischiens", "Herbívoros con pico.", "Des herbivores à bec.", [], [
-                ["Acorazados y con placas", "Cuirassés et à plaques", "Estegosaurios y anquilosaurios.", "Stégosaures et ankylosaures.", [7,110,10,85], []],
-                ["Ornitópodos", "Ornithopodes", "Iguanodon y los dinosaurios de pico de pato.", "Iguanodon et les dinosaures à bec de canard.", [15,14,113,44,77], []],
-                ["Con cuernos", "À cornes", "Ceratopsios: de los pequeños y bípedos a los gigantes con gola.", "Les cératopsiens : des petits bipèdes aux géants à collerette.", [82,37,76,4], []],
+              ["Ornitisquios", "Ornithischiens", "Herbívoros con pico.", "Des herbivores à bec.", [138], [
+                ["Acorazados y con placas", "Cuirassés et à plaques", "Estegosaurios y anquilosaurios.", "Stégosaures et ankylosaures.", [7,110,10,85,134], []],
+                ["Ornitópodos", "Ornithopodes", "Iguanodon y los dinosaurios de pico de pato.", "Iguanodon et les dinosaures à bec de canard.", [15,14,113,44,77,136,137], []],
+                ["Con cuernos", "À cornes", "Ceratopsios: de los pequeños y bípedos a los gigantes con gola.", "Les cératopsiens : des petits bipèdes aux géants à collerette.", [82,37,76,4,135], []],
                 ["De cabeza dura", "À tête dure", "Paquicefalosaurios, con el cráneo muy grueso.", "Les pachycéphalosaures, au crâne très épais.", [13], []]
               ]],
-              ["De cuello largo", "À long cou", "Sauropodomorfos: entre ellos están los mayores animales terrestres.", "Les sauropodomorphes : parmi eux, les plus grands animaux terrestres.", [75,8,11,49,74,81,83,84,50,17,51], []],
-              ["Terópodos", "Théropodes", "Andaban a dos patas y casi todos comían carne.", "Ils marchaient sur deux pattes et presque tous mangeaient de la viande.", [39,48,109], [
-                ["Ceratosaurios", "Cératosaures", "Con cuernos en la cabeza y brazos cortos.", "À cornes sur la tête et à bras courts.", [73,28], []],
+              ["De cuello largo", "À long cou", "Sauropodomorfos: entre ellos están los mayores animales terrestres.", "Les sauropodomorphes : parmi eux, les plus grands animaux terrestres.", [75,8,11,49,74,81,83,84,50,17,51,131,132,133], []],
+              ["Terópodos", "Théropodes", "Andaban a dos patas y casi todos comían carne.", "Ils marchaient sur deux pattes et presque tous mangeaient de la viande.", [39,48,109,127,130], [
+                ["Ceratosaurios", "Cératosaures", "Con cuernos en la cabeza y brazos cortos.", "À cornes sur la tête et à bras courts.", [73,28,126], []],
                 ["Espinosáuridos", "Spinosauridés", "Con hocico de cocodrilo, para pescar.", "À museau de crocodile, pour pêcher.", [38,111,9], []],
                 ["Alosaurios y parientes", "Allosaures et cousins", "Grandes cazadores antes de los tiranosaurios.", "De grands chasseurs avant les tyrannosaures.", [12,80,112,33,34], []],
                 ["Tiranosaurios", "Tyrannosaures", "Los primeros eran pequeños; los últimos, enormes.", "Les premiers étaient petits ; les derniers, énormes.", [78,45,46,1], []],
                 ["Pequeños con plumón", "Petits à duvet", "Parientes de Compsognathus. Hoy se discute si forman un grupo de verdad.", "Des cousins de Compsognathus. On discute encore s'ils forment un vrai groupe.", [16,79], []],
                 ["Con aspecto de avestruz", "À allure d'autruche", "Ornitomimosaurios.", "Les ornithomimosaures.", [114,47,52], []],
-                ["De grandes garras y con pico", "À grandes griffes et à bec", "Terizinosaurios y oviraptorosaurios.", "Thérizinosaures et oviraptorosaures.", [29,36], []],
+                ["De grandes garras y con pico", "À grandes griffes et à bec", "Terizinosaurios y oviraptorosaurios.", "Thérizinosaures et oviraptorosaures.", [29,36,128,129], []],
                 ["Raptores", "Raptors", "Con plumas y una garra curva en cada pie.", "À plumes, avec une griffe courbe à chaque pied.", [43,35,19,6], []],
-                ["Aves", "Oiseaux", "Los únicos dinosaurios que sobrevivieron. Hoy hay más de 10.000 especies.", "Les seuls dinosaures survivants. Il y en a aujourd'hui plus de 10 000 espèces.", [42,117,119,98,69,22,67,27], []]
+                ["Aves", "Oiseaux", "Los únicos dinosaurios que sobrevivieron. Hoy hay más de 10.000 especies.", "Les seuls dinosaures survivants. Il y en a aujourd'hui plus de 10 000 espèces.", [42,117,119,98,69,22,67,27,144,145], []]
               ]]
             ]]
           ]]

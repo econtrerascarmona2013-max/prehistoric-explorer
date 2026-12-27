@@ -114,6 +114,7 @@
   <script>
     // Clasificación de períodos por animal (basado en data.js)
     const PERIODO_MAP = {
+      'Precámbrico': a => a.periodo.toLowerCase().includes('ediacár'),
       'Triásico':    a => a.periodo.toLowerCase().includes('triás'),
       'Jurásico':    a => a.periodo.toLowerCase().includes('jurás'),
       'Cretácico':   a => a.periodo.toLowerCase().includes('cretác'),
@@ -182,6 +183,7 @@
       // Filtros período
       document.getElementById('filtros-periodo').innerHTML = [
         ['todos',      lang === 'fr' ? 'Tous' : 'Todos'],
+        ['Precámbrico', lang === 'fr' ? 'Précambrien' : 'Precámbrico'],
         ['Triásico',   lang === 'fr' ? 'Trias' : 'Triásico'],
         ['Jurásico',   lang === 'fr' ? 'Jurassique' : 'Jurásico'],
         ['Cretácico',  lang === 'fr' ? 'Crétacé' : 'Cretácico'],

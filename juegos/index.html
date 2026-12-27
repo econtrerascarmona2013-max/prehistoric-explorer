@@ -69,7 +69,7 @@ var NUEVA = {
   duelo: function () { E.racha = 0; otroDuelo(); },
   orden: function () {
     var l;
-    do l = mezclar(ANIMALES.filter(edadDe)).slice(0, 5); while (!separados(l));
+    do l = mezclar(ANIMALES.filter(edadSegura)).slice(0, 5); while (!separados(l));
     E.ids = l.map(function (a) { return a.id; }); E.puestos = []; E.fin = false;
   },
   parejas: function () {
@@ -87,7 +87,7 @@ function seguirQuiz() { if (E.n === 10) E.fin = true; else otraPregunta(); pinta
 var RETOS = {
   largo: { t: ['¿Cuál era más grande, a lo largo o a lo alto?', 'Lequel était le plus grand, en longueur ou en hauteur ?'], v: mayorDe, c: 'tamaño' },
   peso: { t: ['¿Cuál pesaba más?', 'Lequel pesait le plus ?'], v: function (a) { return /\bkg\b/.test(a.peso) ? pesoDe(a) : 0; }, c: 'peso' },
-  edad: { t: ['¿Cuál apareció antes en la Tierra?', 'Lequel est apparu le premier sur Terre ?'], v: edadDe, c: 'periodo' }
+  edad: { t: ['¿Cuál apareció antes en la Tierra?', 'Lequel est apparu le premier sur Terre ?'], v: edadSegura, c: 'periodo' }
 };
 function otroDuelo() {
   var a, b, R;
