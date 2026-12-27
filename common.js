@@ -4,7 +4,7 @@
   var EXTRA = { timeline: ['Timeline', 'Chronologie'], fossilmap: ['Mapa fósil', 'Carte fossile'] };
   function label(k) { return EXTRA[k] ? EXTRA[k][getLang() === 'fr' ? 1 : 0] : t('nav_' + k); }
   window.chrome = function (page) {
-    var root = page === 'home' ? '' : '../';
+    var root = page === 'home' || page === 'admin' ? '' : '../';
     document.getElementById('nav').classList.remove('abierto');
     document.getElementById('nav').innerHTML =
       '<a class="nav-logo" href="' + root + 'index.html">' + ico('bone', 22) + '<span>Edu\'s Prehistoric Explorer</span></a>' +

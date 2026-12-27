@@ -3,46 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin: Edu's Prehistoric Explorer</title>
+  <meta name="robots" content="noindex">
+  <title>Añadir contenido | Edu's Prehistoric Explorer</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
     body { min-height: 100vh; padding-bottom: 4rem; }
- 
-    /* ── LOGIN ── */
-    #login-screen {
-      position: fixed; inset: 0; z-index: 9999;
-      background: var(--bg);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .login-box {
-      background: var(--surface);
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 2.5rem 3rem;
-      text-align: center;
-      width: 320px;
-    }
-    .login-box h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.3rem; }
-    .login-box p  { color: var(--texto-apagado); font-size: 0.85rem; margin-bottom: 1.5rem; }
-    .login-input {
-      width: 100%; padding: 0.7rem 1rem; margin-bottom: 1rem;
-      background: var(--surface2); border: 1px solid var(--borde);
-      border-radius: 4px; color: var(--texto);
-      font-family: 'Crimson Pro', serif; font-size: 1rem;
-      outline: none; box-sizing: border-box;
-    }
-    .login-input:focus { border-color: var(--acento); }
-    .login-btn {
-      width: 100%; padding: 0.7rem;
-      background: var(--acento); color: #1a1208;
-      border: none; border-radius: 4px;
-      font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
-      cursor: pointer; transition: opacity 0.2s;
-    }
-    .login-btn:hover { opacity: 0.85; }
-    .login-error { color: #d4704a; font-size: 0.8rem; margin-top: 0.5rem; display: none; }
- 
+
     /* ── LAYOUT ── */
     .admin-wrap {
       max-width: 900px;
@@ -57,10 +24,10 @@
     .admin-subtitulo {
       color: var(--texto-apagado); font-size: 0.9rem; margin-bottom: 2rem;
     }
- 
+
     /* ── TABS ── */
     .tabs {
-      display: flex; gap: 0.4rem; flex-wrap: wrap;
+      display: flex; gap: 0.4rem; flex-wrap: wrap; overflow: visible;
       border-bottom: 1px solid var(--borde);
       margin-bottom: 2rem;
     }
@@ -84,11 +51,7 @@
       color: var(--acento);
       background: var(--bg);
     }
- 
-    /* ── SECCIONES ── */
-    .seccion { display: none; }
-    .seccion.visible { display: block; }
- 
+
     /* ── FORMULARIO ── */
     .form-grid {
       display: grid;
@@ -121,7 +84,7 @@
     .form-group select:focus,
     .form-group textarea:focus { border-color: var(--acento); }
     .form-group textarea { resize: vertical; min-height: 80px; }
- 
+
     .generar-btn {
       background: var(--acento); color: #1a1208;
       border: none; border-radius: 4px;
@@ -131,10 +94,9 @@
       margin-top: 0.5rem;
     }
     .generar-btn:hover { opacity: 0.85; }
- 
+
     /* ── RESULTADO ── */
     #resultado {
-      display: none;
       margin-top: 2rem;
     }
     .resultado-titulo {
@@ -143,7 +105,7 @@
       margin-bottom: 1.5rem;
       color: var(--acento);
     }
- 
+
     .paso {
       background: var(--surface);
       border: 1px solid var(--borde);
@@ -174,7 +136,7 @@
       font-size: 0.85rem;
       color: var(--acento);
     }
- 
+
     .codigo-bloque {
       background: #0a0c10;
       border: 1px solid var(--borde);
@@ -190,8 +152,6 @@
       margin-top: 0.5rem;
     }
     .copiar-btn {
-      position: absolute;
-      top: 0.5rem; right: 0.5rem;
       background: rgba(200,164,90,0.15);
       border: 1px solid rgba(200,164,90,0.3);
       color: var(--acento);
@@ -203,20 +163,7 @@
     }
     .copiar-btn:hover { background: rgba(200,164,90,0.25); }
     .copiar-btn.copiado { color: #6abf6a; border-color: #6abf6a; background: rgba(106,191,106,0.1); }
- 
-    .buscar-bloque {
-      background: #0a0c10;
-      border: 1px solid #c87040;
-      border-radius: 4px;
-      padding: 0.8rem 1rem;
-      font-family: monospace;
-      font-size: 0.8rem;
-      color: #e8a070;
-      white-space: pre-wrap;
-      margin-top: 0.5rem;
-      position: relative;
-    }
- 
+
     .aviso {
       background: rgba(212,112,74,0.08);
       border: 1px solid rgba(212,112,74,0.25);
@@ -226,628 +173,256 @@
       color: #d4704a;
       margin-top: 1rem;
     }
- 
-    /* ── SEPARADOR SECCIÓN FORM ── */
-    .form-sep {
-      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--acento); margin: 1.2rem 0 0.5rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--borde);
-    }
- 
+
     /* Ayuda inline */
+    .form-group.ancho { grid-column: 1 / -1; }
+    .form-group [aria-invalid="true"] { border-color: var(--acento3); }
+    .aviso[hidden] { display: none; }
+    @media (max-width: 600px) {
+      .admin-wrap { padding: 5rem 1rem 2rem; }
+      .form-grid { grid-template-columns: minmax(0, 1fr); }
+    }
     .form-ayuda {
       font-size: 0.72rem; color: var(--texto-apagado); margin-top: 0.2rem;
     }
   </style>
 </head>
-<body>
- 
-<!-- LOGIN -->
-<div id="login-screen">
-  <div class="login-box">
-    <div style="margin-bottom:0.5rem"><i data-i="lock" data-s="40"></i></div>
-    <h2>Panel Admin</h2>
-    <p>Acceso restringido</p>
-    <input type="password" class="login-input" id="pwd-input" placeholder="Contraseña" onkeydown="if(event.key==='Enter')login()">
-    <button class="login-btn" onclick="login()">Entrar</button>
-    <div class="login-error" id="login-error">Contraseña incorrecta</div>
-  </div>
-</div>
- 
-<nav>
-  <a class="nav-logo" href="index.html"><span>🦕</span> Edu's Prehistoric Explorer</a>
-  <ul class="nav-links">
-    <li><a href="index.html"><i data-i="arrow-left" data-s="16"></i> Volver al sitio</a></li>
-  </ul>
-  <button class="btn-modo" id="btn-modo" onclick="toggleModo()" title="Cambiar modo"></button>
-</nav>
- 
-<div class="admin-wrap">
-  <div class="admin-titulo"><i data-i="settings" data-s="22"></i> Panel de Administración</div>
-  <div class="admin-subtitulo">Rellena el formulario y sigue las instrucciones para añadir contenido al sitio.</div>
- 
-  <!-- TABS -->
-  <div class="tabs">
-    <button class="tab activo" onclick="cambiarTab('animales', this)"><i data-i="bone" data-s="16"></i> Animal</button>
-    <button class="tab" onclick="cambiarTab('noticia',  this)"><i data-i="newspaper" data-s="16"></i> Noticia</button>
-    <button class="tab" onclick="cambiarTab('yacimiento', this)"><i data-i="map-pin" data-s="16"></i> Yacimiento</button>
-    <button class="tab" onclick="cambiarTab('libro',    this)"><i data-i="library" data-s="16"></i> Libro</button>
-  </div>
- 
-  <!-- ══════════════════ ANIMAL ══════════════════ -->
-  <div id="sec-animales" class="seccion visible">
-    <div class="form-sep">Información básica</div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label>Nombre</label>
-        <input type="text" id="a-nombre" placeholder="Ej: Spinosaurus">
-      </div>
-      <div class="form-group">
-        <label>Nombre científico</label>
-        <input type="text" id="a-cientifico" placeholder="Ej: Spinosaurus aegyptiacus">
-      </div>
-      <div class="form-group">
-        <label>Período</label>
-        <select id="a-periodo">
-          <option>Cretácico</option>
-          <option>Jurásico</option>
-          <option>Triásico</option>
-          <option>Pérmico</option>
-          <option>Carbonífero</option>
-          <option>Devónico</option>
-          <option>Silúrico</option>
-          <option>Ordovícico</option>
-          <option>Cámbrico</option>
-          <option>Paleógeno</option>
-          <option>Neógeno</option>
-          <option>Pleistoceno</option>
-          <option>Holoceno</option>
-          <option>Actual</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Dieta</label>
-        <select id="a-dieta">
-          <option value="carnivoro">Carnívoro</option>
-          <option value="herbivoro">Herbívoro</option>
-          <option value="omnivoro">Omnívoro</option>
-          <option value="piscivoro">Piscívoro</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Estado</label>
-        <select id="a-estado">
-          <option value="extinto">Extinto</option>
-          <option value="vivo">Vivo</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Época (años)</label>
-        <input type="text" id="a-epoca" placeholder="Ej: 100-93 Ma">
-      </div>
-    </div>
- 
-    <div class="form-sep">Medidas</div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label>Longitud (m)</label>
-        <input type="number" id="a-largo" placeholder="Ej: 15" step="0.1">
-      </div>
-      <div class="form-group">
-        <label>Altura (m)</label>
-        <input type="number" id="a-alto" placeholder="Ej: 5.5" step="0.1">
-      </div>
-      <div class="form-group">
-        <label>Peso (toneladas)</label>
-        <input type="number" id="a-peso" placeholder="Ej: 7" step="0.1">
-      </div>
-      <div class="form-group">
-        <label>Región geográfica</label>
-        <input type="text" id="a-region" placeholder="Ej: África del Norte">
-      </div>
-    </div>
- 
-    <div class="form-sep">Descripción y multimedia</div>
-    <div class="form-grid full">
-      <div class="form-group">
-        <label>Descripción</label>
-        <textarea id="a-desc" placeholder="Descripción del animal..."></textarea>
-      </div>
-      <div class="form-group">
-        <label>Artículo de Wikipedia para la imagen (en inglés)</label>
-        <input type="text" id="a-img" placeholder="Ej: Spinosaurus">
-        <div class="form-ayuda">La imagen se carga sola desde Wikipedia. Escribe el título exacto del artículo.</div>
-      </div>
-      <div class="form-group">
-        <label>ID nuevo (número siguiente al último)</label>
-        <input type="number" id="a-id" placeholder="Ej: 28">
-        <div class="form-ayuda">El último animal en data.js tiene ID 27.</div>
-      </div>
-    </div>
- 
-    <button class="generar-btn" onclick="generarAnimal()">Generar instrucciones <i data-i="chevron-right" data-s="16"></i></button>
-  </div>
- 
-  <!-- ══════════════════ NOTICIA ══════════════════ -->
-  <div id="sec-noticia" class="seccion">
-    <div class="form-sep">Datos de la noticia</div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label>Titular</label>
-        <input type="text" id="n-titulo" placeholder="Ej: Nuevo dinosaurio descubierto en Argentina">
-      </div>
-      <div class="form-group">
-        <label>Fuente</label>
-        <input type="text" id="n-fuente" placeholder="Ej: Nature, Science, BBC...">
-      </div>
-      <div class="form-group">
-        <label>Fecha</label>
-        <input type="date" id="n-fecha">
-      </div>
-      <div class="form-group">
-        <label>Categoría</label>
-        <select id="n-categoria">
-          <option>Descubrimiento</option>
-          <option>Investigación</option>
-          <option>Exposición</option>
-          <option>Tecnología</option>
-          <option>Evolución</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>URL del artículo original</label>
-        <input type="text" id="n-url" placeholder="https://...">
-      </div>
-      <div class="form-group">
-        <label>Artículo de Wikipedia para la imagen (en inglés)</label>
-        <input type="text" id="n-img" placeholder="Ej: Tyrannosaurus">
-      </div>
-    </div>
-    <div class="form-grid full">
-      <div class="form-group">
-        <label>Resumen (2-3 frases)</label>
-        <textarea id="n-resumen" placeholder="Resumen breve de la noticia..."></textarea>
-      </div>
-    </div>
- 
-    <button class="generar-btn" onclick="generarNoticia()">Generar instrucciones <i data-i="chevron-right" data-s="16"></i></button>
-  </div>
- 
-  <!-- ══════════════════ YACIMIENTO ══════════════════ -->
-  <div id="sec-yacimiento" class="seccion">
-    <div class="form-sep">Datos del yacimiento</div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label>Nombre del yacimiento</label>
-        <input type="text" id="y-nombre" placeholder="Ej: Lyme Regis">
-      </div>
-      <div class="form-group">
-        <label>País y región</label>
-        <input type="text" id="y-pais" placeholder="Ej: 🇬🇧 Dorset, Reino Unido">
-      </div>
-      <div class="form-group">
-        <label>Era geológica</label>
-        <select id="y-era">
-          <option>Cretácico</option>
-          <option>Jurásico</option>
-          <option>Triásico</option>
-          <option>Paleozoico</option>
-          <option>Cenozoico</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Emoji (en la web se muestra como icono)</label>
-        <input type="text" id="y-emoji" placeholder="Ej: 🦕" maxlength="4">
-      </div>
-      <div class="form-group">
-        <label>Latitud</label>
-        <input type="number" id="y-lat" placeholder="Ej: 50.7" step="0.01">
-        <div class="form-ayuda">Busca en Google Maps > clic derecho > coordenadas.</div>
-      </div>
-      <div class="form-group">
-        <label>Longitud</label>
-        <input type="number" id="y-lng" placeholder="Ej: -2.9" step="0.01">
-      </div>
-    </div>
-    <div class="form-grid full">
-      <div class="form-group">
-        <label>Descripción</label>
-        <textarea id="y-desc" placeholder="Describe el yacimiento..."></textarea>
-      </div>
-      <div class="form-group">
-        <label>Artículo de Wikipedia para la foto (en inglés)</label>
-        <input type="text" id="y-foto" placeholder="Ej: Hell Creek Formation">
-      </div>
-      <div class="form-group">
-        <label>Hallazgos principales (uno por línea, con emoji al inicio)</label>
-        <textarea id="y-hallazgos" placeholder="🦕 Ichthyosaurus: esqueleto completo&#10;🦴 Plesiosaurus dolichodeirus&#10;🐚 Amonites jurásicos"></textarea>
-      </div>
-      <div class="form-group">
-        <label>URL enlace externo</label>
-        <input type="text" id="y-link" placeholder="https://en.wikipedia.org/...">
-      </div>
-      <div class="form-group">
-        <label>Texto del enlace</label>
-        <input type="text" id="y-linktext" placeholder="Wikipedia">
-      </div>
-      <div class="form-group">
-        <label>ID nuevo (número siguiente al último)</label>
-        <input type="number" id="y-id" placeholder="Ej: 19">
-        <div class="form-ayuda">El último yacimiento en fossilmap/index.html tiene ID 18.</div>
-      </div>
-    </div>
- 
-    <button class="generar-btn" onclick="generarYacimiento()">Generar instrucciones <i data-i="chevron-right" data-s="16"></i></button>
-  </div>
- 
-  <!-- ══════════════════ LIBRO ══════════════════ -->
-  <div id="sec-libro" class="seccion">
-    <div class="form-sep">Datos del libro</div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label>Título</label>
-        <input type="text" id="l-titulo" placeholder="Ej: The Rise and Fall of the Dinosaurs">
-      </div>
-      <div class="form-group">
-        <label>Autor</label>
-        <input type="text" id="l-autor" placeholder="Ej: Steve Brusatte">
-      </div>
-      <div class="form-group">
-        <label>Año</label>
-        <input type="number" id="l-anyo" placeholder="Ej: 2018">
-      </div>
-      <div class="form-group">
-        <label>Nivel</label>
-        <select id="l-nivel">
-          <option value="divulgacion">Divulgación</option>
-          <option value="intermedio">Intermedio</option>
-          <option value="tecnico">Técnico</option>
-          <option value="juvenil">Juvenil</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>ISBN (para portada automática)</label>
-        <input type="text" id="l-isbn" placeholder="Ej: 9780062490421">
-        <div class="form-ayuda">Con el ISBN se carga la portada automáticamente desde OpenLibrary.</div>
-      </div>
-      <div class="form-group">
-        <label>Enlace Amazon/compra (opcional)</label>
-        <input type="text" id="l-link" placeholder="https://...">
-      </div>
-    </div>
-    <div class="form-grid full">
-      <div class="form-group">
-        <label>Descripción</label>
-        <textarea id="l-desc" placeholder="Resumen breve del libro..."></textarea>
-      </div>
-    </div>
- 
-    <button class="generar-btn" onclick="generarLibro()">Generar instrucciones <i data-i="chevron-right" data-s="16"></i></button>
-  </div>
- 
-  <!-- ══════════════════ RESULTADO ══════════════════ -->
+<body data-page="admin">
+
+<nav id="nav"></nav>
+
+<main class="admin-wrap">
+  <h1 class="admin-titulo"><i data-i="settings" data-s="22"></i> Añadir contenido</h1>
+  <p class="admin-subtitulo">Rellena el formulario y copia el bloque en el archivo que se indica. Esta página no guarda nada: la web solo cambia cuando editas los archivos.</p>
+
+  <div class="tabs" id="tabs"></div>
+  <form id="formulario" novalidate></form>
+  <div id="errores" class="aviso" role="alert" hidden></div>
   <div id="resultado"></div>
-</div>
- 
-<script src="data.js"></script>
-<script src="icons.js"></script>
+</main>
+
+<script src="data.js"></script><script src="icons.js"></script><script src="images.js"></script><script src="common.js"></script>
 <script>
- 
-// ── LOGIN ──
-const PASSWORD = 'dino9173';
-function login() {
-  const v = document.getElementById('pwd-input').value;
-  if (v === PASSWORD) {
-    document.getElementById('login-screen').style.display = 'none';
-  } else {
-    document.getElementById('login-error').style.display = 'block';
-    document.getElementById('pwd-input').value = '';
-  }
+// ════════════════════════════════════════════
+//  FORMULARIOS
+//  Cada campo: id, etiqueta y opciones (tipo, ejemplo, ayuda, obligatorio, opciones, ancho)
+// ════════════════════════════════════════════
+const PERIODOS = ['Triásico', 'Jurásico', 'Cretácico', 'Cámbrico', 'Ordovícico', 'Silúrico', 'Devónico', 'Carbonífero', 'Pérmico', 'Eoceno', 'Oligoceno', 'Mioceno', 'Plioceno', 'Pleistoceno', 'Holoceno', 'Actual'];
+const ICONOS_ANIMAL = [['🦖', 'Terópodo'], ['🦕', 'Otro dinosaurio'], ['🦅', 'Ave o pterosaurio'], ['🐟', 'Animal marino'], ['🐊', 'Cocodrilo o tortuga'], ['🦣', 'Mamífero'], ['🦁', 'Felino'], ['🐚', 'Invertebrado marino'], ['🦂', 'Insecto o arácnido']];
+const ERA_COLORES = { 'Triásico': '#c85030', 'Jurásico': '#2a9a40', 'Cretácico': '#3aaa30', 'Paleozoico': '#c8a030', 'Cenozoico': '#5a8aaa' };
+const WIKI = 'Título exacto del artículo de Wikipedia en inglés. La foto se carga sola.';
+
+const FORMULARIOS = {
+  animal: { nombre: 'Animal', icono: 'bone', generar: generarAnimal, campos: [
+    ['nombre', 'Nombre', { ejemplo: 'Spinosaurus', obligatorio: true }],
+    ['cientifico', 'Nombre científico', { ejemplo: 'Spinosaurus aegyptiacus', obligatorio: true }],
+    ['periodo', 'Período', { opciones: PERIODOS }],
+    ['epoca', 'Edad', { ejemplo: '100–94 Ma', ayuda: 'Se añade entre paréntesis detrás del período.' }],
+    ['dieta', 'Dieta', { opciones: ['Carnívoro', 'Herbívoro', 'Omnívoro', ['Carnívoro/Piscívoro', 'Piscívoro']] }],
+    ['estado', 'Estado', { opciones: [['extinto', 'Extinto'], ['viviente', 'Viviente']] }],
+    ['largo', 'Longitud (m)', { tipo: 'number', ejemplo: '15', obligatorio: true, min: 0.01 }],
+    ['alto', 'Altura (m)', { tipo: 'number', ejemplo: '5.5', obligatorio: true, min: 0.01 }],
+    ['peso', 'Peso (con su unidad)', { ejemplo: '7.000 kg', obligatorio: true }],
+    ['habitat', 'Hábitat', { ejemplo: 'Ríos y manglares del norte de África', obligatorio: true }],
+    ['lugarFosil', 'Lugar del fósil', { ejemplo: 'Oasis de Bahariya, Egipto', ayuda: 'Déjalo vacío si no se aplica.' }],
+    ['anio', 'Año de descubrimiento', { tipo: 'number', ejemplo: '1912', min: 1500 }],
+    ['descubridor', 'Descubierto o descrito por', { ejemplo: 'Ernst Stromer', obligatorio: true }],
+    ['emoji', 'Tipo (elige el icono)', { opciones: ICONOS_ANIMAL }],
+    ['clasificacion', 'Clasificación (separada por comas)', { ejemplo: 'Theropoda, Dinosauria', obligatorio: true }],
+    ['wiki', 'Artículo de Wikipedia', { ejemplo: 'Spinosaurus', ayuda: WIKI, obligatorio: true }],
+    ['descripcion', 'Descripción', { tipo: 'textarea', obligatorio: true }]
+  ] },
+  noticia: { nombre: 'Noticia', icono: 'newspaper', generar: generarNoticia, campos: [
+    ['titulo', 'Titular', { obligatorio: true }],
+    ['fecha', 'Fecha del estudio', { tipo: 'month', obligatorio: true }],
+    ['fuente', 'Fuente', { ejemplo: 'Nature', obligatorio: true }],
+    ['categoria', 'Categoría', { opciones: [['descubrimiento', 'Descubrimiento'], ['ciencia', 'Ciencia'], ['curiosidad', 'Curiosidad']] }],
+    ['url', 'Enlace al artículo', { tipo: 'url', ejemplo: 'https://www.nature.com/articles/...', ayuda: 'El del artículo concreto, no la portada de la revista.', obligatorio: true }],
+    ['wiki', 'Artículo de Wikipedia', { ejemplo: 'Tyrannosaurus', ayuda: WIKI, obligatorio: true }],
+    ['resumen', 'Resumen (2 o 3 frases)', { tipo: 'textarea', obligatorio: true }]
+  ] },
+  yacimiento: { nombre: 'Yacimiento', icono: 'map-pin', generar: generarYacimiento, campos: [
+    ['nombre', 'Nombre', { ejemplo: 'Lyme Regis', obligatorio: true }],
+    ['pais', 'Región y país', { ejemplo: 'Dorset, Reino Unido', obligatorio: true }],
+    ['era', 'Era o período', { opciones: Object.keys(ERA_COLORES) }],
+    ['emoji', 'Icono', { opciones: ICONOS_ANIMAL }],
+    ['lat', 'Latitud', { tipo: 'number', ejemplo: '50.72', obligatorio: true, min: -90, max: 90, ayuda: 'En Google Maps: clic derecho sobre el lugar.' }],
+    ['lng', 'Longitud', { tipo: 'number', ejemplo: '-2.93', obligatorio: true, min: -180, max: 180 }],
+    ['wiki', 'Artículo de Wikipedia', { ejemplo: 'Hell Creek Formation', ayuda: WIKI, obligatorio: true }],
+    ['link', 'Enlace para saber más', { tipo: 'url', ejemplo: 'https://en.wikipedia.org/wiki/...' }],
+    ['linkText', 'Texto del enlace', { ejemplo: 'Wikipedia' }],
+    ['desc', 'Descripción', { tipo: 'textarea', obligatorio: true }],
+    ['hallazgos', 'Hallazgos principales (uno por línea)', { tipo: 'textarea', ejemplo: 'Ichthyosaurus: esqueleto completo\nPlesiosaurus dolichodeirus', obligatorio: true }]
+  ] },
+  libro: { nombre: 'Libro', icono: 'library', generar: generarLibro, campos: [
+    ['titulo', 'Título', { obligatorio: true }],
+    ['autor', 'Autor', { obligatorio: true }],
+    ['tipo', 'Pestaña', { opciones: [['recomendado', 'Libros recomendados'], ['digital', 'Libros digitales']] }],
+    ['categoria', 'Categoría', { opciones: [...new Set(LIBROS_DATA.map(l => l.categoria))] }],
+    ['isbn', 'ISBN', { ejemplo: '9780062490421', ayuda: 'Para buscar la portada en Open Library. Si no la hay, sale un icono.' }],
+    ['enlace', 'Enlace del botón "Leer completo"', { tipo: 'url', ejemplo: 'https://...', ayuda: 'Si lo dejas vacío, se usa una búsqueda de Google.' }],
+    ['descripcion', 'Descripción breve', { tipo: 'textarea', obligatorio: true }],
+    ['texto', 'Texto del lector (separa los párrafos con una línea en blanco)', { tipo: 'textarea', obligatorio: true }]
+  ] }
+};
+
+let actual = 'animal';
+const g = id => document.getElementById(id);
+const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function htmlCampo([id, etiqueta, o]) {
+  const attrs = `id="c-${id}" ${o.obligatorio ? 'required' : ''} ${o.ayuda ? `aria-describedby="a-${id}"` : ''}`;
+  const ejemplo = o.ejemplo ? `placeholder="${escapeHtml(o.tipo === 'textarea' ? o.ejemplo : 'Ej: ' + o.ejemplo)}"` : '';
+  let control;
+  if (o.opciones) control = `<select ${attrs}>${o.opciones.map(x => Array.isArray(x) ? x : [x, x]).map(([v, n]) => `<option value="${escapeHtml(v)}">${escapeHtml(n)}</option>`).join('')}</select>`;
+  else if (o.tipo === 'textarea') control = `<textarea ${attrs} ${ejemplo}></textarea>`;
+  else control = `<input type="${o.tipo || 'text'}" ${attrs} ${ejemplo} ${o.tipo === 'number' ? 'step="any"' : ''} ${o.min != null ? `min="${o.min}"` : ''} ${o.max != null ? `max="${o.max}"` : ''}>`;
+  return `<div class="form-group ${o.tipo === 'textarea' ? 'ancho' : ''}">
+    <label for="c-${id}">${escapeHtml(etiqueta)}${o.obligatorio ? ' *' : ''}</label>${control}
+    ${o.ayuda ? `<div class="form-ayuda" id="a-${id}">${escapeHtml(o.ayuda)}</div>` : ''}</div>`;
 }
- 
-// ── TABS ──
-function cambiarTab(id, btn) {
-  document.querySelectorAll('.seccion').forEach(s => s.classList.remove('visible'));
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('activo'));
-  document.getElementById('sec-' + id).classList.add('visible');
-  btn.classList.add('activo');
-  document.getElementById('resultado').style.display = 'none';
-  document.getElementById('resultado').innerHTML = '';
+
+function mostrarFormulario(clave) {
+  actual = clave;
+  g('tabs').innerHTML = Object.entries(FORMULARIOS).map(([k, f]) =>
+    `<button type="button" class="tab ${k === clave ? 'activo' : ''}" aria-pressed="${k === clave}" onclick="mostrarFormulario('${k}')">${ico(f.icono, 16)} ${f.nombre}</button>`).join('');
+  g('formulario').innerHTML = `<div class="form-grid">${FORMULARIOS[clave].campos.map(htmlCampo).join('')}</div>
+    <button class="generar-btn">Generar bloque</button>`;
+  g('errores').hidden = true;
+  g('resultado').innerHTML = '';
 }
- 
-// ── MODO ──
-(function() {
-  const modo = localStorage.getItem('modo') || 'oscuro';
-  if (modo === 'claro') document.body.classList.add('claro');
-  document.getElementById('btn-modo').textContent = modo === 'claro' ? '🌙' : '☀️';
-})();
-function toggleModo() {
-  const esClaro = document.body.classList.toggle('claro');
-  localStorage.setItem('modo', esClaro ? 'claro' : 'oscuro');
-  document.getElementById('btn-modo').textContent = esClaro ? '🌙' : '☀️';
-}
- 
-// ── COPIAR ──
-function copiar(btnId, textoId) {
-  const texto = document.getElementById(textoId).textContent;
-  navigator.clipboard.writeText(texto).then(() => {
-    const btn = document.getElementById(btnId);
-    btn.textContent = 'Copiado';
-    btn.classList.add('copiado');
-    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copiado'); }, 2000);
+
+g('formulario').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = {}, errores = [];
+  FORMULARIOS[actual].campos.forEach(([id, etiqueta, o]) => {
+    const el = g('c-' + id);
+    v[id] = el.value.trim();
+    let error = '';
+    if (o.obligatorio && !v[id]) error = 'falta rellenarlo';
+    else if (!el.validity.valid) error = o.tipo === 'url' ? 'tiene que ser un enlace completo (https://...)' : 'el valor no es válido';
+    el.setAttribute('aria-invalid', !!error);
+    if (error) errores.push(`${etiqueta}: ${error}.`);
   });
-}
- 
-// ── MOSTRAR RESULTADO ──
-function mostrarResultado(pasos) {
-  const res = document.getElementById('resultado');
-  res.style.display = 'block';
-  res.innerHTML = `<div class="resultado-titulo">${ico('clipboard-list', 18)} Instrucciones paso a paso</div>` +
-    pasos.map((p, i) => `
-      <div class="paso">
-        <div class="paso-num">Paso ${i+1}</div>
-        <div class="paso-titulo">${p.titulo}</div>
-        <div class="paso-desc">${p.desc}</div>
-        ${p.buscar ? `<div class="buscar-bloque">${escapeHtml(p.buscar)}</div>` : ''}
-        ${p.codigo ? `
-          <div class="codigo-bloque" id="cod-${i}"><button class="copiar-btn" id="btn-${i}" onclick="copiar('btn-${i}','cod-${i}')">Copiar</button>${escapeHtml(p.codigo)}</div>
-        ` : ''}
-      </div>
-    `).join('');
-  res.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
- 
-function escapeHtml(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
- 
-// ═══════════════════════════════════
-//  GENERAR ANIMAL
-// ═══════════════════════════════════
-function generarAnimal() {
-  const id      = document.getElementById('a-id').value.trim();
-  const nombre  = document.getElementById('a-nombre').value.trim();
-  const cient   = document.getElementById('a-cientifico').value.trim();
-  const periodo = document.getElementById('a-periodo').value;
-  const dieta   = document.getElementById('a-dieta').value;
-  const estado  = document.getElementById('a-estado').value;
-  const epoca   = document.getElementById('a-epoca').value.trim();
-  const largo   = document.getElementById('a-largo').value;
-  const alto    = document.getElementById('a-alto').value;
-  const peso    = document.getElementById('a-peso').value;
-  const region  = document.getElementById('a-region').value.trim();
-  const desc    = document.getElementById('a-desc').value.trim();
-  const img     = document.getElementById('a-img').value.trim();
- 
-  if (!nombre || !id) {
-    alert('Rellena al menos el nombre y el ID.'); return;
-  }
- 
-  const bloqueAnimal = `  {
-    id: ${id},
-    nombre: "${nombre}",
-    nombreCientifico: "${cient}",
-    periodo: "${periodo}",
-    dieta: "${dieta}",
-    estado: "${estado}",
-    epoca: "${epoca}",
-    largo: ${largo || 0},
-    alto: ${alto || 0},
-    peso: ${peso || 0},
-    region: "${region}",
-    descripcion: "${desc.replace(/"/g, '\\"')}",
-    wiki: "${img}"
-  }`;
- 
-  const bloqueTamanyo = `  ${id}: { largo: ${largo || 0}, alto: ${alto || 0} },   // ${nombre}`;
- 
-  mostrarResultado([
-    {
-      titulo: 'Abre el archivo <code>data.js</code>',
-      desc: 'Localiza la lista de animales <code>ANIMALES</code>. Busca el último animal (ID ' + (parseInt(id)-1) + '): verás una línea que termina en <code>}</code> y luego el cierre del array <code>]</code>.',
-      buscar: `wiki: "..."
-  }
-];`
-    },
-    {
-      titulo: 'Añade el nuevo animal al final de la lista',
-      desc: 'Justo antes del <code>]</code> que cierra el array, añade una coma al final del último animal y pega este bloque:',
-      codigo: bloqueAnimal
-    },
-    {
-      titulo: 'Abre el archivo <code>comparator/index.html</code>',
-      desc: 'Busca el objeto <code>TAMAÑOS</code> y localiza la última línea con ID ' + (parseInt(id)-1) + '.',
-      buscar: `${parseInt(id)-1}: { largo: ..., alto: ... },`
-    },
-    {
-      titulo: 'Añade las medidas del nuevo animal en TAMAÑOS',
-      desc: 'Pega esta línea justo después de la anterior:',
-      codigo: bloqueTamanyo
-    },
-    {
-      titulo: 'Guarda ambos archivos y recarga el navegador',
-      desc: 'Abre el Explorer y comprueba que el nuevo animal aparece en la lista. Si no aparece, revisa que no haya comas extra o comillas mal cerradas.'
-    }
-  ]);
-}
- 
-// ═══════════════════════════════════
-//  GENERAR NOTICIA
-// ═══════════════════════════════════
-function generarNoticia() {
-  const titulo    = document.getElementById('n-titulo').value.trim();
-  const fuente    = document.getElementById('n-fuente').value.trim();
-  const fecha     = document.getElementById('n-fecha').value;
-  const categoria = document.getElementById('n-categoria').value;
-  const url       = document.getElementById('n-url').value.trim();
-  const img       = document.getElementById('n-img').value.trim();
-  const resumen   = document.getElementById('n-resumen').value.trim();
- 
-  if (!titulo) { alert('Rellena el titular.'); return; }
- 
-  // Formatear fecha
-  let fechaFormato = fecha;
-  if (fecha) {
-    const d = new Date(fecha + 'T00:00:00');
-    fechaFormato = d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-  }
- 
-  const bloque = `  {
-    titulo: "${titulo.replace(/"/g, '\\"')}",
-    fuente: "${fuente}",
-    fecha: "${fechaFormato}",
-    categoria: "${categoria}",
-    url: "${url}",
-    wiki: "${img}",
-    resumen: "${resumen.replace(/"/g, '\\"')}"
-  }`;
- 
-  mostrarResultado([
-    {
-      titulo: 'Abre el archivo <code>news/index.html</code>',
-      desc: 'Busca el array <code>NOTICIAS</code> al inicio del bloque <code>&lt;script&gt;</code>.',
-      buscar: `const NOTICIAS = [`
-    },
-    {
-      titulo: 'Añade la noticia al principio de la lista',
-      desc: 'Para que aparezca como la más reciente, pégala justo después de <code>[</code> y añade una coma al final:',
-      codigo: bloque + ','
-    },
-    {
-      titulo: 'Guarda y recarga',
-      desc: 'La nueva noticia aparecerá en primer lugar en la página de noticias.'
-    }
-  ]);
-}
- 
-// ═══════════════════════════════════
-//  GENERAR YACIMIENTO
-// ═══════════════════════════════════
-function generarYacimiento() {
-  const id        = document.getElementById('y-id').value.trim();
-  const nombre    = document.getElementById('y-nombre').value.trim();
-  const pais      = document.getElementById('y-pais').value.trim();
-  const era       = document.getElementById('y-era').value;
-  const emoji     = document.getElementById('y-emoji').value.trim() || '🦴';
-  const lat       = document.getElementById('y-lat').value;
-  const lng       = document.getElementById('y-lng').value;
-  const desc      = document.getElementById('y-desc').value.trim();
-  const foto      = document.getElementById('y-foto').value.trim();
-  const hallazgos = document.getElementById('y-hallazgos').value.trim();
-  const link      = document.getElementById('y-link').value.trim();
-  const linkText  = document.getElementById('y-linktext').value.trim();
- 
-  if (!nombre || !id) { alert('Rellena nombre e ID.'); return; }
- 
-  const ERA_COLORES = {
-    "Triásico":   "#c85030",
-    "Jurásico":   "#2a9a40",
-    "Cretácico":  "#3aaa30",
-    "Paleozoico": "#c8a030",
-    "Cenozoico":  "#5a8aaa"
+  if (actual === 'noticia' && v.url && !errores.length && new URL(v.url).pathname.length < 2)
+    errores.push('Enlace al artículo: es la portada de la web. Pon el enlace del artículo concreto.');
+  g('errores').hidden = !errores.length;
+  g('errores').innerHTML = errores.map(x => `<div>${escapeHtml(x)}</div>`).join('');
+  g('resultado').innerHTML = '';
+  if (errores.length) return g('errores').scrollIntoView({ block: 'center' });
+  mostrarResultado(FORMULARIOS[actual].generar(v));
+});
+
+// ════════════════════════════════════════════
+//  GENERADORES: usan los mismos campos que data.js
+//  JSON.stringify se encarga de las comillas y los saltos de línea
+// ════════════════════════════════════════════
+const siguienteId = lista => Math.max(0, ...lista.map(x => x.id)) + 1;
+const bloque = obj => JSON.stringify(obj, null, 2);
+
+// Pasos para añadir al final de una lista de data.js
+function pasoFinal(lista, siguiente, obj) {
+  return {
+    titulo: `Abre data.js y ve al final de ${lista}`,
+    desc: `Busca <code>const ${siguiente} = </code>. Un poco más arriba está el <code>];</code> que cierra ${lista}. Pega este bloque justo encima de ese <code>];</code>, con la coma del principio incluida:`,
+    codigo: ',\n' + bloque(obj)
   };
-  const color = ERA_COLORES[era] || '#888888';
- 
-  // Parsear hallazgos
-  const hLines = hallazgos.split('\n').filter(l => l.trim());
-  const hArray = hLines.map(l => {
-    const parts = l.trim().split(' ');
-    const e = parts[0];
-    const t = parts.slice(1).join(' ');
-    return `      { e: "${e}", t: "${t.replace(/"/g, '\\"')}" }`;
-  }).join(',\n');
- 
-  const bloque = `  {
-    id: ${id},
-    nombre: "${nombre.replace(/"/g, '\\"')}",
-    pais: "${pais.replace(/"/g, '\\"')}",
-    era: "${era}",
-    color: "${color}",
-    lat: ${lat || 0},
-    lng: ${lng || 0},
-    emoji: "${emoji}",
-    wiki: "${foto}",
-    desc: "${desc.replace(/"/g, '\\"')}",
-    hallazgos: [
-${hArray}
-    ],
-    link: "${link}",
-    linkText: "${linkText}"
-  }`;
- 
-  mostrarResultado([
+}
+
+function generarAnimal(v) {
+  const id = siguienteId(ANIMALES), largo = +v.largo, alto = +v.alto;
+  return [
+    pasoFinal('ANIMALES', 'NOTICIAS', {
+      id, nombre: v.nombre, cientifico: v.cientifico, wiki: v.wiki, emoji: v.emoji, estado: v.estado,
+      periodo: v.periodo + (v.epoca ? ` (${v.epoca})` : ''), dieta: v.dieta,
+      tamaño: String(largo).replace('.', ',') + ' m', peso: v.peso, habitat: v.habitat, lugarFosil: v.lugarFosil || '-',
+      añoDescubrimiento: v.anio ? +v.anio : null, cientifico2: v.descubridor, descripcion: v.descripcion,
+      clasificacion: v.clasificacion.split(',').map(s => s.trim()).filter(Boolean)
+    }),
     {
-      titulo: 'Abre el archivo <code>fossilmap/index.html</code>',
-      desc: 'Busca el array <code>YACIMIENTOS</code> al inicio del bloque <code>&lt;script&gt;</code>.',
-      buscar: `const YACIMIENTOS = [`
-    },
+      titulo: 'Abre comparator/index.html y añade sus medidas',
+      desc: 'Busca <code>const TAMAÑOS = {</code> y pega esta línea justo debajo:',
+      codigo: `      ${id}: { largo: ${largo}, alto: ${alto} },   // ${v.nombre}`
+    }
+  ];
+}
+
+function generarNoticia(v) {
+  const [anio, mes] = v.fecha.split('-').map(Number);
+  const nombreMes = new Date(anio, mes - 1, 1).toLocaleDateString('es-ES', { month: 'long' });
+  return [{
+    titulo: 'Abre data.js y ve al principio de NOTICIAS',
+    desc: 'Busca <code>const NOTICIAS = [</code> y pega este bloque justo debajo, con la coma del final incluida. Así sale la primera:',
+    codigo: bloque({
+      id: siguienteId(NOTICIAS), titulo: v.titulo, wiki: v.wiki,
+      fecha: nombreMes[0].toUpperCase() + nombreMes.slice(1) + ' ' + anio,
+      fuente: v.fuente, url: v.url, categoria: v.categoria, resumen: v.resumen
+    }) + ','
+  }];
+}
+
+function generarYacimiento(v) {
+  const total = YACIMIENTOS.length;
+  return [
+    pasoFinal('YACIMIENTOS', 'LIBROS_DATA', {
+      id: siguienteId(YACIMIENTOS), nombre: v.nombre, wiki: v.wiki, pais: v.pais, era: v.era, color: ERA_COLORES[v.era],
+      lat: +v.lat, lng: +v.lng, emoji: v.emoji, desc: v.desc,
+      hallazgos: v.hallazgos.split('\n').map(s => s.trim()).filter(Boolean).map(t => ({ e: v.emoji, t })),
+      link: v.link, linkText: v.linkText || (v.link ? 'Más información' : '')
+    }),
     {
-      titulo: 'Localiza el último yacimiento (ID ' + (parseInt(id)-1) + ')',
-      desc: 'Ve al final del array y busca la llave que cierra el último yacimiento, justo antes del <code>]</code>.',
-      buscar: `    linkText: "..."
+      titulo: 'Actualiza el número de la portada',
+      desc: `En data.js, busca <code>home_card_fossilmap_desc</code> (sale dos veces, en español y en francés) y cambia el ${total} por ${total + 1}.`
+    }
+  ];
+}
+
+function generarLibro(v) {
+  const isbn = v.isbn.replace(/[^0-9Xx]/g, '');
+  const parrafos = v.texto.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  return [pasoFinal('LIBROS_DATA', 'TRADUCCIONES', {
+    id: siguienteId(LIBROS_DATA), titulo: v.titulo, autor: v.autor, tipo: v.tipo, descripcion: v.descripcion,
+    categoria: v.categoria, emoji: '📖',
+    portada: isbn ? `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false` : '',
+    googleBooks: v.enlace || 'https://www.google.com/search?q=' + encodeURIComponent(v.titulo + ' ' + v.autor),
+    paginas: [{ titulo: 'Sobre este libro', contenido: parrafos.map((p, i) => `<p${i ? '' : " class='drop-cap'"}>${escapeHtml(p)}</p>`).join('') }]
+  })];
+}
+
+// ════════════════════════════════════════════
+//  RESULTADO
+// ════════════════════════════════════════════
+function mostrarResultado(pasos) {
+  pasos = pasos.concat({
+    titulo: 'Guarda y comprueba',
+    desc: 'Recarga la página de la sección. Si sale en blanco, deshaz el cambio y revisa que hayas pegado el bloque entero, con su coma.'
+  });
+  g('resultado').innerHTML = `<h2 class="resultado-titulo">Pasos</h2>` + pasos.map((p, i) => `
+    <div class="paso">
+      <div class="paso-num">Paso ${i + 1}</div>
+      <div class="paso-titulo">${p.titulo}</div>
+      <div class="paso-desc">${p.desc}</div>
+      ${p.codigo ? `<button type="button" class="copiar-btn" onclick="copiar(this)">Copiar</button><pre class="codigo-bloque">${escapeHtml(p.codigo)}</pre>` : ''}
+    </div>`).join('');
+  g('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function copiar(btn) {
+  const pre = btn.nextElementSibling;
+  try {
+    await navigator.clipboard.writeText(pre.textContent);
+    btn.textContent = 'Copiado';
+  } catch (e) {
+    // Sin permiso para el portapapeles: se deja el texto seleccionado
+    getSelection().selectAllChildren(pre);
+    btn.textContent = 'Pulsa Ctrl+C';
   }
-];`
-    },
-    {
-      titulo: 'Añade el nuevo yacimiento',
-      desc: 'Añade una coma al final del último yacimiento y pega este bloque antes del <code>]</code>:',
-      codigo: bloque
-    },
-    {
-      titulo: 'Guarda y recarga',
-      desc: 'El nuevo punto aparecerá en el mapa con el color de la era ' + era + '. Comprueba que las coordenadas son correctas.'
-    }
-  ]);
+  setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
 }
- 
-// ═══════════════════════════════════
-//  GENERAR LIBRO
-// ═══════════════════════════════════
-function generarLibro() {
-  const titulo = document.getElementById('l-titulo').value.trim();
-  const autor  = document.getElementById('l-autor').value.trim();
-  const anyo   = document.getElementById('l-anyo').value.trim();
-  const nivel  = document.getElementById('l-nivel').value;
-  const isbn   = document.getElementById('l-isbn').value.trim();
-  const link   = document.getElementById('l-link').value.trim();
-  const desc   = document.getElementById('l-desc').value.trim();
- 
-  if (!titulo) { alert('Rellena el título.'); return; }
- 
-  const portada = isbn
-    ? `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg`
-    : '';
- 
-  const bloque = `  {
-    titulo: "${titulo.replace(/"/g, '\\"')}",
-    autor: "${autor}",
-    anyo: "${anyo}",
-    nivel: "${nivel}",
-    isbn: "${isbn}",
-    portada: "${portada}",
-    link: "${link}",
-    descripcion: "${desc.replace(/"/g, '\\"')}"
-  }`;
- 
-  mostrarResultado([
-    {
-      titulo: 'Abre el archivo <code>books/index.html</code>',
-      desc: 'Busca el array <code>LIBROS</code> al inicio del bloque <code>&lt;script&gt;</code>.',
-      buscar: `const LIBROS = [`
-    },
-    {
-      titulo: 'Añade el libro al final de la lista',
-      desc: 'Busca el último libro (el que cierra con <code>}</code> y luego <code>]</code>). Añade coma al último libro y pega este bloque:',
-      codigo: bloque
-    },
-    {
-      titulo: 'Guarda y recarga',
-      desc: `La portada se cargará automáticamente desde OpenLibrary usando el ISBN${isbn ? ' <code>' + isbn + '</code>' : ' (cuando lo tengas)'}. Si no aparece la portada, revisa que el ISBN sea correcto.`
-    }
-  ]);
-}
- 
+
+function renderPagina() { chrome('admin'); }
+renderPagina();
+mostrarFormulario('animal');
 </script>
 </body>
 </html>

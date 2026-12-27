@@ -6,8 +6,7 @@
 const SITE_CONFIG = {
   nombre: "Edu's Prehistoric Explorer",
   descripcion: "Descubre animales extintos, ecosistemas del pasado y la ciencia detrás de los fósiles.",
-  version: "1.3",
-  adminPassword: "dino9173"
+  version: "1.3"
 };
 
 // ============================================
